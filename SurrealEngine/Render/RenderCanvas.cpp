@@ -80,6 +80,11 @@ void RenderSubsystem::ResetCanvas()
 
 void RenderSubsystem::PreRender()
 {
+	// Console seem to have some C++ code that must be set up before rendering it
+	engine->console->BorderLines() = 0;
+	engine->console->BorderPixels() = 0;
+	engine->console->ConsoleLines() = (int)std::round(clamp(engine->console->ConsolePos(), 0.0f, 1.0f) * Canvas.Frame.FY * 0.5f);
+
 	Device->SetSceneNode(&Canvas.Frame);
 	CallEvent(engine->console, EventName::PreRender, { ExpressionValue::ObjectValue(engine->canvas) });
 	if (engine->viewport->Actor())
