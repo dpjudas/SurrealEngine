@@ -14,4 +14,6 @@ public:
 	float& firstAbsY() { return Value<float>(PropOffsets_TabGroupWindow.firstAbsY); }
 	//DynamicArray& rowMajorWindowList() { return Value<DynamicArray>(PropOffsets_TabGroupWindow.rowMajorWindowList); }
 	int& tabGroupIndex() { return Value<int>(PropOffsets_TabGroupWindow.tabGroupIndex); }
+
+	void ConfigurationChanged() override;
 };

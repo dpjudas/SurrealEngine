@@ -3,6 +3,12 @@
 #include "URadioBoxWindow.h"
 #include "Utils/Logger.h"
 
+void URadioBoxWindow::InitWindow()
+{
+	bSizeChildrenToParent() = true;
+	UTabGroupWindow::InitWindow();
+}
+
 UObject* URadioBoxWindow::GetEnabledToggle()
 {
 	// UNUSED from scripts.
@@ -25,6 +31,7 @@ void URadioBoxWindow::ParentRequestedPreferredSize(bool bWidthSpecified, float& 
 
 void URadioBoxWindow::ConfigurationChanged()
 {
+	/*
 	if (bSizeChildrenToParent())
 	{
 		int childCount = 0;
@@ -62,6 +69,6 @@ void URadioBoxWindow::ConfigurationChanged()
 			x += w;
 		}
 	}
-
+	*/
 	UTabGroupWindow::ConfigurationChanged();
 }

@@ -11,6 +11,7 @@ public:
 
 	UObject* GetEnabledToggle();
 
+	void InitWindow() override;
 	void ParentRequestedPreferredSize(bool bWidthSpecified, float& preferredWidth, bool bHeightSpecified, float& preferredHeight) override;
 	void ConfigurationChanged() override;
 

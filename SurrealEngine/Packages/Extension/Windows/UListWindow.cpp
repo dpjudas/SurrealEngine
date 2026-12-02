@@ -542,28 +542,28 @@ void UListWindow::CheckAutoExpandColumns()
 	if (!bAutoExpandColumns() || !itemsChanged)
 		return;
 
-	UFont* font = normalFont();
-	if (!font)
-		return;
-
 	auto gc = GetGC();
-	gc->SetFont(font);
 
 	float margin = colMargin();
 
+	UFont* font = normalFont();
 	itemsChanged = false;
 	size_t i = 0;
 	for (Column& column : columns)
 	{
 		float width = 0.0f;
-		for (const Item& item : items)
+		if (UFont* colFont = column.font ? column.font : font)
 		{
-			if (item.cells.size() > i)
+			gc->SetFont(column.font);
+			for (const Item& item : items)
 			{
-				float xExtent = 0.0f;
-				float yExtent = 0.0f;
-				gc->GetTextExtent(100000.0f, xExtent, yExtent, item.cells[i]);
-				width = std::max(width, xExtent);
+				if (item.cells.size() > i)
+				{
+					float xExtent = 0.0f;
+					float yExtent = 0.0f;
+					gc->GetTextExtent(100000.0f, xExtent, yExtent, item.cells[i]);
+					width = std::max(width, xExtent);
+				}
 			}
 		}
 		column.width = width + margin * 2.0f;
@@ -576,22 +576,26 @@ void UListWindow::ParentRequestedPreferredSize(bool bWidthSpecified, float& pref
 {
 	if (!bWidthSpecified)
 	{
+		CheckAutoExpandColumns();
 		preferredWidth = 0.0f;
 		for (Column& column : columns)
 			preferredWidth += column.width;
 	}
 	if (!bHeightSpecified)
 	{
-		if (UFont* font = normalFont())
+		UFont* font = normalFont();
+		float lineHeight = 0.0f;
+		for (Column& column : columns)
 		{
-			float lineHeight = (float)font->GetGlyph('X').VSize + 2;
-			preferredHeight = items.size() * lineHeight;
+			if (UFont* colFont = column.font ? column.font : font)
+			{
+				lineHeight = std::max((float)colFont->GetGlyph('X').VSize + 2, lineHeight);
+			}
 		}
-		else
-		{
-			preferredHeight = 0.0f;
-		}
+		preferredHeight = items.size() * lineHeight;
 	}
+	preferredWidth += columns.size();
+	preferredHeight += items.size();
 	UWindow::ParentRequestedPreferredSize(bWidthSpecified, preferredWidth, bHeightSpecified, preferredHeight);
 }
 
@@ -600,12 +604,19 @@ void UListWindow::DrawWindow(UGC* gc)
 	CheckAutoExpandColumns();
 
 	UFont* font = normalFont();
-	if (!font)
-		return;
 
 	float w = Width();
 	float h = Height();
-	float lineHeight = (float)font->GetGlyph('X').VSize + 2;
+
+	float lineHeight = 0.0f;
+	for (Column& column : columns)
+	{
+		if (UFont* colFont = column.font ? column.font : font)
+		{
+			lineHeight = std::max((float)colFont->GetGlyph('X').VSize + 2, lineHeight);
+		}
+	}
+
 	lineSize() = lineHeight;
 	float margin = colMargin();
 
@@ -633,7 +644,6 @@ void UListWindow::DrawWindow(UGC* gc)
 		}
 		else
 		{
-			gc->SetTextColor(TextColor());
 			gc->SetTileColor(tileColor());
 		}
 
@@ -643,15 +653,19 @@ void UListWindow::DrawWindow(UGC* gc)
 		{
 			if (item.cells.size() > colIndex && !col.hidden)
 			{
-				UFont* colFont = col.font ? col.font : font;
-				gc->SetFont(colFont);
-				gc->SetAlignments((uint8_t)col.align, (uint8_t)EVAlign::Center);
+				if (UFont* colFont = col.font ? col.font : font)
+				{
+					if (!item.selected)
+						gc->SetTextColor(col.color);
+					gc->SetFont(colFont);
+					gc->SetAlignments((uint8_t)col.align, (uint8_t)EVAlign::Center);
 
-				//if (!item.selected)
-				//	gc->SetTextColor(col.color);
+					//if (!item.selected)
+					//	gc->SetTextColor(col.color);
 
-				if (col.width > margin * 2.0f)
-					gc->DrawText(x, y, col.width - margin, lineHeight, item.cells[colIndex]);
+					if (col.width > margin * 2.0f)
+						gc->DrawText(x, y, col.width - margin, lineHeight, item.cells[colIndex]);
+				}
 			}
 			if (!col.hidden)
 				x += col.width;

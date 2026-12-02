@@ -66,12 +66,11 @@ void UBorderWindow::ParentRequestedPreferredSize(bool bWidthSpecified, float& pr
 {
 	preferredWidth = 0.0f;
 	preferredHeight = 0.0f;
-	for (auto cur = firstChild(); cur; cur = cur->nextSibling())
+
+	if (auto cur = firstChild())
 	{
 		float w = 0.0f, h = 0.0f;
-		cur->QueryPreferredSize(w, h);
-		preferredWidth = std::max(preferredWidth, w);
-		preferredHeight += h;
+		cur->QueryPreferredSize(preferredWidth, preferredHeight);
 	}
 
 	preferredWidth += childLeftMargin();
@@ -84,17 +83,11 @@ void UBorderWindow::ParentRequestedPreferredSize(bool bWidthSpecified, float& pr
 
 void UBorderWindow::ConfigurationChanged()
 {
-	float y = 0.0f;
-
-	y += childTopMargin();
-
-	for (auto cur = firstChild(); cur; cur = cur->nextSibling())
+	if (auto cur = firstChild())
 	{
 		float contentWidth = std::max(Width() - childLeftMargin() - childRightMargin(), 0.0f);
-		float h = cur->QueryPreferredHeight(contentWidth);
-		float w = cur->QueryPreferredWidth(h);
-		cur->ConfigureChild(childLeftMargin(), y, std::min(w, contentWidth), h);
-		y += h;
+		float contentHeight = std::max(Height() - childTopMargin() - childBottomMargin(), 0.0f);
+		cur->ConfigureChild(childLeftMargin(), childTopMargin(), contentWidth, contentHeight);
 	}
 
 	UWindow::ConfigurationChanged();

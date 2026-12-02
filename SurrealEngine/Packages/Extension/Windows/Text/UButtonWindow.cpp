@@ -8,6 +8,8 @@
 void UButtonWindow::InitWindow()
 {
 	bIsSelectable() = true;
+	HAlign() = (int)EHAlign::Center;
+	VAlign() = (int)EVAlign::Center;
 	UTextWindow::InitWindow();
 }
 

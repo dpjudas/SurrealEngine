@@ -3,6 +3,11 @@
 #include "UClipWindow.h"
 #include "Utils/Logger.h"
 
+void UClipWindow::InitWindow()
+{
+	UTabGroupWindow::InitWindow();
+}
+
 void UClipWindow::ParentRequestedPreferredSize(bool bWidthSpecified, float& preferredWidth, bool bHeightSpecified, float& preferredHeight)
 {
 	float w = 0.0f;
@@ -18,7 +23,7 @@ void UClipWindow::ParentRequestedPreferredSize(bool bWidthSpecified, float& pref
 	preferredWidth = w;
 	preferredHeight = h;
 
-	UTabGroupWindow::ParentRequestedPreferredSize(bWidthSpecified, preferredWidth, bHeightSpecified, preferredHeight);
+	UWindow::ParentRequestedPreferredSize(bWidthSpecified, preferredWidth, bHeightSpecified, preferredHeight);
 }
 
 void UClipWindow::ConfigurationChanged()
@@ -35,7 +40,7 @@ void UClipWindow::ConfigurationChanged()
 		child->ConfigureChild(ChildPos.x, ChildPos.y, w, h);
 	}
 
-	UTabGroupWindow::ConfigurationChanged();
+	UWindow::ConfigurationChanged();
 }
 
 void UClipWindow::ForceChildSize(std::optional<bool> bNewForceChildWidth, std::optional<bool> bNewForceChildHeight)
