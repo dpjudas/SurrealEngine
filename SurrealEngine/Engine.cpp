@@ -1082,9 +1082,9 @@ float Engine::CalcTimeElapsed()
 std::string Engine::ParseClassName(std::string className)
 {
 	// Workaround for broken unrealscript code referencing windrv.windowsclient directly
-	if (className == "windrv.windowsclient")
+	if (StrTools::equals_ignore_case(className, "windrv.windowsclient"))
 	{
-		className = "ini:Engine.ViewportManager";
+		className = "ini:Engine.Engine.ViewportManager";
 	}
 
 	if (className.size() < 4 || className.substr(0, 4) != "ini:")
