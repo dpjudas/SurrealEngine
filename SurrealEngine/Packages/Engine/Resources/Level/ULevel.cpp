@@ -61,13 +61,16 @@ void ULevel::Save(PackageStreamWriter* stream)
 
 void ULevel::TickActor(float elapsed, UActor* actor)
 {
-	if (!actor)
+	static int depth = 0;
+	if (!actor || depth > 16)
 		return;
 
 	// If we have an owner, tick it first
 	if (!actor->bDeleteMe() && actor->Owner())
 	{
+		depth++;
 		TickActor(elapsed, actor->Owner());
+		depth--;
 	}
 
 	// Do we have an actor? is it deleted? did it already tick?
