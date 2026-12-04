@@ -1126,6 +1126,11 @@ void D3D11RenderDevice::ReleaseScenePass()
 		pipeline.BlendState.reset();
 		pipeline.DepthStencilState.reset();
 	}
+	for (auto& pipeline : ScenePass.StencilPipelines)
+	{
+		pipeline.BlendState.reset();
+		pipeline.DepthStencilState.reset();
+	}
 	for (int i = 0; i < 2; i++)
 	{
 		ScenePass.LinePipeline[i].BlendState.reset();
