@@ -138,6 +138,7 @@ void File::delete_always(const std::string& filename)
 
 void File::rename(const std::string& sourceName, const std::string& destinationName)
 {
+	try_delete(destinationName);
 	std::filesystem::rename(sourceName, destinationName);
 }
 
@@ -237,6 +238,7 @@ void File::delete_always(const std::string& filename)
 
 void File::rename(const std::string& sourceName, const std::string& destinationName)
 {
+	try_delete(destinationName);
 	std::filesystem::rename(sourceName, destinationName);
 }
 
