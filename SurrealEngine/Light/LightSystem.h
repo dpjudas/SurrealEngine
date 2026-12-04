@@ -35,7 +35,7 @@ public:
 		vec3 dynamicLight(0.0f);
 		if (!unlit)
 		{
-			for (int i = 0, count = NumLights; i < count; i++)
+			for (int i = 0, count = std::min(NumLights, (int)MaxLights); i < count; i++)
 			{
 				vec3 L = Lights[i].Location - location;
 
@@ -47,6 +47,7 @@ public:
 					float attenuation = LightDistanceFalloff(distsqr);
 
 					// Diffuse light contribution
+					if (lensqr <= 0.0001f) continue;
 					float rcplen = 1.0f / std::sqrt(lensqr);
 					L *= rcplen;
 					float d = dot(L, normal);
@@ -81,7 +82,7 @@ public:
 	vec4 GetVertexFog(const vec3& location)
 	{
 		vec4 color(0.0f);
-		if (NumFogBalls == 0)
+		if (NumFogBalls <= 0)
 			return color;
 #ifndef NOFOG
 		vec3 view = CameraLocation;
@@ -91,10 +92,14 @@ public:
 #else
 		float depth = std::sqrt(dot(rayDirection, rayDirection));
 #endif
+		if (depth <= 0.0001f)
+			return color;
 		rayDirection *= (1.0f / depth);
 
-		for (int i = 0, count = NumFogBalls; i < count; i++)
+		for (int i = 0, count = std::min(NumFogBalls, (int)MaxFogBalls); i < count; i++)
 		{
+			if (FogBalls[i].radius <= 0.0001f)
+				continue;
 			float fogamount = std::min(SphereDensity(view, rayDirection, FogBalls[i].lightpos, FogBalls[i].radius, depth) * 4.0f * FogBalls[i].brightness, 1.0f);
 			float alpha = std::min(fogamount * FogBalls[i].fog * 2.0f, 1.0f);
 			float invalpha = 1.0f - alpha;
@@ -160,7 +165,7 @@ public:
 		float InvRadiusSquared;
 		vec3 Color;
 	} Lights[MaxLights];
-	int NumLights;
+	int NumLights = 0;
 
 	// Fog:
 
@@ -173,7 +178,7 @@ public:
 		float radius;
 		vec3 lightpos;
 	} FogBalls[MaxFogBalls];
-	int NumFogBalls;
+	int NumFogBalls = 0;
 };
 
 class LightSystem
