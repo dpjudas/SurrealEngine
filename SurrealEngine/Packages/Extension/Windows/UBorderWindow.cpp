@@ -28,24 +28,59 @@ void UBorderWindow::SetBorderMargins(std::optional<float> NewLeft, std::optional
 
 void UBorderWindow::SetBorders(std::optional<UObject*> bordTL, std::optional<UObject*> bordTR, std::optional<UObject*> bordBL, std::optional<UObject*> bordBR, std::optional<UObject*> bordL, std::optional<UObject*> bordR, std::optional<UObject*> bordT, std::optional<UObject*> bordB, std::optional<UObject*> newCenter)
 {
+	float top = 0.0f;
+	float left = 0.0f;
+	float right = 0.0f;
+	float bottom = 0.0f;
 	if (bordTL)
+	{
 		borderTopLeft() = UObject::Cast<UTexture>(*bordTL);
+		left = std::max((float)borderTopLeft()->USize(), left);
+		top = std::max((float)borderTopLeft()->VSize(), top);
+	}
 	if (bordTR)
+	{
 		borderTopRight() = UObject::Cast<UTexture>(*bordTR);
+		right = std::max((float)borderTopRight()->USize(), right);
+		top = std::max((float)borderTopRight()->VSize(), top);
+	}
 	if (bordBL)
+	{
 		borderBottomLeft() = UObject::Cast<UTexture>(*bordBL);
+		left = std::max((float)borderBottomLeft()->USize(), left);
+		bottom = std::max((float)borderBottomLeft()->VSize(), bottom);
+	}
 	if (bordBR)
+	{
 		borderBottomRight() = UObject::Cast<UTexture>(*bordBR);
+		right = std::max((float)borderBottomRight()->USize(), right);
+		bottom = std::max((float)borderBottomRight()->VSize(), bottom);
+	}
 	if (bordL)
+	{
 		borderLeft() = UObject::Cast<UTexture>(*bordL);
+		left = std::max((float)borderLeft()->USize(), left);
+	}
 	if (bordR)
+	{
 		borderRight() = UObject::Cast<UTexture>(*bordR);
+		right = std::max((float)borderRight()->USize(), right);
+	}
 	if (bordT)
+	{
 		borderTop() = UObject::Cast<UTexture>(*bordT);
+		top = std::max((float)borderTop()->VSize(), top);
+	}
 	if (bordB)
+	{
 		borderBottom() = UObject::Cast<UTexture>(*bordB);
+		bottom = std::max((float)borderBottom()->VSize(), bottom);
+	}
 	if (newCenter)
+	{
 		center() = UObject::Cast<UTexture>(*newCenter);
+	}
+	SetBorderMargins(left, right, top, bottom);
 }
 
 void UBorderWindow::SetMoveCursors(std::optional<UObject*> Move, std::optional<UObject*> hMove, std::optional<UObject*> vMove, std::optional<UObject*> tlMove, std::optional<UObject*> trMove)
@@ -100,19 +135,15 @@ void UBorderWindow::DrawWindow(UGC* gc)
 		borderTopLeft(),
 		borderTopRight(),
 		borderBottomLeft(),
-		borderLeft(),
 		borderBottomRight(),
+		borderLeft(),
 		borderRight(),
 		borderTop(),
 		borderBottom(),
 		center()
 	};
 
-	gc->DrawBorders(
-		0.0f, 0.0f,
-		Width(), Height(),
-		childLeftMargin(), childRightMargin(),
-		childTopMargin(), childBottomMargin(), borders, {}, {});
+	gc->DrawBorders(0.0f, 0.0f, Width(), Height(), 0.0f, 0.0f, 0.0f, 0.0f, borders, {}, {});
 
 	UWindow::DrawWindow(gc);
 	//DrawDebugBox(gc);
