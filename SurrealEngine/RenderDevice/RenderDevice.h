@@ -28,6 +28,7 @@ struct SceneNode
 	mat4 Projection;
 
 	vec4 NearClip = vec4(0.0f, 0.0f, 1.0f, -1.0f);
+	vec4 PortalClip = vec4(0.0f, 0.0f, 1.0f, -1.0f);
 	float Zoom = 1.0f;
 };
 

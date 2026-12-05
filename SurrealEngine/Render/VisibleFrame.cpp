@@ -20,7 +20,7 @@ void VisibleFrame::Process(const vec3& location, const mat4& worldToView, const 
 	MirrorFlag = mirrorFlag;
 	PortalDepth = portalDepth;
 
-	SetupSceneFrame(worldToView);
+	SetupSceneFrame(worldToView, portalPlane);
 
 	Clipper.numDrawSpans = 0;
 	Clipper.numSurfs = 0;
@@ -41,7 +41,7 @@ void VisibleFrame::Process(const vec3& location, const mat4& worldToView, const 
 	ProcessNode(&engine->Level->Model->Nodes[0]);
 }
 
-void VisibleFrame::SetupSceneFrame(const mat4& worldToView)
+void VisibleFrame::SetupSceneFrame(const mat4& worldToView, const vec4& portalPlane)
 {
 	Frame.XB = engine->viewport->ViewportX();
 	Frame.YB = engine->viewport->ViewportY();
@@ -98,6 +98,11 @@ void VisibleFrame::SetupSceneFrame(const mat4& worldToView)
 	float RFX2 = 2.0f * RProjZ / Frame.FX;
 	float RFY2 = 2.0f * RProjZ * Aspect / Frame.FY;
 	Frame.Projection = mat4::frustum(-RProjZ, RProjZ, -Aspect * RProjZ, Aspect * RProjZ, 1.0f, 32768.0f, handedness::left, clipzrange::zero_positive_w);
+
+	// Convert plane
+	vec3 pointOnPlane = (worldToView * vec4(portalPlane.xyz() * -portalPlane.w, 1.0f)).xyz();
+	vec3 planeNormal = mat3(worldToView) * portalPlane.xyz();
+	Frame.PortalClip = vec4(planeNormal, -dot(planeNormal, pointOnPlane));
 }
 
 void VisibleFrame::ProcessNode(BspNode* node)

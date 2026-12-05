@@ -2014,6 +2014,7 @@ void GLRenderDevice::EndFlash()
 		SceneConstants.ObjectToProjection = mat4::identity();
 		SceneConstants.ObjectToView = mat4::identity();
 		SceneConstants.NearClip = vec4(0.0f, 0.0f, 0.0f, 0.0f);
+		SceneConstants.PortalClip = vec4(0.0f, 0.0f, 0.0f, 0.0f);
 
 		SetBufferData(GL_UNIFORM_BUFFER, GL_STREAM_DRAW, ScenePass.ConstantBuffer.get(), &SceneConstants, sizeof(GLScenePushConstants));
 
@@ -2075,6 +2076,7 @@ void GLRenderDevice::SetSceneNode(SceneNode* Frame)
 
 	SceneConstants.ObjectToView = Frame->WorldToView * Frame->ObjectToWorld;
 	SceneConstants.NearClip = Frame->NearClip;
+	SceneConstants.PortalClip = Frame->PortalClip;
 
 	SetBufferData(GL_UNIFORM_BUFFER, GL_STREAM_DRAW, ScenePass.ConstantBuffer.get(), &SceneConstants, sizeof(GLScenePushConstants));
 }

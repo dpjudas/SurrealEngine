@@ -1059,6 +1059,7 @@ void VulkanRenderDevice::SetSceneNode(SceneNode* Frame)
 
 	pushconstants.objectToView = Frame->WorldToView * Frame->ObjectToWorld;
 	pushconstants.nearClip = Frame->NearClip;
+	pushconstants.portalClip = Frame->PortalClip;
 }
 
 void VulkanRenderDevice::PrecacheTexture(TextureInfo& Info, uint32_t PolyFlags)

@@ -31,6 +31,7 @@ std::string D3D11FileResource::readAllText(const std::string& filename)
 				float4 color : PixelColor;
 				uint hitIndex : PixelHitIndex;
 				float nearClipDistance : SV_ClipDistance0;
+				float portalClipDistance : SV_ClipDistance1;
 			};
 
 			cbuffer Uniforms
@@ -38,6 +39,7 @@ std::string D3D11FileResource::readAllText(const std::string& filename)
 				float4x4 ObjectToProjection;
 				float4x4 ObjectToView;
 				float4 NearClip;
+				float4 PortalClip;
 				uint HitIndex;
 				uint Padding1, Padding2, Padding3;
 			}
@@ -47,6 +49,7 @@ std::string D3D11FileResource::readAllText(const std::string& filename)
 				Output output;
 				output.pos = mul(ObjectToProjection, float4(input.Position, 1.0));
 				output.nearClipDistance = dot(NearClip, mul(ObjectToView, float4(input.Position, 1.0)));
+				output.portalClipDistance = dot(PortalClip, mul(ObjectToView, float4(input.Position, 1.0)));
 				output.flags = input.Flags;
 				output.texCoord = input.TexCoord;
 				output.texCoord2 = input.TexCoord2;
