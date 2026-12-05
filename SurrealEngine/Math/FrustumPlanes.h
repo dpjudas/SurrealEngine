@@ -23,9 +23,9 @@ public:
 
 	vec4 planes[6];
 
-private:
 	static IntersectionTestResult planeAABB(const vec4& plane, const BBox& aabb);
 
+private:
 	static vec4 leftFrustumPlane(const mat4& matrix);
 	static vec4 rightFrustumPlane(const mat4& matrix);
 	static vec4 topFrustumPlane(const mat4& matrix);

@@ -25,7 +25,7 @@ void VisibleFrame::Process(const vec3& location, const mat4& worldToView, const 
 	Clipper.numDrawSpans = 0;
 	Clipper.numSurfs = 0;
 	Clipper.numTris = 0;
-	Clipper.Setup(Frame.Projection * Frame.WorldToView * Frame.ObjectToWorld, portalSpans, portalPlane);
+	Clipper.Setup(Frame.Projection * Frame.WorldToView * Frame.ObjectToWorld, Frame.ObjectToWorld, portalSpans, portalPlane);
 
 	ViewLocation = vec4(location, 1.0f);
 	ViewZone = FindZoneAt(location);
@@ -262,7 +262,7 @@ void VisibleFrame::ProcessNodeSurface(BspNode* node, bool front)
 			Array<PortalSpan> spans = Clipper.CheckPortal(points, numverts);
 			if (!spans.empty())
 			{
-				for (auto& p : Portals)
+				/*for (auto& p : Portals)
 				{
 					if (!p.WarpZone && !p.SkyZone) // To do: how do we best merge mirrors using the same plane?
 					{
@@ -270,7 +270,7 @@ void VisibleFrame::ProcessNodeSurface(BspNode* node, bool front)
 						p.Spans.insert(p.Spans.end(), spans.begin(), spans.end());
 						return;
 					}
-				}
+				}*/
 
 				VisiblePortal portal;
 				portal.Nodes.push_back(info);
@@ -468,13 +468,18 @@ void VisibleFrame::DrawPortals()
 			UModel* model = engine->Level->Model;
 			const BspSurface& surface = model->Surfaces[portal.Nodes.front().Node->Surf];
 			vec3 v = model->Points[surface.pBase];
-			vec3 n = model->Vectors[surface.vNormal];
+			vec3 n = normalize(model->Vectors[surface.vNormal]);
+
+			vec4 mirrorPlane(n, -dot(v, n));
+			vec3 mirrorOffset = mirrorPlane.xyz() * mirrorPlane.w;
 			mat4 mirrorRotation = mat4::mirror(n);
-			mat4 mirrorToView = Frame.WorldToView * mat4::translate(v) * mirrorRotation * mat4::translate(-v);
-			vec4 portalPlane(n, -dot(v, n));
+			mat4 mirrorToView = Frame.WorldToView * mat4::translate(-mirrorOffset) * mirrorRotation * mat4::translate(mirrorOffset);
+
+			float distanceToPlane = dot(mirrorPlane, ViewLocation);
+			vec3 mirrorViewLocation = ViewLocation.xyz() - 2.0f * distanceToPlane * n;
 
 			VisibleFrame mirrorframe;
-			mirrorframe.Process(ViewLocation.xyz(), mirrorToView, ViewRotation * Coords::FromMatrix(mirrorRotation).Inverse(), !MirrorFlag, PortalDepth + 1, portal.Spans, portalPlane);
+			mirrorframe.Process(mirrorViewLocation, mirrorToView, ViewRotation * Coords::FromMatrix(mirrorRotation).Inverse(), !MirrorFlag, PortalDepth + 1, portal.Spans, mirrorPlane);
 			Device->SetSceneNode(&mirrorframe.Frame);
 			mirrorframe.Draw();
 		}
