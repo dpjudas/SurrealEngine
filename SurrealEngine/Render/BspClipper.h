@@ -37,8 +37,8 @@ public:
 	int numSurfs = 0;
 	int numTris = 0;
 
-	static const int ViewportWidth = 2048;
-	static const int ViewportHeight = 1080;
+	static constexpr int ViewportWidth = 2048;
+	static constexpr int ViewportHeight = 1080;
 
 private:
 	bool IsVisible(int16_t y, int16_t x0, int16_t x1);
