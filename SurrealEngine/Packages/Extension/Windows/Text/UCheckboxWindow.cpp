@@ -135,10 +135,5 @@ bool UCheckboxWindow::MouseButtonPressed(float pointX, float pointY, EInputKey b
 bool UCheckboxWindow::MouseButtonReleased(float pointX, float pointY, EInputKey button, int numClicks)
 {
 	SetToggle(!GetToggle());
-	for (UWindow* cur = this; cur != nullptr; cur = cur->parentOwner())
-	{
-		if (ToggleChanged(this, GetToggle()))
-			break;
-	}
 	return true;
 }

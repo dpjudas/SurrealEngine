@@ -89,7 +89,7 @@ public:
 	struct Column
 	{
 		EHAlign align = EHAlign::Left;
-		Color color;
+		std::optional<Color> color;
 		UFont* font = nullptr;
 		std::string title;
 		uint8_t type = 0;

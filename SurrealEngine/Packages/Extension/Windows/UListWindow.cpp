@@ -96,7 +96,7 @@ void UListWindow::GetColumnColor(int colIndex, Color& colColor)
 	if (colIndex < 0 || (size_t)colIndex >= columns.size())
 		colColor = { 255, 255, 255, 255 };
 	else
-		colColor = columns[colIndex].color;
+		colColor = columns[colIndex].color ? *columns[colIndex].color : TextColor();
 }
 
 UObject* UListWindow::GetColumnFont(int colIndex)
@@ -656,13 +656,9 @@ void UListWindow::DrawWindow(UGC* gc)
 				if (UFont* colFont = col.font ? col.font : font)
 				{
 					if (!item.selected)
-						gc->SetTextColor(col.color);
+						gc->SetTextColor(col.color ? *col.color : TextColor());
 					gc->SetFont(colFont);
 					gc->SetAlignments((uint8_t)col.align, (uint8_t)EVAlign::Center);
-
-					//if (!item.selected)
-					//	gc->SetTextColor(col.color);
-
 					if (col.width > margin * 2.0f)
 						gc->DrawText(x, y, col.width - margin, lineHeight, item.cells[colIndex]);
 				}
