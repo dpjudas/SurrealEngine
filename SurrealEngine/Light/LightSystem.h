@@ -91,6 +91,8 @@ public:
 #else
 		float depth = std::sqrt(dot(rayDirection, rayDirection));
 #endif
+		if (depth <= 0.0001f)
+			return color;
 		rayDirection *= (1.0f / depth);
 
 		for (int i = 0, count = NumFogBalls; i < count; i++)
@@ -160,7 +162,7 @@ public:
 		float InvRadiusSquared;
 		vec3 Color;
 	} Lights[MaxLights];
-	int NumLights;
+	int NumLights = 0;
 
 	// Fog:
 
@@ -173,7 +175,7 @@ public:
 		float radius;
 		vec3 lightpos;
 	} FogBalls[MaxFogBalls];
-	int NumFogBalls;
+	int NumFogBalls = 0;
 };
 
 class LightSystem

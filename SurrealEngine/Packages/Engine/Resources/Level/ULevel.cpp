@@ -64,18 +64,22 @@ void ULevel::TickActor(float elapsed, UActor* actor)
 	if (!actor)
 		return;
 
+	// Already ticked this?
+	if (actor->bTicked() == ticked)
+		return;
+
+	// Mark actor as ticked
+	actor->bTicked() = ticked;
+
 	// If we have an owner, tick it first
 	if (!actor->bDeleteMe() && actor->Owner())
 	{
 		TickActor(elapsed, actor->Owner());
 	}
 
-	// Do we have an actor? is it deleted? did it already tick?
-	if (actor->bDeleteMe() || actor->bTicked() == ticked)
+	// Is the actor deleted?
+	if (actor->bDeleteMe())
 		return;
-
-	// Mark actor as ticked
-	actor->bTicked() = ticked;
 
 	// Tick the actor for this turn
 	actor->Tick(elapsed);
@@ -108,7 +112,7 @@ void ULevel::Tick(float elapsed, bool gamePaused)
 	{
 		for (size_t i = 0; i < Actors.size(); i++)
 		{
-			if (UObject::TryCast<UPlayerPawn>(Actors[i]) || Actors[i]->bAlwaysTick())
+			if (UObject::TryCast<UPlayerPawn>(Actors[i]) || (Actors[i] && Actors[i]->bAlwaysTick()))
 				TickActor(elapsed, Actors[i]);
 		}
 	}

@@ -330,7 +330,7 @@ void LightSystem::InitVertexLight(VertexLight& out, UActor* actor, UZoneInfo* zo
 			light->FogInfo.location = light->Location();
 		}
 
-		if (light->FogInfo.brightness <= 0.0f || !IsFogballBetweenCameraAndMesh(out.CameraLocation, boundingSphere.xyz(), boundingSphere.w, light->FogInfo.location, light->FogInfo.radius))
+		if (light->FogInfo.brightness <= 0.0f || light->FogInfo.radius <= 0.0001f || !IsFogballBetweenCameraAndMesh(out.CameraLocation, boundingSphere.xyz(), boundingSphere.w, light->FogInfo.location, light->FogInfo.radius))
 			continue;
 
 		out.FogBalls[fogIndex].fogcolor = light->FogInfo.fogcolor;
