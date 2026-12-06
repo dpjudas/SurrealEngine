@@ -25,8 +25,8 @@ public:
 	bool CompareLessElement(const void* v1, const void* v2) override;
 
 	void SetValueFromString(void* data, const std::string& valueString) override;
+	std::string GetValueAsString(const void* data) override;
 	bool IsDefaultValue(void* val) override;
-	std::string PrintValue(const void* data) override;
 
 	GCAllocation* MarkPropertyElement(GCAllocation* marklist, void* data) override { return marklist; }
 

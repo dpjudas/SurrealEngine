@@ -224,7 +224,7 @@ void UStructProperty::GetExportText(std::string& buf, const std::string& whitesp
 	}
 }
 
-std::string UStructProperty::PrintValue(const void* data)
+std::string UStructProperty::GetValueAsString(const void* data)
 {
 	if (Struct)
 	{
@@ -239,14 +239,14 @@ std::string UStructProperty::PrintValue(const void* data)
 					print += ", ";
 				print += fieldprop->Name.ToString();
 				print += "=";
-				print += fieldprop->PrintValue(d + fieldprop->DataOffset.DataOffset);
+				print += fieldprop->GetValueAsString(d + fieldprop->DataOffset.DataOffset);
 			}
 		}
 		return "(" + print + ")";
 	}
 	else
 	{
-		return "null struct";
+		return {};
 	}
 }
 

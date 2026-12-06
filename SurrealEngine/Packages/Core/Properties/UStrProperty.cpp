@@ -48,6 +48,11 @@ void UStrProperty::SetValueFromString(void* data, const std::string& valueString
 	*(std::string*)data = valueString;
 }
 
+std::string UStrProperty::GetValueAsString(const void* data)
+{
+	return *(std::string*)data;
+}
+
 std::string UStrProperty::PrintValue(const void* data)
 {
 	return '"' + *(std::string*)data + '"';

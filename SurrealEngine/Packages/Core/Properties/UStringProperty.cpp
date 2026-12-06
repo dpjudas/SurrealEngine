@@ -34,6 +34,11 @@ void UStringProperty::SetValueFromString(void* data, const std::string& valueStr
 	*(std::string*)data = valueString;
 }
 
+std::string UStringProperty::GetValueAsString(const void* data)
+{
+	return *(std::string*)data;
+}
+
 std::string UStringProperty::PrintValue(const void* data)
 {
 	return '"' + *(std::string*)data + '"';

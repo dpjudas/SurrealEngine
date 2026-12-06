@@ -33,7 +33,7 @@ void UNameProperty::SetValueFromString(void* data, const std::string& valueStrin
 	*(NameString*)data = NameString(valueString);
 }
 
-std::string UNameProperty::PrintValue(const void* data)
+std::string UNameProperty::GetValueAsString(const void* data)
 {
 	return ((NameString*)data)->ToString();
 }

@@ -104,12 +104,12 @@ void UBoolProperty::SetValueFromString(void* data, const std::string& valueStrin
 	SetBool(data, value);
 }
 
+std::string UBoolProperty::GetValueAsString(const void* data)
+{
+	return GetBool(data) ? "True" : "False";
+}
+
 bool UBoolProperty::IsDefaultValue(void* val)
 {
 	return GetBool(val) == false;
-}
-
-std::string UBoolProperty::PrintValue(const void* data)
-{
-	return GetBool(data) ? "True" : "False";
 }

@@ -881,7 +881,7 @@ void NObject::GetPropertyText(UObject* Self, const std::string& PropName, std::s
 		if (prop->Name == PropName)
 		{
 			void* data = Self->PropertyData.Ptr(prop);
-			ReturnValue = prop->PrintValue(data);
+			ReturnValue = prop->GetValueAsString(data);
 			return;
 		}
 	}

@@ -330,7 +330,6 @@ public:
 
 	void CriticalDelete();
 
-	std::string PrintProperties();
 	Array<UProperty*> GetAllProperties();
 	Array<UProperty*> GetAllUserEditableProperties();
 	Array<UProperty*> GetAllTravelProperties();

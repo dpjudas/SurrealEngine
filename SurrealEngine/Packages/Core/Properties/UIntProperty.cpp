@@ -29,14 +29,14 @@ void UIntProperty::SaveValue(void* data, PackageStreamWriter* stream)
 	stream->WriteInt32(*static_cast<int32_t*>(data));
 }
 
-std::string UIntProperty::PrintValue(const void* data)
-{
-	return std::to_string(*(int32_t*)data);
-}
-
 bool UIntProperty::IsDefaultValue(void* val)
 {
 	return *(int*)val == 0;
+}
+
+std::string UIntProperty::GetValueAsString(const void* data)
+{
+	return std::to_string(*(int32_t*)data);
 }
 
 void UIntProperty::SetValueFromString(void* data, const std::string& valueString)

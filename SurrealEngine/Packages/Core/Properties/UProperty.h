@@ -99,7 +99,14 @@ public:
 	virtual void GetExportText(std::string& buf, const std::string& whitespace, UObject* obj, UObject* defobj, int i);
 	virtual void GetExportText(std::string& buf, const std::string& whitespace, void* objval, void* defval, int i);
 	virtual bool IsDefaultValue(void* val) { return false; }
-	virtual std::string PrintValue(const void* data) { return "?"; }
+
+	// Prints the property in a way meant to be read by a human (i.e. via the debugger)
+	virtual std::string PrintValue(const void* data) { return GetValueAsString(data); }
+
+	// Returns the property as a string that can be safely parsed again by SetValueFromString
+	virtual std::string GetValueAsString(const void* data);
+
+	// Sets a value in the same format that GetValueAsString uses
 	virtual void SetValueFromString(void* data, const std::string& valueString);
 
 	static void ThrowIfTypeMismatch(const PropertyHeader& header, UnrealPropertyType type);

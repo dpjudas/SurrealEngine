@@ -231,7 +231,7 @@ bool UObject::HasProperty(const NameString& name) const
 std::string UObject::GetPropertyAsString(const NameString& propName) const
 {
 	UProperty* prop = GetMemberProperty(propName);
-	return prop->PrintValue(PropertyData.Ptr(prop));
+	return prop->GetValueAsString(PropertyData.Ptr(prop));
 }
 
 void UObject::SetPropertyFromString(const NameString& name, const std::string& value)
@@ -423,22 +423,6 @@ bool UObject::IsEventDisabled(EventName name) const
 	NameString stateName = GetStateName();
 	auto it = DisabledEvents.find(stateName);
 	return it != DisabledEvents.end() && it->second.find(ToNameString(name)) != it->second.end();
-}
-
-std::string UObject::PrintProperties()
-{
-	std::string result;
-
-	for (UProperty* prop : PropertyData.Class->Properties)
-	{
-		result += prop->Name.ToString();
-		result += " = ";
-		void* ptr = PropertyData.Ptr(prop);
-		result += prop->PrintValue(ptr);
-		result += "\n";
-	}
-
-	return result;
 }
 
 Array<UProperty*> UObject::GetAllProperties()

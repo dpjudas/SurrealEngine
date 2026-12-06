@@ -164,6 +164,12 @@ void UProperty::GetExportText(std::string& buf, const std::string& whitespace, v
 	buf += '=' + PrintValue(objval);
 }
 
+std::string UProperty::GetValueAsString(const void* data)
+{
+	//Exception::Throw("GetValueAsString() is unimplemented on this Property type!");
+	return {};
+}
+
 void UProperty::SetValueFromString(void* data, const std::string& valueString)
 {
 	//Exception::Throw("SetValueFromString() is unimplemented on this Property type!");

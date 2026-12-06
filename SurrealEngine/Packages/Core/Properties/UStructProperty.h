@@ -30,8 +30,8 @@ public:
 	bool CompareLessElement(const void* v1, const void* v2) override;
 
 	void GetExportText(std::string& buf, const std::string& whitespace, UObject* obj, UObject* defobj, int i) override;
-	std::string PrintValue(const void* data) override;
 	void SetValueFromString(void* data, const std::string& valueString) override;
+	std::string GetValueAsString(const void* data) override;
 
 	GCAllocation* MarkPropertyElement(GCAllocation* marklist, void* data) override;
 

@@ -42,18 +42,18 @@ void UByteProperty::SaveValue(void* data, PackageStreamWriter* stream)
 	stream->WriteUInt8(*static_cast<uint8_t*>(data));
 }
 
-std::string UByteProperty::PrintValue(const void* data)
+bool UByteProperty::IsDefaultValue(void* val)
+{
+	return *(uint8_t*)val == 0;
+}
+
+std::string UByteProperty::GetValueAsString(const void* data)
 {
 	uint8_t val = *(uint8_t*)data;
 	if (EnumType && val < EnumType->ElementNames.size())
 		return EnumType->ElementNames[val].ToString();
 
 	return std::to_string(*(uint8_t*)data);
-}
-
-bool UByteProperty::IsDefaultValue(void* val)
-{
-	return *(uint8_t*)val == 0;
 }
 
 void UByteProperty::SetValueFromString(void* data, const std::string& valueString)

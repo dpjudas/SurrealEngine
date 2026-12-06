@@ -29,11 +29,6 @@ void UFloatProperty::SaveValue(void* data, PackageStreamWriter* stream)
 	stream->WriteFloat(*static_cast<float*>(data));
 }
 
-std::string UFloatProperty::PrintValue(const void* data)
-{
-	return std::to_string(*(float*)data);
-}
-
 bool UFloatProperty::IsDefaultValue(void* val)
 {
 	return *(float*)val == 0.0f;
@@ -42,4 +37,9 @@ bool UFloatProperty::IsDefaultValue(void* val)
 void UFloatProperty::SetValueFromString(void* data, const std::string& valueString)
 {
 	*(float*)data = Convert::to_float(valueString);
+}
+
+std::string UFloatProperty::GetValueAsString(const void* data)
+{
+	return std::to_string(*(float*)data);
 }

@@ -42,18 +42,18 @@ void UObjectProperty::SaveValue(void* data, PackageStreamWriter* stream)
 	stream->WriteObject(*static_cast<UObject**>(data));
 }
 
-std::string UObjectProperty::PrintValue(const void* data)
-{
-	UObject* obj = *(UObject**)data;
-	if (obj)
-		return obj->Class->Name.ToString() + '\'' + obj->Name.ToString()/*obj->package->GetExportName(obj->exportIndex)*/ + '\'';
-	else
-		return "None";
-}
-
 bool UObjectProperty::IsDefaultValue(void* val)
 {
 	return *(UObject**)val == nullptr;
+}
+
+std::string UObjectProperty::GetValueAsString(const void* data)
+{
+	UObject* obj = *(UObject**)data;
+	if (obj)
+		return obj->Class->Name.ToString() + '\'' + obj->Name.ToString() + '\'';
+	else
+		return "None";
 }
 
 void UObjectProperty::SetValueFromString(void* data, const std::string& valueString)
