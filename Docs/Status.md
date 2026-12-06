@@ -25,27 +25,27 @@ At the time of this writing, SurrealEngine can **detect** the following UE1 game
 ## General Engine bugs (affects all games)
 * Movers:
   - Projectiles pass through some movers
+  - Some projectiles don't bounce off movers when they should.
   - It is possible to get stuck on some movers when approached from certain angles
   - Encroachment stuff isn't implemented, so movers don't crush anything or return back to their previous position.
-* Mirrors/reflections rendering is a bit buggy, especially around the edges of world geometry.
 * Portals:
   - They somewhat work, but might end up "pushing" players/projectiles in unexpected directions.
+  - Traces cannot go through portals.
 * Semisolid brushes are finicky. Usually you'll fall through them as if they weren't there.
 * Bot and Scripted Pawn AI while better than before, still isn't fully functional.
 * Bots literally rotate their entire body (feet off the ground) to look up/down in ways they shouldn't be able to.
 * Waving water textures at the end of waterfalls render broken. Easily observable in NyLeve's Falls (Unreal) or DM-ArcaneTemple (UT)
 * Underwater collisions are somewhat buggy, especially on Klingon Honor Guard
+* Walking doesn't prevent you from falling off the edges.
 * If the player currently has a power-up active that tints the screen (like Invisibility or Energy Amplifier), the tint remains
 (and accumulates if a new power-up of the same type is picked up and activated) until the player switches to a different map.
 * viewclass command crashes with null deref.
 * Sometimes opening a map crashes the engine with a "Failed to spawn the player actor" error.
-* Sounds may become too loud (e.g. Pulse Rifle secondary fire, minigun firing sound)
 * Inventory from loaded saves do NOT transfer to the next map.
 * Saving packages (.u[xx] files, game saves, etc.) functionality is not fully implemented yet.
 * There is no networking support at all.
 * By design, native mods will never work with SE. Thankfully these kind of mods are extremely rare.
 * **[Linux/SurrealWidgets]** - Wayland backend is somewhat buggy due to Wayland APIs being unpleasant to work with, to name a few things:
-  - Menus don't properly position themselves.
   - Sometimes menus remain persistent (due to rapidly switching?)
   - Running any SurrealWidgets app (launcher/SurrealEditor) on GNOME will probably lead to not being able to move the window around, 
   because SurrealWidgets has no custom window decorations (as it uses server side decorations when they're available)
@@ -62,8 +62,8 @@ At the time of this writing, SurrealEngine can **detect** the following UE1 game
 * [227*] Many new native functions/features are not yet implemented.
 * [227i] Translator Scale option does not do anything.
 * Some UPak native functions are not implemented yet.
+* Wrong song subsection plays in NyLeve's Falls
 * Nali Fruit Seeds and ASMDs in a map don't render, but are pickable.
-* ASMD tertiary fire rings render wrong.
 
 ## Unreal Tournament
 
@@ -71,7 +71,7 @@ At the time of this writing, SurrealEngine can **detect** the following UE1 game
 
 469c version of the game also launches. So far the touch events doesn't work.
 
-Anything beyond 469c currently won't boot.
+469e also boots if its installed via OldUnreal's installers.
 
 ### Known bugs:
 * [469*] Many new native functions/features are not yet implemented.
@@ -84,10 +84,8 @@ Anything beyond 469c currently won't boot.
 
 ### Known bugs:
 * Some native functions are still not implemented.
-* Conversation system is not fully implemented yet.
 * If you click on the area where the saves should be in the Load Game menu the buttons below stop working so you cannot go back.
-* In-game HUD has some missing text.
-* DataCubes and books cannot be read yet.
+* Some text animations in the HUD does not work.
 
 ## Tactical-Ops: Assault on Terror
 
