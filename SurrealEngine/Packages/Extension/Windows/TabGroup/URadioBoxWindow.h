@@ -13,7 +13,7 @@ public:
 
 	void InitWindow() override;
 	void ParentRequestedPreferredSize(bool bWidthSpecified, float& preferredWidth, bool bHeightSpecified, float& preferredHeight) override;
-	void ConfigurationChanged() override;
+	bool ToggleChanged(UWindow* button, bool bNewToggle) override;
 
 	BitfieldBool bOneCheck() { return BoolValue(PropOffsets_RadioBoxWindow.bOneCheck); }
 	UToggleWindow*& currentSelection() { return Value<UToggleWindow*>(PropOffsets_RadioBoxWindow.currentSelection); }

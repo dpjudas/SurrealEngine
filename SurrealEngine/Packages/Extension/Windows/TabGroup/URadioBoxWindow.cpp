@@ -1,6 +1,7 @@
 
 #include "Precomp.h"
 #include "URadioBoxWindow.h"
+#include "Packages/Extension/Windows/Text/UToggleWindow.h"
 #include "Utils/Logger.h"
 
 void URadioBoxWindow::InitWindow()
@@ -29,46 +30,22 @@ void URadioBoxWindow::ParentRequestedPreferredSize(bool bWidthSpecified, float& 
 	}
 }
 
-void URadioBoxWindow::ConfigurationChanged()
+bool URadioBoxWindow::ToggleChanged(UWindow* button, bool bNewToggle)
 {
-	/*
-	if (bSizeChildrenToParent())
-	{
-		int childCount = 0;
-		for (auto cur = firstChild(); cur; cur = cur->nextSibling())
-		{
-			if (cur->bIsVisible())
-				childCount++;
-		}
-		if (childCount == 0)
-			return;
+	// Can we get away with this? Or do we have to recursively search all descendants of the RadioBoxWindow?
 
-		float totalWidth = Width();
-		float h = Height();
-		float x = 0.0f;
-		int idx = 0;
-		for (auto cur = firstChild(); cur; cur = cur->nextSibling())
-		{
-			if (cur->bIsVisible())
-			{
-				float w = totalWidth * idx / childCount;
-				cur->ConfigureChild(x, 0.0f, w, h);
-				x += w;
-				idx++;
-			}
-		}
-	}
-	else if (!bSizeParentToChildren())
+	for (auto cur = button->prevSibling(); cur; cur = cur->prevSibling())
 	{
-		float x = 0.0f;
-		for (auto cur = firstChild(); cur; cur = cur->nextSibling())
-		{
-			float w = 0.0f, h = 0.0f;
-			cur->QueryPreferredSize(w, h);
-			cur->ConfigureChild(x, 0.0f, w, h);
-			x += w;
-		}
+		if (auto curToggle = UObject::TryCast<UToggleWindow>(cur))
+			curToggle->isToggled = false;
 	}
-	*/
-	UTabGroupWindow::ConfigurationChanged();
+
+	for (auto cur = button->nextSibling(); cur; cur = cur->nextSibling())
+	{
+		if (auto curToggle = UObject::TryCast<UToggleWindow>(cur))
+			curToggle->isToggled = false;
+	}
+
+	UWindow::ToggleChanged(button, bNewToggle);
+	return true;
 }
