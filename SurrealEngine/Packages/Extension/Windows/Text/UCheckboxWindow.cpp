@@ -29,8 +29,12 @@ void UCheckboxWindow::SetCheckboxTextures(std::optional<UObject*> newToggleOff, 
 		toggleOn() = UObject::Cast<UTexture>(*newToggleOn);
 	if (newTextureWidth)
 		textureWidth() = *newTextureWidth;
+	else if (toggleOff())
+		textureWidth() = (float)toggleOff()->USize();
 	if (newTextureHeight)
 		textureHeight() = *newTextureHeight;
+	else if (toggleOff())
+		textureHeight() = (float)toggleOff()->VSize();
 }
 
 void UCheckboxWindow::ShowCheckboxOnRightSide(std::optional<bool> bRight)
@@ -64,27 +68,52 @@ void UCheckboxWindow::DrawWindow(UGC* gc)
 
 	if (!bRightSide())
 	{
-		// To do: figure out how checkboxSpacing should be applied
-
-		x += (float)tex->USize();// + checkboxSpacing();
+		x += textureWidth() + checkboxSpacing();
 		if (w - x > 0.0f)
 		{
 			gc->SetAlignments(HAlign(), VAlign());
+			gc->SetTextColor(NormalState.TextColor);
 			gc->DrawText(x, y, w - x, h, Text());
 		}
 		gc->SetStyle((EDrawStyle)checkboxStyle());
 		gc->SetTileColor(checkboxColor());
-		gc->DrawIcon(xMargin, y + 1.0f /* + (h - (float)tex->VSize()) * 0.5f*/, tex);
+		switch ((EVAlign)VAlign())
+		{
+		case EVAlign::Top:
+			gc->DrawStretchedTexture(xMargin, y + 1.0f, textureWidth(), textureHeight(), 0.0f, 0.0f, textureWidth(), textureHeight(), tex);
+			break;
+		case EVAlign::Center:
+		case EVAlign::Full:
+			gc->DrawStretchedTexture(xMargin, y + (h - textureHeight()) * 0.5f, textureWidth(), textureHeight(), 0.0f, 0.0f, textureWidth(), textureHeight(), tex);
+			break;
+		case EVAlign::Bottom:
+			gc->DrawStretchedTexture(xMargin, y + h - textureHeight(), textureWidth(), textureHeight(), 0.0f, 0.0f, textureWidth(), textureHeight(), tex);
+			break;
+		}
 	}
 	else // Note: this is never used as ShowCheckboxOnRightSide is never called
 	{
 		float xExtent = 0.0f, yExtent = 0.0f;
 		gc->GetTextExtent(100000.0f, xExtent, yExtent, Text());
 		gc->SetAlignments(HAlign(), VAlign());
+		gc->SetTextColor(NormalState.TextColor);
 		gc->DrawText(x, y, w, h, Text());
 		gc->SetStyle((EDrawStyle)checkboxStyle());
 		gc->SetTileColor(checkboxColor());
-		gc->DrawIcon(x + xExtent + checkboxSpacing(), y + 1.0f/* + (h - (float)tex->VSize()) * 0.5f*/, tex);
+		float checkboxX = x + xExtent + checkboxSpacing();
+		switch ((EVAlign)VAlign())
+		{
+		case EVAlign::Top:
+			gc->DrawStretchedTexture(checkboxX, y + 1.0f, textureWidth(), textureHeight(), 0.0f, 0.0f, textureWidth(), textureHeight(), tex);
+			break;
+		case EVAlign::Center:
+		case EVAlign::Full:
+			gc->DrawStretchedTexture(checkboxX, y + (h - textureHeight()) * 0.5f, textureWidth(), textureHeight(), 0.0f, 0.0f, textureWidth(), textureHeight(), tex);
+			break;
+		case EVAlign::Bottom:
+			gc->DrawStretchedTexture(checkboxX, y + h - textureHeight(), textureWidth(), textureHeight(), 0.0f, 0.0f, textureWidth(), textureHeight(), tex);
+			break;
+		}
 	}
 
 	// DrawDebugBox(gc);
