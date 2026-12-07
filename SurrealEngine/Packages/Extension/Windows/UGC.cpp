@@ -59,12 +59,19 @@ void UGC::DrawText(float DestX, float DestY, float destWidth, float destHeight, 
 		}
 		else if (valign == EVAlign::Center || valign == EVAlign::Full)
 		{
-			Sizef extents = DrawText(font, x, y, destWidth, textStr, TextColor(), polyflags, true);
+			Sizef extents = DrawText(font, 0, 0, destWidth, textStr, TextColor(), polyflags, true);
 			DrawText(font, x, y + (destHeight - extents.height) * 0.5f, destWidth, textStr, TextColor(), polyflags);
+			/*
+			Rectf dest = ScaleRect(Rectf::xywh(x, y + (destHeight - extents.height) * 0.5f, destWidth, extents.height));
+			engine->render->Draw2DLine(vec4(1.0f), 0, vec3(dest.left, dest.top, 1.0f), vec3(dest.right, dest.top, 1.0f), false);
+			engine->render->Draw2DLine(vec4(1.0f), 0, vec3(dest.left, dest.bottom, 1.0f), vec3(dest.right, dest.bottom, 1.0f), false);
+			engine->render->Draw2DLine(vec4(1.0f), 0, vec3(dest.left, dest.top, 1.0f), vec3(dest.left, dest.bottom, 1.0f), false);
+			engine->render->Draw2DLine(vec4(1.0f), 0, vec3(dest.right, dest.top, 1.0f), vec3(dest.right, dest.bottom, 1.0f), false);
+			*/
 		}
 		else if (valign == EVAlign::Bottom)
 		{
-			Sizef extents = DrawText(font, x, y, destWidth, textStr, TextColor(), polyflags, true);
+			Sizef extents = DrawText(font, 0, 0, destWidth, textStr, TextColor(), polyflags, true);
 			DrawText(font, x, y + destHeight - extents.height, destWidth, textStr, TextColor(), polyflags);
 		}
 	}

@@ -137,46 +137,39 @@ void UTextWindow::InitWindow()
 
 void UTextWindow::ParentRequestedPreferredSize(bool bWidthSpecified, float& preferredWidth, bool bHeightSpecified, float& preferredHeight)
 {
-	//if (!Text().empty()) // Is this needed?
+	float xExtent = 0.0f, yExtent = 0.0f;
+	float xMargin = hMargin();
+	float yMargin = vMargin();
+	if (UFont* font = normalFont())
 	{
-		std::string text = Text();
-		if (text == "UNATCO has faith in you, and this faith will be REWARDED in due time as your operational capacities are increased.  Brave the darkness, for you carry the torch of freedom.")
-			text = text;
-		if (text.empty())
-			text = " ";
-		float xExtent = 0.0f, yExtent = 0.0f;
-		UObject* oldNormalFont = nullptr;
-		UObject* oldBoldFont = nullptr;
-		engine->dxgc->GetFonts(oldNormalFont, oldBoldFont);
-		engine->dxgc->SetFonts(normalFont(), boldFont());
-		engine->dxgc->GetTextExtent(bWidthSpecified ? std::max(preferredWidth, MinWidth()) : 100000.0f, xExtent, yExtent, text);
-		engine->dxgc->SetFonts(oldNormalFont, oldBoldFont);
-
-		if (UFont* font = normalFont())
+		float w = bWidthSpecified ? std::max(preferredWidth, MinWidth()) - 2.0f * xMargin : 100000.0f;
+		if (w > 0.0f)
 		{
-			int lineHeight = font->GetGlyph('X').VSize;
-			int minHeight = minLines() * lineHeight;
-			int maxHeight = MaxLines() * lineHeight;
-			if (maxHeight > 0 && minHeight <= maxHeight)
-				yExtent = std::clamp(yExtent, (float)minHeight, (float)maxHeight);
+			UObject* oldNormalFont = nullptr;
+			UObject* oldBoldFont = nullptr;
+			engine->dxgc->GetFonts(oldNormalFont, oldBoldFont);
+			engine->dxgc->SetFonts(normalFont(), boldFont());
+			engine->dxgc->GetTextExtent(w, xExtent, yExtent, Text());
+			engine->dxgc->SetFonts(oldNormalFont, oldBoldFont);
 		}
 
-		xExtent = std::max(xExtent, MinWidth());
-
-		float xMargin = hMargin();
-		float yMargin = vMargin();
-		if (!bWidthSpecified)
-			preferredWidth = xExtent + xMargin * 2.0f;
-		if (!bHeightSpecified)
-			preferredHeight = yExtent + yMargin * 2.0f;
+		int lineHeight = font->GetGlyph('X').VSize;
+		int minHeight = minLines() * lineHeight;
+		int maxHeight = MaxLines() * lineHeight;
+		if (maxHeight > 0 && minHeight <= maxHeight)
+			yExtent = std::clamp(yExtent, (float)minHeight, (float)maxHeight);
 	}
+	if (!bWidthSpecified)
+		preferredWidth = xExtent + xMargin * 2.0f;
+	if (!bHeightSpecified)
+		preferredHeight = yExtent + yMargin * 2.0f;
 
 	UWindow::ParentRequestedPreferredSize(bWidthSpecified, preferredWidth, bHeightSpecified, preferredHeight);
 }
 
 void UTextWindow::DrawWindow(UGC* gc)
 {
-	if (normalFont()) // When should text windows draw their text? They are used for buttons, which sometimes draw themselves via UI
+	if (normalFont())
 	{
 		float xMargin = hMargin();
 		float yMargin = vMargin();
