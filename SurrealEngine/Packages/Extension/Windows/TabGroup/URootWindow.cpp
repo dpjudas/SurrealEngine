@@ -216,17 +216,13 @@ void URootWindow::PostDrawWindow(UGC* gc)
 			Color white = { 255, 255, 255, 255 };
 			gc->SetStyle(EDrawStyle::Modulated);
 			gc->SetTileColor(white);
-			float offsetX = hotX != 0.0f ? hotX : shadow->USize() * 0.5f;
-			float offsetY = hotY != 0.0f ? hotY : shadow->VSize() * 0.5f;
-			gc->DrawIcon(MouseX() - offsetX, MouseY() - offsetY, shadow);
+			gc->DrawIcon(MouseX() - hotX, MouseY() - hotY, shadow);
 		}
 		if (cursor)
 		{
 			gc->SetStyle(EDrawStyle::Masked);
 			gc->SetTileColor(color);
-			float offsetX = hotX != 0.0f ? hotX : cursor->USize() * 0.5f;
-			float offsetY = hotY != 0.0f ? hotY : cursor->VSize() * 0.5f;
-			gc->DrawIcon(MouseX() - offsetX, MouseY() - offsetY, cursor);
+			gc->DrawIcon(MouseX() - hotX, MouseY() - hotY, cursor);
 		}
 	}
 }

@@ -962,12 +962,20 @@ void UWindow::SetDefaultCursor(UObject* tX, std::optional<UObject*> shadowTextur
 	defaultCursor() = UObject::Cast<UTexture>(tX);
 	if (shadowTexture)
 		defaultCursorShadow() = UObject::Cast<UTexture>(*shadowTexture);
+	else
+		defaultCursorShadow() = nullptr;
 	if (HotX)
 		defaultHotX() = *HotX;
+	else if (defaultCursor())
+		defaultHotX() = defaultCursor()->USize() * 0.5f;
 	if (HotY)
 		defaultHotY() = *HotY;
+	else if (defaultCursor())
+		defaultHotY() = defaultCursor()->VSize() * 0.5f;
 	if (cursorColor)
 		defaultCursorColor() = *cursorColor;
+	else
+		defaultCursorColor() = { 255, 255, 255, 255 };
 }
 
 void UWindow::SetFocusSounds(std::optional<UObject*> newFocusSound, std::optional<UObject*> newUnfocusSound)

@@ -265,6 +265,8 @@ void UScaleWindow::InitWindow()
 	scaleStyle() = (uint8_t)EDrawStyle::Masked;
 	tickStyle() = (uint8_t)EDrawStyle::Masked;
 	thumbStyle() = (uint8_t)EDrawStyle::Masked;
+	scaleColor() = { 255, 255, 255, 255 };
+	thumbColor() = { 255, 255, 255, 255 };
 	UWindow::InitWindow();
 }
 

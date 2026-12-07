@@ -40,6 +40,8 @@ void UCheckboxWindow::ShowCheckboxOnRightSide(std::optional<bool> bRight)
 
 void UCheckboxWindow::InitWindow()
 {
+	checkboxStyle() = (uint8_t)EDrawStyle::Masked;
+	checkboxColor() = { 255, 255, 255, 255 };
 	UToggleWindow::InitWindow();
 }
 
