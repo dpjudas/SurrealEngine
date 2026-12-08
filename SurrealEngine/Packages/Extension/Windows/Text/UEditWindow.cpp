@@ -71,8 +71,10 @@ void UEditWindow::DeleteChar(std::optional<bool> bBefore, std::optional<bool> bU
 	else if (bBefore.has_value() && bBefore.value())
 	{
 		if (insertPos() > 0)
+		{
 			text.erase(text.begin() + (insertPos() - 1));
-		insertPos()--;
+			insertPos()--;
+		}
 	}
 	else
 	{
