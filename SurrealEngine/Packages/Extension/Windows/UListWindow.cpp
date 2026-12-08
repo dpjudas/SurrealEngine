@@ -56,6 +56,7 @@ int UListWindow::AddRow(const std::string& rowStr, std::optional<int> clientData
 		item.cells.push_back(rowStr.substr(start));
 	items.push_back(std::move(item));
 	itemsChanged = true;
+	AskParentForReconfigure();
 	return id;
 }
 
@@ -68,6 +69,10 @@ void UListWindow::DeleteAllRows()
 {
 	items.clear();
 	itemsChanged = true;
+	focusLine() = -1;
+	anchorLine() = -1;
+	lastIndex() = -1;
+	AskParentForReconfigure();
 	nextRowId = 1;
 }
 
@@ -78,6 +83,7 @@ void UListWindow::DeleteRow(int rowId)
 	{
 		items.erase(items.begin() + index);
 		itemsChanged = true;
+		AskParentForReconfigure();
 	}
 }
 
@@ -542,7 +548,7 @@ void UListWindow::ToggleRowSelection(int rowId)
 
 void UListWindow::CheckAutoExpandColumns()
 {
-	if (!bAutoExpandColumns() || !itemsChanged)
+	if ((columns.size() > 1 && !bAutoExpandColumns()) || !itemsChanged)
 		return;
 
 	auto gc = GetGC();

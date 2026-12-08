@@ -10,6 +10,7 @@ public:
 	void InitWindow() override;
 	void ParentRequestedPreferredSize(bool bWidthSpecified, float& preferredWidth, bool bHeightSpecified, float& preferredHeight) override;
 	void ConfigurationChanged() override;
+	bool ChildRequestedReconfiguration(UWindow* childWin) override;
 
 	void EnableSnapToUnits(std::optional<bool> bNewSnapToUnits);
 	void ForceChildSize(std::optional<bool> bNewForceChildWidth, std::optional<bool> bNewForceChildHeight);

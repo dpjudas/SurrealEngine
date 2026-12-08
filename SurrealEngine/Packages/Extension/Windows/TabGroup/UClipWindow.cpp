@@ -45,6 +45,12 @@ void UClipWindow::ConfigurationChanged()
 	UWindow::ConfigurationChanged();
 }
 
+bool UClipWindow::ChildRequestedReconfiguration(UWindow* childWin)
+{
+	ConfigurationChanged();
+	return true;
+}
+
 void UClipWindow::ForceChildSize(std::optional<bool> bNewForceChildWidth, std::optional<bool> bNewForceChildHeight)
 {
 	if (bNewForceChildWidth)
