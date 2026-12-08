@@ -380,12 +380,18 @@ UTexture* UEditWindow::GetCursorShadow()
 
 float UEditWindow::GetCursorHotX()
 {
-	return defaultHotX();
+	if (auto cursor = editCursor())
+		return cursor->USize() * 0.5f;
+	else
+		return 0.0f;
 }
 
 float UEditWindow::GetCursorHotY()
 {
-	return defaultHotY();
+	if (auto cursor = editCursor())
+		return cursor->VSize() * 0.5f;
+	else
+		return 0.0f;
 }
 
 void UEditWindow::DrawWindow(UGC* gc)

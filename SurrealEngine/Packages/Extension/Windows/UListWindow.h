@@ -81,6 +81,7 @@ public:
 	void DispatchListSelectionChanged();
 
 	void InitWindow() override;
+	void WindowReady() override;
 	void ParentRequestedPreferredSize(bool bWidthSpecified, float& preferredWidth, bool bHeightSpecified, float& preferredHeight) override;
 	void DrawWindow(UGC* gc) override;
 	bool MouseButtonPressed(float pointX, float pointY, EInputKey button, int numClicks) override;

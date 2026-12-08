@@ -5,6 +5,8 @@
 
 void UClipWindow::InitWindow()
 {
+	bForceChildWidth() = true;
+	bForceChildHeight() = false;
 	UTabGroupWindow::InitWindow();
 }
 

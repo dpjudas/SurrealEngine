@@ -45,12 +45,6 @@ public:
 	bool IsCursorVisible();
 	bool IsModalOpen();
 
-	UTexture* GetCursor() override { return defaultCursor(); }
-	Color GetCursorColor() override { return defaultCursorColor(); }
-	UTexture* GetCursorShadow() override { return defaultCursorShadow(); }
-	float GetCursorHotX() override { return defaultHotX(); }
-	float GetCursorHotY() override { return defaultHotY(); }
-
 	UTexture*& DefaultMoveCursor() { return Value<UTexture*>(PropOffsets_RootWindow.DefaultMoveCursor); }
 	UWindow*& FocusWindow() { return Value<UWindow*>(PropOffsets_RootWindow.FocusWindow); }
 	float& MouseX() { return Value<float>(PropOffsets_RootWindow.MouseX); }
