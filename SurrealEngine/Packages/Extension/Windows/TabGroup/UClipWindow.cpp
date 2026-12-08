@@ -39,6 +39,11 @@ void UClipWindow::ConfigurationChanged()
 			w = child->QueryPreferredWidth(h);
 		else if (!bForceChildWidth() && !bForceChildHeight())
 			child->QueryPreferredSize(w, h);
+		if (bFillWindow())
+		{
+			w = std::max(w, Width());
+			h = std::max(h, Height());
+		}
 		child->ConfigureChild(ChildPos.x, ChildPos.y, w, h);
 	}
 

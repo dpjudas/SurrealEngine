@@ -22,6 +22,7 @@ void UScrollAreaWindow::InitWindow()
 	UpButton() = UObject::Cast<UButtonWindow>(NewChild(engine->packages->FindClass("Extension.ButtonWindow")));
 
 	ClipWindow()->ForceChildSize(false, false);
+	ClipWindow()->bFillWindow() = true;
 	hScale()->SetScaleOrientation((uint8_t)EOrientation::Horizontal);
 	vScale()->SetScaleOrientation((uint8_t)EOrientation::Vertical);
 	hScaleMgr()->SetScale(hScale());
