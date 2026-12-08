@@ -45,4 +45,6 @@ private:
 	std::string GetSaveIndexFolderName(int saveIndex);
 	void PopulateDirectoryList();
 	void PopulateSaveInfoPointers();
+
+	Array<std::string> directoryList;
 };

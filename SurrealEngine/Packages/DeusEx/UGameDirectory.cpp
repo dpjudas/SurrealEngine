@@ -46,22 +46,12 @@ std::string UDXGameDirectory::GenerateNewSaveFileName(std::optional<int> newInde
 
 int UDXGameDirectory::GetDirCount()
 {
-	int count = 0;
-
-	if (fs::exists(currentDirectory) && fs::is_directory(currentDirectory))
-		for (auto& p : fs::directory_iterator(currentDirectory))
-			count++;
-
-	return count;
+	return (int)directoryList.size();
 }
 
 std::string UDXGameDirectory::GetDirFilename(int fileIndex)
 {
-#if 0
-	return DirectoryList()[fileIndex];
-#else
-	return {};
-#endif
+	return directoryList[fileIndex];
 }
 
 void UDXGameDirectory::SetDirType(EGameDirectoryTypes newDirType)
@@ -163,15 +153,10 @@ std::string UDXGameDirectory::GetSaveIndexFolderName(int saveIndex)
 
 void UDXGameDirectory::PopulateDirectoryList()
 {
-#if 0
-	Array<std::string> newList;
-
+	directoryList.clear();
 	for (auto& p : fs::directory_iterator(currentDirectory))
 		if (p.is_regular_file())
-			newList.push_back(p.path().filename().string());
-
-	DirectoryList() = newList;
-#endif
+			directoryList.push_back(p.path().filename().string());
 }
 
 void UDXGameDirectory::PopulateSaveInfoPointers()

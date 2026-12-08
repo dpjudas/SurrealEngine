@@ -16,6 +16,7 @@ void UListWindow::InitWindow()
 	focusThickness() = 1.0f;
 	colMargin() = 2.0f; // What values do they default to?
 	rowMargin() = 1.0f;
+	columns.resize(1);
 	UWindow::InitWindow();
 }
 
