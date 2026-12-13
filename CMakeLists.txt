@@ -1,5 +1,10 @@
 cmake_minimum_required(VERSION 3.15)
 
+# This must be set before the first project() call to work
+if(APPLE AND NOT CMAKE_OSX_DEPLOYMENT_TARGET)
+	set(CMAKE_OSX_DEPLOYMENT_TARGET "15.0" CACHE STRING "Minimum macOS version" FORCE)
+endif()
+
 project(SurrealEngine)
 
 add_subdirectory(Thirdparty/openmpt)
