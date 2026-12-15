@@ -116,6 +116,7 @@ public:
 	{
 		Array<MeshDrawRange> DrawRanges;
 		Array<MeshVertex> FrameVertices; // [AnimFrames * FrameSize]
+		Array<MeshVertex> BlendVertices; // [AnimFrames * FrameSize]
 		int FrameSize = 0;
 	} Buffers;
 };

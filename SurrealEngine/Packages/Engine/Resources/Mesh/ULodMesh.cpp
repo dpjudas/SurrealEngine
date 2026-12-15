@@ -226,4 +226,18 @@ void ULodMesh::CheckBuffers()
 			Buffers.FrameVertices.push_back(v);
 		}
 	}
+
+	// Precalculate DX blend frames by subtracting the pose frame
+	Buffers.BlendVertices.reserve(AnimFrames * Buffers.FrameSize);
+	for (int frame = 0; frame < AnimFrames; frame++)
+	{
+		int frameOffset = frame * Buffers.FrameSize;
+		for (int i = 0; i < Buffers.FrameSize; i++)
+		{
+			MeshVertex v = Buffers.FrameVertices[frameOffset + i];
+			v.Point -= Buffers.FrameVertices[i].Point;
+			v.Normal -= Buffers.FrameVertices[i].Normal;
+			Buffers.BlendVertices.push_back(v);
+		}
+	}
 }
