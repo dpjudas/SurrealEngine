@@ -26,6 +26,7 @@ struct SceneNode
 	mat4 ObjectToWorld;
 	mat4 WorldToView;
 	mat4 Projection;
+	mat3 RotateObjectToWorld;
 
 	vec4 NearClip = vec4(0.0f, 0.0f, 1.0f, -1.0f);
 	vec4 PortalClip = vec4(0.0f, 0.0f, 1.0f, -1.0f);

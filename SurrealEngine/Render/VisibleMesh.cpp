@@ -109,17 +109,17 @@ bool VisibleMesh::DrawMesh(VisibleFrame* frame, UActor* actor, UActor* lightLoca
 		frame1 = frame1 % seq->NumFrames;
 		t0 = animFrame - (float)frame0;
 		t1 = 0.0f;
-		vertexOffsets[0] = (seq->StartFrame + frame0) * mesh->FrameVerts;
-		vertexOffsets[1] = (seq->StartFrame + frame1) * mesh->FrameVerts;
+		vertexOffsets[0] = clamp(seq->StartFrame + frame0, 0, mesh->AnimFrames - 1) * mesh->FrameVerts;
+		vertexOffsets[1] = clamp(seq->StartFrame + frame1, 0, mesh->AnimFrames - 2) * mesh->FrameVerts;
 		vertexOffsets[2] = 0;
 	}
 	else // Tween from old animation
 	{
 		t0 = animSource->TweenFromAnimFrame.T;
 		t1 = clamp(animFrame + 1.0f, 0.0f, 1.0f);
-		vertexOffsets[0] = animSource->TweenFromAnimFrame.V0;
-		vertexOffsets[1] = animSource->TweenFromAnimFrame.V1;
-		vertexOffsets[2] = seq->StartFrame * mesh->FrameVerts;
+		vertexOffsets[0] = clamp(animSource->TweenFromAnimFrame.Frame0, 0, mesh->AnimFrames - 1) * mesh->FrameVerts;
+		vertexOffsets[1] = clamp(animSource->TweenFromAnimFrame.Frame1, 0, mesh->AnimFrames - 1) * mesh->FrameVerts;
+		vertexOffsets[2] = clamp(seq->StartFrame, 0, mesh->AnimFrames - 1) * mesh->FrameVerts;
 	}
 
 	SetupMeshTextures(actor, mesh);
@@ -258,22 +258,22 @@ bool VisibleMesh::DrawLodMesh(VisibleFrame* frame, UActor* actor, UActor* lightL
 		frame1 = frame1 % seq->NumFrames;
 		t0 = animFrame - (float)frame0;
 		t1 = 0.0f;
-		vertexOffsets[0] = (seq->StartFrame + frame0) * mesh->FrameVerts;
-		vertexOffsets[1] = (seq->StartFrame + frame1) * mesh->FrameVerts;
+		vertexOffsets[0] = clamp(seq->StartFrame + frame0, 0, mesh->AnimFrames - 1) * mesh->FrameVerts;
+		vertexOffsets[1] = clamp(seq->StartFrame + frame1, 0, mesh->AnimFrames - 1) * mesh->FrameVerts;
 		vertexOffsets[2] = 0;
 	}
 	else // Tween from old animation
 	{
 		t0 = animSource->TweenFromAnimFrame.T;
 		t1 = clamp(animFrame + 1.0f, 0.0f, 1.0f);
-		vertexOffsets[0] = animSource->TweenFromAnimFrame.V0;
-		vertexOffsets[1] = animSource->TweenFromAnimFrame.V1;
-		vertexOffsets[2] = seq->StartFrame * mesh->FrameVerts;
+		vertexOffsets[0] = clamp(animSource->TweenFromAnimFrame.Frame0, 0, mesh->AnimFrames - 1) * mesh->FrameVerts;
+		vertexOffsets[1] = clamp(animSource->TweenFromAnimFrame.Frame1, 0, mesh->AnimFrames - 1) * mesh->FrameVerts;
+		vertexOffsets[2] = clamp(seq->StartFrame, 0, mesh->AnimFrames - 1) * mesh->FrameVerts;
 	}
 
 	SetupLodMeshTextures(actor, mesh);
 	FindAttachmentPoints(mesh, ObjectToWorld, vertexOffsets, t0, t1);
-	return DrawLodMeshFace(frame, actor, lightLocationActor, mesh, mesh->Faces, ObjectToWorld, ObjectNormalToWorld, scale, mesh->SpecialVerts, vertexOffsets, t0, t1, translucentPass);
+	return DrawLodMeshFace(frame, actor, lightLocationActor, mesh, ObjectToWorld, ObjectNormalToWorld, scale, vertexOffsets, t0, t1, translucentPass);
 }
 
 void VisibleMesh::SetupMeshTextures(UActor* actor, UMesh* mesh)
@@ -428,7 +428,7 @@ void VisibleMesh::FindAttachmentPoints(ULodMesh* mesh, const mat4& ObjectToWorld
 	}
 }
 
-bool VisibleMesh::DrawLodMeshFace(VisibleFrame* frame, UActor* actor, UActor* lightLocationActor, ULodMesh* mesh, const Array<MeshFace>& faces, const mat4& ObjectToWorld, const mat3& ObjectNormalToWorld, float scale, int baseVertexOffset, const int* vertexOffsets, float t0, float t1, bool translucentPass)
+bool VisibleMesh::DrawLodMeshFace(VisibleFrame* frame, UActor* actor, UActor* lightLocationActor, ULodMesh* mesh, const mat4& ObjectToWorld, const mat3& ObjectNormalToWorld, float scale, const int* vertexOffsets, float t0, float t1, bool translucentPass)
 {
 	auto lightsys = &engine->Level->Light;
 	float fatness = actor->Fatness() / 16.0f - 8.0f;
@@ -455,23 +455,19 @@ bool VisibleMesh::DrawLodMeshFace(VisibleFrame* frame, UActor* actor, UActor* li
 	VertexLight vertexLight;
 	lightsys->InitVertexLight(vertexLight, lightLocationActor, zoneActor, vec4((ObjectToWorld * (mesh->BoundingSphere.xyz(), 1.0f)).xyz(), mesh->BoundingSphere.z * scale));
 
+	mesh->CheckBuffers();
+
+	GouraudVertex* points = engine->render->GetTempGouraudVertexBuffer(mesh->Buffers.FrameSize);
+	const MeshVertex* frame0 = &mesh->Buffers.FrameVertices[vertexOffsets[0] / mesh->FrameVerts * mesh->Buffers.FrameSize];
+	const MeshVertex* frame1 = &mesh->Buffers.FrameVertices[vertexOffsets[1] / mesh->FrameVerts * mesh->Buffers.FrameSize];
+	const MeshVertex* frame2 = &mesh->Buffers.FrameVertices[vertexOffsets[2] / mesh->FrameVerts * mesh->Buffers.FrameSize];
+	mat3 rotmat = mat3(frame->Frame.WorldToView * frame->Frame.ObjectToWorld);
+
 	bool needTranslucentPass = false;
-
-	GouraudVertex vertices[3];
-	for (const MeshFace& face : faces)
+	for (const MeshDrawRange& range : mesh->Buffers.DrawRanges)
 	{
-		if (face.MaterialIndex >= mesh->Materials.size())
-			continue;
-
-		const MeshMaterial& material = mesh->Materials[face.MaterialIndex];
-
-		if (material.PolyFlags & PF_Invisible)
-			continue;
-
-		uint32_t renderflags = material.PolyFlags | polyFlags;
-		UTexture* tex = (renderflags & PF_Environment) ? engine->render->Mesh.envmap : engine->render->Mesh.textures[material.TextureIndex];
-
-		// skip if no texture
+		uint32_t renderflags = range.PolyFlags | polyFlags;
+		UTexture* tex = (renderflags & PF_Environment) ? engine->render->Mesh.envmap : engine->render->Mesh.textures[range.TextureIndex];
 		if (!tex)
 			continue;
 
@@ -492,65 +488,52 @@ bool VisibleMesh::DrawLodMeshFace(VisibleFrame* frame, UActor* actor, UActor* li
 		TextureInfo texinfo;
 		engine->render->UpdateTextureInfo(texinfo, tex);
 
-		float uscale = (texinfo.Texture ? texinfo.Texture->UsedMipmaps.front().Width : 256) * (1.0f / 255.0f);
-		float vscale = (texinfo.Texture ? texinfo.Texture->UsedMipmaps.front().Height : 256) * (1.0f / 255.0f);
+		bool unlit = !!(renderflags & PF_Unlit);
+		bool twosided = !!(renderflags & PF_TwoSided);
 
-		vec3 normals[3];
-		for (int i = 0; i < 3; i++)
+		float uscale = (float)(texinfo.Texture ? texinfo.Texture->UsedMipmaps.front().Width : 256);
+		float vscale = (float)(texinfo.Texture ? texinfo.Texture->UsedMipmaps.front().Height : 256);
+
+		for (int i = range.Start, end = range.Start + range.Count; i < end; i++)
 		{
-			const MeshWedge& wedge = mesh->Wedges[face.Indices[i]];
+			GouraudVertex& dest = points[i];
+			const MeshVertex& src0 = frame0[i];
+			const MeshVertex& src1 = frame1[i];
 
-			size_t vbase = (size_t)wedge.Vertex + baseVertexOffset;
-			size_t vindex = mesh->ReMapAnimVerts.empty() ? vbase : mesh->ReMapAnimVerts[vbase];
-			size_t vindex0 = vindex + vertexOffsets[0];
-			size_t vindex1 = vindex + vertexOffsets[1];
-
-			if (vindex0 >= mesh->Verts.size() || vindex1 >= mesh->Verts.size())
-				return false; // out of bounds
-
-			const vec3& v0 = mesh->Verts[vindex0];
-			const vec3& v1 = mesh->Verts[vindex1];
-			const vec3& n0 = mesh->Normals[vindex0];
-			const vec3& n1 = mesh->Normals[vindex1];
-			vec3 vertex = mix(v0 + n0 * fatness, v1 + n1 * fatness, t0);
-			vec3 normal = mix(n0, n1, t0);
+			vec3 meshPoint = mix(src0.Point + src0.Normal * fatness, src1.Point + src1.Normal * fatness, t0);
+			vec3 meshNormal = mix(src0.Normal, src1.Normal, t0);
 			if (t1 != 0.0f)
 			{
-				size_t vindex2 = vindex + vertexOffsets[2];
-				if (vindex2 >= mesh->Verts.size())
-					return false; // out of bounds
-
-				const vec3& v2 = mesh->Verts[vindex2];
-				const vec3& n2 = mesh->Normals[vindex2];
-				vertex = mix(vertex, v2 + n2 * fatness, t1);
-				normal = mix(normal, n2, t1);
+				const MeshVertex& src2 = frame2[i];
+				meshPoint = mix(meshPoint, src2.Point + src2.Normal * fatness, t1);
+				meshNormal = mix(meshNormal, src2.Normal, t1);
 			}
+			meshNormal = normalize(meshNormal);
 
-			vertices[i].Point = (ObjectToWorld * vec4(vertex, 1.0f)).xyz();
-			vertices[i].UV = { wedge.U * uscale, wedge.V * vscale };
-			normals[i] = normalize(ObjectNormalToWorld * normal);
-		}
+			vec3 worldPoint = (ObjectToWorld * vec4(meshPoint, 1.0f)).xyz();
+			vec3 worldNormal = ObjectNormalToWorld * meshNormal;
 
-		if (renderflags & PF_Environment)
-		{
-			mat3 rotmat = mat3(frame->Frame.WorldToView * frame->Frame.ObjectToWorld);
-			for (int i = 0; i < 3; i++)
+			dest.Point = worldPoint;
+
+			if (!(renderflags & PF_Environment))
 			{
-				vec3 v = normalize(vertices[i].Point);
-				vec3 p = rotmat * reflect(v, normals[i]);
-				vertices[i].UV = { (p.x + 1.0f) * 128.0f * uscale, (p.y + 1.0f) * 128.0f * vscale };
+				dest.UV.x = src0.UV.x * uscale;
+				dest.UV.y = src0.UV.y * vscale;
 			}
+			else
+			{
+				vec3 v = normalize(worldPoint);
+				vec3 p = rotmat * reflect(v, worldNormal);
+				dest.UV.x = (p.x + 1.0f) * 128.0f * uscale;
+				dest.UV.y = (p.y + 1.0f) * 128.0f * vscale;
+			}
+
+			dest.Light = vertexLight.GetVertexLight(worldPoint, worldNormal, unlit, twosided);
+			dest.Fog = vertexLight.GetVertexFog(worldPoint);
 		}
 
-		for (int i = 0; i < 3; i++)
-		{
-			vertices[i].Light = vertexLight.GetVertexLight(vertices[i].Point, normals[i], !!(renderflags & PF_Unlit), !!(renderflags & PF_TwoSided));
-			vertices[i].Fog = vertexLight.GetVertexFog(vertices[i].Point);
-		}
-
-		renderflags |= PF_RenderFog;
-
-		frame->Device->DrawGouraudPolygon(texinfo, vertices, 3, renderflags);
+		for (int i = range.Start, end = range.Start + range.Count; i + 2 < end; i += 3)
+			frame->Device->DrawGouraudPolygon(texinfo, points + i, 3, renderflags | PF_RenderFog);
 	}
 
 	return needTranslucentPass;
@@ -586,17 +569,17 @@ bool VisibleMesh::DrawMeshDX(VisibleFrame* frame, UActor* actor, UActor* lightLo
 		frame1 = frame1 % seq->NumFrames;
 		t0 = animFrame - (float)frame0;
 		t1 = 0.0f;
-		vertexOffsets[0] = (seq->StartFrame + frame0) * mesh->FrameVerts;
-		vertexOffsets[1] = (seq->StartFrame + frame1) * mesh->FrameVerts;
+		vertexOffsets[0] = clamp(seq->StartFrame + frame0, 0, mesh->AnimFrames - 1) * mesh->FrameVerts;
+		vertexOffsets[1] = clamp(seq->StartFrame + frame1, 0, mesh->AnimFrames - 1) * mesh->FrameVerts;
 		vertexOffsets[2] = 0;
 	}
 	else // Tween from old animation
 	{
 		t0 = animSource->TweenFromAnimFrame.T;
 		t1 = clamp(animFrame + 1.0f, 0.0f, 1.0f);
-		vertexOffsets[0] = animSource->TweenFromAnimFrame.V0;
-		vertexOffsets[1] = animSource->TweenFromAnimFrame.V1;
-		vertexOffsets[2] = seq->StartFrame * mesh->FrameVerts;
+		vertexOffsets[0] = clamp(animSource->TweenFromAnimFrame.Frame0, 0, mesh->AnimFrames - 1) * mesh->FrameVerts;
+		vertexOffsets[1] = clamp(animSource->TweenFromAnimFrame.Frame1, 0, mesh->AnimFrames - 1) * mesh->FrameVerts;
+		vertexOffsets[2] = clamp(seq->StartFrame, 0, mesh->AnimFrames - 1) * mesh->FrameVerts;
 	}
 
 	BlendInfo blends[4];
@@ -638,18 +621,18 @@ bool VisibleMesh::DrawMeshDX(VisibleFrame* frame, UActor* actor, UActor* lightLo
 
 			if (animSource->TweenFromBlendAnimFrame[i].T < 0.0f)
 			{
-				b.offsets[0] = seq->StartFrame * mesh->FrameVerts;
-				b.offsets[1] = seq->StartFrame * mesh->FrameVerts;
-				b.offsets[2] = seq->StartFrame * mesh->FrameVerts;
+				b.offsets[0] = clamp(seq->StartFrame, 0, mesh->AnimFrames - 1) * mesh->FrameVerts;
+				b.offsets[1] = clamp(seq->StartFrame, 0, mesh->AnimFrames - 1) * mesh->FrameVerts;
+				b.offsets[2] = clamp(seq->StartFrame, 0, mesh->AnimFrames - 1) * mesh->FrameVerts;
 				b.t0 = 0.0f;
 				b.t1 = 0.0f;
 				b.weight = tweenFactor;
 			}
 			else
 			{
-				b.offsets[0] = animSource->TweenFromBlendAnimFrame[i].V0;
-				b.offsets[1] = animSource->TweenFromBlendAnimFrame[i].V1;
-				b.offsets[2] = seq->StartFrame * mesh->FrameVerts;
+				b.offsets[0] = clamp(animSource->TweenFromBlendAnimFrame[i].Frame0, 0, mesh->AnimFrames - 1) * mesh->FrameVerts;
+				b.offsets[1] = clamp(animSource->TweenFromBlendAnimFrame[i].Frame1, 0, mesh->AnimFrames - 1) * mesh->FrameVerts;
+				b.offsets[2] = clamp(seq->StartFrame, 0, mesh->AnimFrames - 1) * mesh->FrameVerts;
 				b.t0 = animSource->TweenFromBlendAnimFrame[i].T;
 				b.t1 = tweenFactor;
 				b.weight = 1.0f;
@@ -816,17 +799,17 @@ bool VisibleMesh::DrawLodMeshDX(VisibleFrame* frame, UActor* actor, UActor* ligh
 		frame1 = frame1 % seq->NumFrames;
 		t0 = animFrame - (float)frame0;
 		t1 = 0.0f;
-		vertexOffsets[0] = (seq->StartFrame + frame0) * mesh->FrameVerts;
-		vertexOffsets[1] = (seq->StartFrame + frame1) * mesh->FrameVerts;
+		vertexOffsets[0] = clamp(seq->StartFrame + frame0, 0, mesh->AnimFrames - 1) * mesh->FrameVerts;
+		vertexOffsets[1] = clamp(seq->StartFrame + frame1, 0, mesh->AnimFrames - 1) * mesh->FrameVerts;
 		vertexOffsets[2] = 0;
 	}
 	else // Tween from old animation
 	{
 		t0 = animSource->TweenFromAnimFrame.T;
 		t1 = clamp(animFrame + 1.0f, 0.0f, 1.0f);
-		vertexOffsets[0] = animSource->TweenFromAnimFrame.V0;
-		vertexOffsets[1] = animSource->TweenFromAnimFrame.V1;
-		vertexOffsets[2] = seq->StartFrame * mesh->FrameVerts;
+		vertexOffsets[0] = clamp(animSource->TweenFromAnimFrame.Frame0, 0, mesh->AnimFrames - 1) * mesh->FrameVerts;
+		vertexOffsets[1] = clamp(animSource->TweenFromAnimFrame.Frame1, 0, mesh->AnimFrames - 1) * mesh->FrameVerts;
+		vertexOffsets[2] = clamp(seq->StartFrame, 0, mesh->AnimFrames - 1) * mesh->FrameVerts;
 	}
 
 	BlendInfo blends[4];
@@ -875,18 +858,18 @@ bool VisibleMesh::DrawLodMeshDX(VisibleFrame* frame, UActor* actor, UActor* ligh
 
 			if (animSource->TweenFromBlendAnimFrame[i].T < 0.0f)
 			{
-				b.offsets[0] = seq->StartFrame * mesh->FrameVerts;
-				b.offsets[1] = seq->StartFrame * mesh->FrameVerts;
-				b.offsets[2] = seq->StartFrame * mesh->FrameVerts;
+				b.offsets[0] = clamp(seq->StartFrame, 0, mesh->AnimFrames - 1) * mesh->FrameVerts;
+				b.offsets[1] = clamp(seq->StartFrame, 0, mesh->AnimFrames - 1) * mesh->FrameVerts;
+				b.offsets[2] = clamp(seq->StartFrame, 0, mesh->AnimFrames - 1) * mesh->FrameVerts;
 				b.t0 = 0.0f;
 				b.t1 = 0.0f;
 				b.weight = tweenFactor;
 			}
 			else
 			{
-				b.offsets[0] = animSource->TweenFromBlendAnimFrame[i].V0;
-				b.offsets[1] = animSource->TweenFromBlendAnimFrame[i].V1;
-				b.offsets[2] = seq->StartFrame * mesh->FrameVerts;
+				b.offsets[0] = clamp(animSource->TweenFromBlendAnimFrame[i].Frame0, 0, mesh->AnimFrames - 1) * mesh->FrameVerts;
+				b.offsets[1] = clamp(animSource->TweenFromBlendAnimFrame[i].Frame1, 0, mesh->AnimFrames - 1) * mesh->FrameVerts;
+				b.offsets[2] = clamp(seq->StartFrame, 0, mesh->AnimFrames - 1) * mesh->FrameVerts;
 				b.t0 = animSource->TweenFromBlendAnimFrame[i].T;
 				b.t1 = tweenFactor;
 				b.weight = 1.0f;
@@ -896,10 +879,10 @@ bool VisibleMesh::DrawLodMeshDX(VisibleFrame* frame, UActor* actor, UActor* ligh
 
 	SetupLodMeshTextures(actor, mesh);
 	FindAttachmentPoints(mesh, ObjectToWorld, vertexOffsets, t0, t1);
-	return DrawLodMeshFaceDX(frame, actor, lightLocationActor, mesh, mesh->Faces, ObjectToWorld, ObjectNormalToWorld, scale, mesh->SpecialVerts, vertexOffsets, t0, t1, translucentPass, blends, blendCount);
+	return DrawLodMeshFaceDX(frame, actor, lightLocationActor, mesh, ObjectToWorld, ObjectNormalToWorld, scale, vertexOffsets, t0, t1, translucentPass, blends, blendCount);
 }
 
-bool VisibleMesh::DrawLodMeshFaceDX(VisibleFrame* frame, UActor* actor, UActor* lightLocationActor, ULodMesh* mesh, const Array<MeshFace>& faces, const mat4& ObjectToWorld, const mat3& ObjectNormalToWorld, float scale, int baseVertexOffset, const int* vertexOffsets, float t0, float t1, bool translucentPass, BlendInfo* blends, int blendCount)
+bool VisibleMesh::DrawLodMeshFaceDX(VisibleFrame* frame, UActor* actor, UActor* lightLocationActor, ULodMesh* mesh, const mat4& ObjectToWorld, const mat3& ObjectNormalToWorld, float scale, const int* vertexOffsets, float t0, float t1, bool translucentPass, BlendInfo* blends, int blendCount)
 {
 	auto lightsys = &engine->Level->Light;
 	float fatness = actor->Fatness() / 16.0f - 8.0f;
@@ -929,7 +912,7 @@ bool VisibleMesh::DrawLodMeshFaceDX(VisibleFrame* frame, UActor* actor, UActor* 
 	bool needTranslucentPass = false;
 
 	GouraudVertex vertices[3];
-	for (const MeshFace& face : faces)
+	for (const MeshFace& face : mesh->Faces)
 	{
 		if (face.MaterialIndex >= mesh->Materials.size())
 			continue;
@@ -965,6 +948,8 @@ bool VisibleMesh::DrawLodMeshFaceDX(VisibleFrame* frame, UActor* actor, UActor* 
 
 		float uscale = (texinfo.Texture ? texinfo.Texture->UsedMipmaps.front().Width : 256) * (1.0f / 255.0f);
 		float vscale = (texinfo.Texture ? texinfo.Texture->UsedMipmaps.front().Height : 256) * (1.0f / 255.0f);
+
+		int baseVertexOffset = mesh->SpecialVerts;
 
 		vec3 normals[3];
 		for (int i = 0; i < 3; i++)

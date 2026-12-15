@@ -55,6 +55,21 @@ struct MeshMaterial
 	int TextureIndex = 0;
 };
 
+struct MeshVertex
+{
+	vec3 Point;
+	vec3 Normal;
+	vec2 UV;
+};
+
+struct MeshDrawRange
+{
+	int TextureIndex;
+	uint32_t Start;
+	uint32_t Count;
+	uint32_t PolyFlags;
+};
+
 class UMesh : public UPrimitive
 {
 public:
@@ -62,6 +77,8 @@ public:
 
 	void Load(ObjectStream* stream) override;
 	void Save(PackageStreamWriter* stream) override;
+
+	virtual void CheckBuffers();
 
 	MeshAnimSeq* GetSequence(const NameString& name)
 	{
@@ -94,4 +111,11 @@ public:
 
 	Array<vec3> Normals;
 	mat4 meshToObject;
+
+	struct
+	{
+		Array<MeshDrawRange> DrawRanges;
+		Array<MeshVertex> FrameVertices; // [AnimFrames * FrameSize]
+		int FrameSize = 0;
+	} Buffers;
 };

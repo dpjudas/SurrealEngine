@@ -1,6 +1,7 @@
 
 #include "Precomp.h"
 #include "ULodMesh.h"
+#include "Packages/Engine/Resources/Level/UModel.h"
 
 void ULodMesh::Load(ObjectStream* stream)
 {
@@ -159,4 +160,70 @@ void ULodMesh::Save(PackageStreamWriter* stream)
 		stream->WriteUInt16(v);
 
 	stream->WriteUInt32(OldFrameVerts);
+}
+
+void ULodMesh::CheckBuffers()
+{
+	if (Buffers.FrameSize != 0 || FrameVerts <= 0)
+		return;
+
+	// Transform animation frames into something easier to process:
+
+	MeshDrawRange range;
+	range.Start = 0;
+	range.Count = 0;
+	range.PolyFlags = 0;
+	range.TextureIndex = 0;
+
+	Array<int> indexes;
+	Array<vec2> UVs;
+	for (const MeshFace& face : Faces)
+	{
+		if (face.MaterialIndex >= Materials.size())
+			continue;
+
+		const MeshMaterial& material = Materials[face.MaterialIndex];
+		if (material.PolyFlags & PF_Invisible)
+			continue;
+
+		if (range.PolyFlags != material.PolyFlags || range.TextureIndex != material.TextureIndex)
+		{
+			if (range.Count > 0)
+				Buffers.DrawRanges.push_back(range);
+			range.Start += range.Count;
+			range.Count = 0;
+			range.PolyFlags = material.PolyFlags;
+			range.TextureIndex = material.TextureIndex;
+		}
+
+		int baseVertexOffset = SpecialVerts;
+		for (int i = 0; i < 3; i++)
+		{
+			const MeshWedge& wedge = Wedges[face.Indices[i]];
+			int vbase = wedge.Vertex + baseVertexOffset;
+			int vindex = ReMapAnimVerts.empty() ? vbase : ReMapAnimVerts[vbase];
+			indexes.push_back(vindex);
+			UVs.push_back({ wedge.U / 255.0f, wedge.V / 255.0f });
+			range.Count++;
+		}
+	}
+
+	if (range.Count > 0)
+		Buffers.DrawRanges.push_back(range);
+
+	Buffers.FrameSize = (int)indexes.size();
+	Buffers.FrameVertices.reserve(AnimFrames * Buffers.FrameSize);
+	for (int frame = 0; frame < AnimFrames; frame++)
+	{
+		int frameOffset = frame * FrameVerts;
+		int uvIndex = 0;
+		for (int vindex : indexes)
+		{
+			MeshVertex v;
+			v.Point = Verts[frameOffset + vindex];
+			v.Normal = Normals[frameOffset + vindex];
+			v.UV = UVs[uvIndex++];
+			Buffers.FrameVertices.push_back(v);
+		}
+	}
 }

@@ -601,16 +601,16 @@ public:
 	// Tweening animation state
 	struct
 	{
-		int V0 = 0;
-		int V1 = 0;
+		int Frame0 = 0;
+		int Frame1 = 0;
 		float T = -1.0f;
 	} TweenFromAnimFrame;
 
 	// Tweening blend animation state (per slot)
 	struct
 	{
-		int V0 = 0;
-		int V1 = 0;
+		int Frame0 = 0;
+		int Frame1 = 0;
 		float T = -1.0f;
 	} TweenFromBlendAnimFrame[4];
 

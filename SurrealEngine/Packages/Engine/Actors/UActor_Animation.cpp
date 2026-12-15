@@ -542,14 +542,14 @@ void UActor::SetTweenFromAnimFrame()
 			int frame1 = frame0 + 1;
 			frame0 = frame0 % seq->NumFrames;
 			frame1 = frame1 % seq->NumFrames;
-			TweenFromAnimFrame.V0 = (seq->StartFrame + frame0) * Mesh()->FrameVerts;
-			TweenFromAnimFrame.V1 = (seq->StartFrame + frame1) * Mesh()->FrameVerts;
+			TweenFromAnimFrame.Frame0 = seq->StartFrame + frame0;
+			TweenFromAnimFrame.Frame1 = seq->StartFrame + frame1;
 			TweenFromAnimFrame.T = animFrame - (float)frame0;
 		}
 		else // For safety. Should never happen.
 		{
-			TweenFromAnimFrame.V0 = 0;
-			TweenFromAnimFrame.V1 = 0;
+			TweenFromAnimFrame.Frame0 = 0;
+			TweenFromAnimFrame.Frame1 = 0;
 			TweenFromAnimFrame.T = -1.0f;
 		}
 	}
@@ -565,8 +565,8 @@ void UActor::SetTweenFromBlendAnimFrame(int slot)
 
 	if (BlendAnimSequence()[slot].IsNone())
 	{
-		TweenFromBlendAnimFrame[slot].V0 = 0;
-		TweenFromBlendAnimFrame[slot].V1 = 0;
+		TweenFromBlendAnimFrame[slot].Frame0 = 0;
+		TweenFromBlendAnimFrame[slot].Frame1 = 0;
 		TweenFromBlendAnimFrame[slot].T = -1.0f;
 		return;
 	}
@@ -579,14 +579,14 @@ void UActor::SetTweenFromBlendAnimFrame(int slot)
 		int frame1 = frame0 + 1;
 		frame0 = frame0 % seq->NumFrames;
 		frame1 = frame1 % seq->NumFrames;
-		TweenFromBlendAnimFrame[slot].V0 = (seq->StartFrame + frame0) * Mesh()->FrameVerts;
-		TweenFromBlendAnimFrame[slot].V1 = (seq->StartFrame + frame1) * Mesh()->FrameVerts;
+		TweenFromBlendAnimFrame[slot].Frame0 = seq->StartFrame + frame0;
+		TweenFromBlendAnimFrame[slot].Frame1 = seq->StartFrame + frame1;
 		TweenFromBlendAnimFrame[slot].T = frame - (float)frame0;
 	}
 	else
 	{
-		TweenFromBlendAnimFrame[slot].V0 = 0;
-		TweenFromBlendAnimFrame[slot].V1 = 0;
+		TweenFromBlendAnimFrame[slot].Frame0 = 0;
+		TweenFromBlendAnimFrame[slot].Frame1 = 0;
 		TweenFromBlendAnimFrame[slot].T = -1.0f;
 	}
 }

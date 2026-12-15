@@ -9,6 +9,7 @@ public:
 
 	void Load(ObjectStream* stream) override;
 	void Save(PackageStreamWriter* stream) override;
+	void CheckBuffers() override;
 
 	Array<uint16_t> CollapsePointThus;
 	Array<uint16_t> FaceLevel;

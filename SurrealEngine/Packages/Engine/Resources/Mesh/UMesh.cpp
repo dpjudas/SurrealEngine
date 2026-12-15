@@ -377,3 +377,7 @@ void UMesh::Save(PackageStreamWriter* stream)
 			stream->WriteFloat(v);
 	}
 }
+
+void UMesh::CheckBuffers()
+{
+}
