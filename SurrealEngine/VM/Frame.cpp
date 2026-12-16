@@ -39,6 +39,7 @@ void Frame::SetState(UStruct* func)
 {
 	DeinitVariables();
 	Func = func;
+	LatentState = LatentRunState::Continue;
 	InitVariables();
 }
 
