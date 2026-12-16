@@ -514,14 +514,6 @@ void UObject::GotoState(NameString stateName, const NameString& labelName)
 	if (oldState != newState)
 		StateFrame->SetState(newState);
 
-	DisabledEvents.clear();
-
-	if (auto actor = UObject::TryCast<UActor>(this))
-	{
-		// AugLight doesn't seem to call AIStopEvent when switching from active to inactive state
-		actor->AI.Events.clear();
-	}
-
 	if (newState)
 	{
 		// HasStack is otherwise only ever inherited from the original package's export table at
@@ -533,7 +525,17 @@ void UObject::GotoState(NameString stateName, const NameString& labelName)
 	}
 
 	if (newState && oldState != newState)
+	{
+		DisabledEvents.clear();
+
+		if (auto actor = UObject::TryCast<UActor>(this))
+		{
+			// AugLight doesn't seem to call AIStopEvent when switching from active to inactive state
+			actor->AI.Events.clear();
+		}
+
 		CallEvent(this, EventName::BeginState);
+	}
 }
 
 GCAllocation* UObject::Mark(GCAllocation* marklist)
