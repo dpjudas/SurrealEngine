@@ -398,7 +398,7 @@ bool UActor::TraceThisActor(vec3& TraceEnd, vec3 TraceStart, vec3* HitLocation, 
 	return true;
 }
 
-CollisionHit UActor::TryMove(const vec3& delta, bool dryRun, bool isOwnBaseBlocking)
+CollisionHit UActor::TryMove(vec3 delta, bool dryRun, bool isOwnBaseBlocking)
 {
 	// Static and non-movable objects can't move
 	if (bStatic() || !bMovable())
@@ -408,9 +408,13 @@ CollisionHit UActor::TryMove(const vec3& delta, bool dryRun, bool isOwnBaseBlock
 		return hit;
 	}
 
-	// Avoid moving if movement is too small as the physics code doesn't like very small numbers
-	if (dot(delta, delta) < 0.00000001f)
-		return {};
+	float deltaSqr = dot(delta, delta);
+	if (deltaSqr < 0.05f * 0.05f)
+	{
+		if (deltaSqr < 0.00000001f) // Too small for any movement. Assume it was zero.
+			return {};
+		delta = delta / std::sqrt(deltaSqr) * 0.05f; // Minimum move size for numerical stability
+	}
 
 	// Analyze what we will hit if we move as requested and stop if it is the level or a blocking actor
 	bool useBlockPlayers = UObject::TryCast<UPlayerPawn>(this) || UObject::TryCast<UProjectile>(this);

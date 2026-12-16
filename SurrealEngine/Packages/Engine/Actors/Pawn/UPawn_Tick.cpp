@@ -10,7 +10,7 @@
 
 void UPawn::Tick(float elapsed)
 {
-	MoveTimer() -= elapsed;
+	MoveTimer() -= std::max(MoveTimer() - elapsed, 0.0f);
 
 	if (StateFrame)
 	{
@@ -237,7 +237,7 @@ bool UPawn::TickRotateTo(const vec3& target)
 
 bool UPawn::TickMoveTo(const vec3& target)
 {
-	if (MoveTimer() < 0.0f)
+	if (MoveTimer() <= 0.0f)
 		return true;
 
 	if (Physics() == PHYS_Walking)
