@@ -3,6 +3,7 @@
 #include "UMesh.h"
 #include "Package/PackageManager.h"
 #include "Packages/Engine/Resources/Textures/UTexture.h"
+#include "Packages/Engine/Resources/Level/UModel.h"
 
 void UMesh::Load(ObjectStream* stream)
 {
@@ -380,4 +381,77 @@ void UMesh::Save(PackageStreamWriter* stream)
 
 void UMesh::CheckBuffers()
 {
+	if (Buffers.FrameSize != 0 || FrameVerts <= 0)
+		return;
+
+	// Transform animation frames into something easier to process:
+
+	MeshDrawRange range;
+	range.Start = 0;
+	range.Count = 0;
+	range.PolyFlags = 0;
+	range.TextureIndex = 0;
+
+	Array<int> indexes;
+	Array<vec2> UVs;
+
+	for (const MeshTri& tri : Tris)
+	{
+		if (tri.TextureIndex >= Textures.size())
+			continue;
+
+		if (tri.PolyFlags & PF_Invisible)
+			continue;
+
+		if (range.PolyFlags != tri.PolyFlags || range.TextureIndex != tri.TextureIndex)
+		{
+			if (range.Count > 0)
+				Buffers.DrawRanges.push_back(range);
+			range.Start += range.Count;
+			range.Count = 0;
+			range.PolyFlags = tri.PolyFlags;
+			range.TextureIndex = tri.TextureIndex;
+		}
+
+		for (int i = 0; i < 3; i++)
+		{
+			int vindex = tri.Indices[i];
+			indexes.push_back(vindex);
+			UVs.push_back({ tri.UV[i].x / 255.0f, tri.UV[i].y / 255.0f });
+			range.Count++;
+		}
+	}
+
+	if (range.Count > 0)
+		Buffers.DrawRanges.push_back(range);
+
+	Buffers.FrameSize = (int)indexes.size();
+	Buffers.FrameVertices.reserve(AnimFrames * Buffers.FrameSize);
+	for (int frame = 0; frame < AnimFrames; frame++)
+	{
+		int frameOffset = frame * FrameVerts;
+		int uvIndex = 0;
+		for (int vindex : indexes)
+		{
+			MeshVertex v;
+			v.Point = Verts[frameOffset + vindex];
+			v.Normal = Normals[frameOffset + vindex];
+			v.UV = UVs[uvIndex++];
+			Buffers.FrameVertices.push_back(v);
+		}
+	}
+
+	// Precalculate DX blend frames by subtracting the pose frame
+	Buffers.BlendVertices.reserve(AnimFrames * Buffers.FrameSize);
+	for (int frame = 0; frame < AnimFrames; frame++)
+	{
+		int frameOffset = frame * Buffers.FrameSize;
+		for (int i = 0; i < Buffers.FrameSize; i++)
+		{
+			MeshVertex v = Buffers.FrameVertices[frameOffset + i];
+			v.Point -= Buffers.FrameVertices[i].Point;
+			v.Normal -= Buffers.FrameVertices[i].Normal;
+			Buffers.BlendVertices.push_back(v);
+		}
+	}
 }
