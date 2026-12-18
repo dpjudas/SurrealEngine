@@ -105,6 +105,7 @@
 #include "Packages/Engine/Actors/UActor.h"
 #include "Packages/Engine/Actors/UAnimationNotify.h"
 #include "Packages/Engine/Actors/UDecal.h"
+#include "Packages/Engine/Actors/UDynamicCorona.h"
 #include "Packages/Engine/Actors/UHUD.h"
 #include "Packages/Engine/Actors/ULight.h"
 #include "Packages/Engine/Actors/UMenu.h"
@@ -1360,6 +1361,7 @@ void PackageManager::RegisterNativeClasses()
 
 	if (IsUnreal1_227())
 	{
+		RegisterNativeClass<UDynamicCorona>(enginePackage, "DynamicCorona", "Light");
 		RegisterNativeClass<U227SkeletalMeshInstance>(enginePackage, "SkeletalMeshInstance", "Object");
 		RegisterNativeClass<U227AnimationNotify>(enginePackage, "AnimationNotify", "Object");
 		RegisterNativeClass<UStaticLightData>(enginePackage, "StaticLightData", "Object");

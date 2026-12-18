@@ -566,6 +566,7 @@ set(SURREALCOMMON_SOURCES
 	SurrealEngine/Packages/Engine/Actors/UAnimationNotify.h
 	SurrealEngine/Packages/Engine/Actors/UDecal.cpp
 	SurrealEngine/Packages/Engine/Actors/UDecal.h
+	SurrealEngine/Packages/Engine/Actors/UDynamicCorona.h
 	SurrealEngine/Packages/Engine/Actors/UHUD.h
 	SurrealEngine/Packages/Engine/Actors/ULight.h
 	SurrealEngine/Packages/Engine/Actors/UMenu.h
