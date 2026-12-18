@@ -578,6 +578,15 @@ struct PropertyOffsets_LevelInfo
 
 extern PropertyOffsets_LevelInfo PropOffsets_LevelInfo;
 
+struct PropertyOffsets_Light
+{
+	// Unreal 227 exclusive properties
+	PropertyDataOffset ShadowMoverTags;
+	PropertyDataOffset MoverShadowSurfs;
+};
+
+extern PropertyOffsets_Light PropOffsets_Light;
+
 struct PropertyOffsets_Inventory
 {
 	PropertyDataOffset AbsorptionPriority;
@@ -4292,6 +4301,34 @@ struct PropertyDataOffsets_Projector
 };
 
 extern PropertyDataOffsets_Projector PropOffsets_Projector;
+
+struct PropertyDataOffsets_DynamicCorona
+{
+	PropertyDataOffset bEnabled;
+	PropertyDataOffset bDirectionalCorona;
+	PropertyDataOffset bBrightnessDependent;
+	PropertyDataOffset MaxSize;
+	PropertyDataOffset DisplayDistance;
+	PropertyDataOffset CoronaSize;
+	PropertyDataOffset FadeOutDistance;
+	PropertyDataOffset RollRate;
+	PropertyDataOffset CoronaFadeTimeScale;
+	PropertyDataOffset CoronaColor;
+	PropertyDataOffset CloseDistanceColor;
+	PropertyDataOffset CoronaAttenuate;
+	PropertyDataOffset DirTexture;
+	PropertyDataOffset DirCoronaLength;
+	PropertyDataOffset DirCoronaWide;
+	PropertyDataOffset DirCoronaPullback;
+	PropertyDataOffset DirCoronaMinDot;
+	PropertyDataOffset DirCoronaMaxDot;
+	PropertyDataOffset bFlipUV;
+	PropertyDataOffset bRotateUV;
+	PropertyDataOffset bHideNormalCorona;
+	PropertyDataOffset LensFlares;
+};
+
+extern PropertyDataOffsets_DynamicCorona PropOffsets_DynamicCorona;
 
 struct PropertyDataOffsets_WeaponMuzzleFlash
 {
