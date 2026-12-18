@@ -451,7 +451,7 @@ public:
 	bool FastTrace(const vec3& traceEnd, const vec3& traceStart);
 	// Unreal 227 - Trace against world and return the wanted information (location, normal, texture and/or polyflags)
 	bool TraceSurfHitInfo(vec3& Start, vec3& End, vec3* HitLocation, vec3* HitNormal, UTexture* HitTex, int* HitFlags);
-	// Unreal 227 - Perform a single line check with this actor
+	// Unreal 227 - Perform a single line check with this actor, return true if the trace hits this actor
 	bool TraceThisActor(vec3& TraceEnd, vec3 TraceStart, vec3* HitLocation, vec3* HitNormal, std::optional<vec3> Extent);
 
 	CollisionHit TryMove(vec3 delta, bool dryRun = false, bool isOwnBaseBlocking = true);
