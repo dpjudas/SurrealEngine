@@ -552,6 +552,24 @@ static void InitPropertyOffsets_Actor(PackageManager* packages)
 	}
 }
 
+PropertyOffsets_Light PropOffsets_Light;
+
+static void InitPropertyOffsets_Light(PackageManager* packages)
+{
+	UClass* cls = UObject::TryCast<UClass>(packages->GetPackage("Engine")->GetUObject("Class", "Light"));
+	if (!cls)
+	{
+		memset(&PropOffsets_Light, 0xff, sizeof(PropOffsets_Light));
+		return;
+	}
+	
+	if (packages->IsUnreal1_227())
+	{
+		PropOffsets_Light.MoverShadowSurfs = cls->GetPropertyDataOffset("MoverShadowSurfs");
+		PropOffsets_Light.ShadowMoverTags = cls->GetPropertyDataOffset("ShadowMoverTags");
+	}
+}
+
 PropertyOffsets_LevelInfo PropOffsets_LevelInfo;
 
 static void InitPropertyOffsets_LevelInfo(PackageManager* packages)
@@ -5368,6 +5386,41 @@ void InitPropertyOffsets_Projector(PackageManager* packages)
 	PropOffsets_Projector.bProjecting = cls->GetPropertyDataOffset("bProjecting");
 }
 
+PropertyDataOffsets_DynamicCorona PropOffsets_DynamicCorona;
+
+static void InitPropertyOffsets_DynamicCorona(PackageManager* packages)
+{
+	auto cls = UObject::TryCast<UClass>(packages->GetPackage("Engine")->GetUObject("Class", "DynamicCorona"));
+	if (!cls)
+	{
+		memset(&PropOffsets_DynamicCorona, 0xff, sizeof(PropOffsets_DynamicCorona));
+		return;
+	}
+	
+	PropOffsets_DynamicCorona.bEnabled = cls->GetPropertyDataOffset("bEnabled");
+	PropOffsets_DynamicCorona.bDirectionalCorona = cls->GetPropertyDataOffset("bDirectionalCorona");
+	PropOffsets_DynamicCorona.bBrightnessDependent = cls->GetPropertyDataOffset("bBrightnessDependent");
+	PropOffsets_DynamicCorona.MaxSize = cls->GetPropertyDataOffset("MaxSize");
+	PropOffsets_DynamicCorona.DisplayDistance = cls->GetPropertyDataOffset("DisplayDistance");
+	PropOffsets_DynamicCorona.CoronaSize = cls->GetPropertyDataOffset("CoronaSize");
+	PropOffsets_DynamicCorona.FadeOutDistance = cls->GetPropertyDataOffset("FadeOutDistance");
+	PropOffsets_DynamicCorona.RollRate = cls->GetPropertyDataOffset("RollRate");
+	PropOffsets_DynamicCorona.CoronaFadeTimeScale = cls->GetPropertyDataOffset("CoronaFadeTimeScale");
+	PropOffsets_DynamicCorona.CoronaColor = cls->GetPropertyDataOffset("CoronaColor");
+	PropOffsets_DynamicCorona.CloseDistanceColor = cls->GetPropertyDataOffset("CloseDistanceColor");
+	PropOffsets_DynamicCorona.CoronaAttenuate = cls->GetPropertyDataOffset("CoronaAttenuate");
+	PropOffsets_DynamicCorona.DirTexture = cls->GetPropertyDataOffset("DirTexture");
+	PropOffsets_DynamicCorona.DirCoronaLength = cls->GetPropertyDataOffset("DirCoronaLength");
+	PropOffsets_DynamicCorona.DirCoronaWide = cls->GetPropertyDataOffset("DirCoronaWide");
+	PropOffsets_DynamicCorona.DirCoronaPullback = cls->GetPropertyDataOffset("DirCoronaPullback");
+	PropOffsets_DynamicCorona.DirCoronaMinDot = cls->GetPropertyDataOffset("DirCoronaMinDot");
+	PropOffsets_DynamicCorona.DirCoronaMaxDot = cls->GetPropertyDataOffset("DirCoronaMaxDot");
+	PropOffsets_DynamicCorona.bFlipUV = cls->GetPropertyDataOffset("bFlipUV");
+	PropOffsets_DynamicCorona.bRotateUV = cls->GetPropertyDataOffset("bRotateUV");
+	PropOffsets_DynamicCorona.bHideNormalCorona = cls->GetPropertyDataOffset("bHideNormalCorona");
+	PropOffsets_DynamicCorona.LensFlares = cls->GetPropertyDataOffset("LensFlares");
+}
+
 PropertyDataOffsets_WeaponMuzzleFlash PropOffsets_WeaponMuzzleFlash;
 
 static void InitPropertyOffsets_WeaponMuzzleFlash(PackageManager* packages)
@@ -5614,10 +5667,12 @@ void InitPropertyOffsets(PackageManager* packages)
 	}
 	if (packages->IsUnreal1_227())
 	{
+		InitPropertyOffsets_Light(packages);
 		InitPropertyOffsets_AnimationNotify(packages);
 		InitPropertyOffsets_WeaponMuzzleFlash(packages);
 		InitPropertyOffsets_WeaponAttachment(packages);
 		InitPropertyOffsets_DistantLightActor(packages);
+		InitPropertyOffsets_DynamicCorona(packages);
 		InitPropertyOffsets_XParticleEmitter(packages);
 		InitPropertyOffsets_XParticleForces(packages);
 		InitPropertyOffsets_VelocityForce(packages);
