@@ -409,6 +409,7 @@ bool UObject::IsEventEnabled(EventName name) const
 			if ((curClass->ProbeMask & (1ULL << nameIndex)) != 0)
 			{
 				foundProbe = true;
+				break;
 			}
 		}
 
