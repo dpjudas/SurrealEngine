@@ -1355,7 +1355,10 @@ void PrintPrettyExpression::Expr(VirtualFunctionExpression* expr)
 
 void PrintPrettyExpression::Expr(FinalFunctionExpression* expr)
 {
-	writeOutput(expr->Func->Name.ToString() + "(");
+	if (expr->Func)
+		writeOutput(expr->Func->Name.ToString() + "(");
+	else
+		writeOutput("None(");
 	int index = 0;
 	for (auto arg : expr->Args)
 	{

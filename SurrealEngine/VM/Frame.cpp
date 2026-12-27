@@ -310,6 +310,13 @@ std::string Frame::GetCallstack()
 
 ExpressionValue Frame::Call(UFunction* func, UObject* instance, const ArrayView<ExpressionValue>& args)
 {
+	if (!func)
+	{
+		LogMessage("Attempted to call an unresolved function (package was created for a different game/version?)");
+		LogMessage(Frame::GetCallstack());
+		return ExpressionValue::NothingValue();
+	}
+
 	if (!instance)
 	{
 		LogMessage("Accessed None when calling " + func->Name.ToString());
