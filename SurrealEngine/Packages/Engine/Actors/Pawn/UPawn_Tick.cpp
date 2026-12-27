@@ -10,7 +10,7 @@
 
 void UPawn::Tick(float elapsed)
 {
-	MoveTimer() -= std::max(MoveTimer() - elapsed, 0.0f);
+	MoveTimer() = std::max(MoveTimer() - elapsed, 0.0f);
 
 	if (StateFrame)
 	{
