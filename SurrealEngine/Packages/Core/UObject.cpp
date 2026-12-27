@@ -404,9 +404,12 @@ bool UObject::IsEventEnabled(EventName name) const
 		}
 
 		// Maybe the class has a function for our probe?
-		if ((Class->ProbeMask & (1ULL << nameIndex)) != 0)
+		for (UClass* curClass = Class; curClass; curClass = static_cast<UClass*>(curClass->BaseStruct))
 		{
-			foundProbe = true;
+			if ((curClass->ProbeMask & (1ULL << nameIndex)) != 0)
+			{
+				foundProbe = true;
+			}
 		}
 
 		if (!foundProbe)
@@ -487,6 +490,13 @@ void UObject::GotoState(NameString stateName, const NameString& labelName)
 			}
 		}
 	}
+
+	// To do: debugger should be able to do this
+	/*if (Name.ToString().find("Skaarj") != std::string::npos)
+	{
+		LogMessage("Goto state: " + stateName.ToString() + "(" + labelName.ToString() + ")");
+		LogMessage(Frame::GetCallstack());
+	}*/
 
 	UState* newState = nullptr;
 
