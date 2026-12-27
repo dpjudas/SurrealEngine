@@ -232,7 +232,7 @@ bool UPawn::TickRotateTo(const vec3& target)
 	}
 
 	int doneAngle = 2000;
-	return (std::abs(DesiredRotation().Yaw - (Rotation().Yaw & 0xffff)) < doneAngle) || (std::abs(DesiredRotation().Yaw - (Rotation().Yaw & 0xffff)) > 0xffff - doneAngle);
+	return (std::abs((DesiredRotation().Yaw & 0xffff) - (Rotation().Yaw & 0xffff)) < doneAngle) || (std::abs((DesiredRotation().Yaw & 0xffff) - (Rotation().Yaw & 0xffff)) > 0xffff - doneAngle);
 }
 
 bool UPawn::TickMoveTo(const vec3& target)
