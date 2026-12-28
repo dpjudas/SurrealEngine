@@ -5775,3 +5775,4238 @@ void InitPropertyOffsets(PackageManager* packages)
 		InitPropertyOffsets_TabGroupWindow(packages);
 	}
 }
+
+struct NativeClassProperty
+{
+	const char* className;
+	const char* propName;
+	ptrdiff_t offset;
+};
+
+#define NATIVE_CLS_PROP(clsname, propname) { #clsname, #propname, offsetof(U##clsname, uc_##propname) }
+#define NATIVE_CLS_PROP2(clsname, propname, varname) { #clsname, #propname, offsetof(U##clsname, varname) }
+#define NATIVE_CLS_PROP_NOVAR(clsname, propname) { #clsname, #propname, 0 }
+
+NativeClassProperty NativeProps_Object[] =
+{
+	NATIVE_CLS_PROP2(Object, Class, Class),
+	NATIVE_CLS_PROP2(Object, Name, Name),
+	NATIVE_CLS_PROP2(Object, ObjectFlags, Flags),
+	NATIVE_CLS_PROP(Object, Outer),
+
+	// 227k additions
+	NATIVE_CLS_PROP(Object, ObjectIndex),
+	NATIVE_CLS_PROP(Object, ObjectArchetype),
+};
+
+NativeClassProperty NativeProps_Commandlet[] =
+{
+	NATIVE_CLS_PROP_NOVAR(Commandlet, HelpCmd),
+	NATIVE_CLS_PROP_NOVAR(Commandlet, HelpDesc),
+	NATIVE_CLS_PROP_NOVAR(Commandlet, HelpOneLiner),
+	NATIVE_CLS_PROP_NOVAR(Commandlet, HelpParm),
+	NATIVE_CLS_PROP_NOVAR(Commandlet, HelpUsage),
+	NATIVE_CLS_PROP_NOVAR(Commandlet, HelpWebLink),
+	NATIVE_CLS_PROP_NOVAR(Commandlet, IsClient),
+	NATIVE_CLS_PROP_NOVAR(Commandlet, IsEditor),
+	NATIVE_CLS_PROP_NOVAR(Commandlet, IsServer),
+	NATIVE_CLS_PROP_NOVAR(Commandlet, LazyLoad),
+	NATIVE_CLS_PROP_NOVAR(Commandlet, LogToStdout),
+	NATIVE_CLS_PROP_NOVAR(Commandlet, ShowBanner),
+	NATIVE_CLS_PROP_NOVAR(Commandlet, ShowErrorCount),
+};
+
+NativeClassProperty NativeProps_Actor[] =
+{
+	NATIVE_CLS_PROP_NOVAR(Actor, Acceleration),
+	NATIVE_CLS_PROP_NOVAR(Actor, AmbientGlow),
+	NATIVE_CLS_PROP_NOVAR(Actor, AmbientSound),
+	NATIVE_CLS_PROP_NOVAR(Actor, AnimFrame),
+	NATIVE_CLS_PROP_NOVAR(Actor, AnimLast),
+	NATIVE_CLS_PROP_NOVAR(Actor, AnimMinRate),
+	NATIVE_CLS_PROP_NOVAR(Actor, AnimRate),
+	NATIVE_CLS_PROP_NOVAR(Actor, AnimSequence),
+	NATIVE_CLS_PROP_NOVAR(Actor, BlendAnimSequence),
+	NATIVE_CLS_PROP_NOVAR(Actor, BlendAnimFrame),
+	NATIVE_CLS_PROP_NOVAR(Actor, BlendAnimRate),
+	NATIVE_CLS_PROP_NOVAR(Actor, BlendTweenRate),
+	NATIVE_CLS_PROP_NOVAR(Actor, AttachTag),
+	NATIVE_CLS_PROP_NOVAR(Actor, Base),
+	NATIVE_CLS_PROP_NOVAR(Actor, Brush),
+	NATIVE_CLS_PROP_NOVAR(Actor, Buoyancy),
+	NATIVE_CLS_PROP_NOVAR(Actor, ColLocation),
+	NATIVE_CLS_PROP_NOVAR(Actor, CollisionHeight),
+	NATIVE_CLS_PROP_NOVAR(Actor, CollisionRadius),
+	NATIVE_CLS_PROP_NOVAR(Actor, CollisionTag),
+	NATIVE_CLS_PROP_NOVAR(Actor, Deleted),
+	NATIVE_CLS_PROP_NOVAR(Actor, DesiredRotation),
+	NATIVE_CLS_PROP_NOVAR(Actor, DodgeDir),
+	NATIVE_CLS_PROP_NOVAR(Actor, DrawScale),
+	NATIVE_CLS_PROP_NOVAR(Actor, DrawType),
+	NATIVE_CLS_PROP_NOVAR(Actor, Event),
+	NATIVE_CLS_PROP_NOVAR(Actor, ExtraTag),
+	NATIVE_CLS_PROP_NOVAR(Actor, Fatness),
+	NATIVE_CLS_PROP_NOVAR(Actor, Group),
+	NATIVE_CLS_PROP_NOVAR(Actor, HitActor),
+	NATIVE_CLS_PROP_NOVAR(Actor, InitialState),
+	NATIVE_CLS_PROP_NOVAR(Actor, Instigator),
+	NATIVE_CLS_PROP_NOVAR(Actor, Inventory),
+	NATIVE_CLS_PROP_NOVAR(Actor, LODBias),
+	NATIVE_CLS_PROP_NOVAR(Actor, LatentActor),
+	NATIVE_CLS_PROP_NOVAR(Actor, LatentByte),
+	NATIVE_CLS_PROP_NOVAR(Actor, LatentFloat),
+	NATIVE_CLS_PROP_NOVAR(Actor, LatentInt),
+	NATIVE_CLS_PROP_NOVAR(Actor, Level),
+	NATIVE_CLS_PROP_NOVAR(Actor, LifeSpan),
+	NATIVE_CLS_PROP_NOVAR(Actor, LightBrightness),
+	NATIVE_CLS_PROP_NOVAR(Actor, LightCone),
+	NATIVE_CLS_PROP_NOVAR(Actor, LightEffect),
+	NATIVE_CLS_PROP_NOVAR(Actor, LightHue),
+	NATIVE_CLS_PROP_NOVAR(Actor, LightPeriod),
+	NATIVE_CLS_PROP_NOVAR(Actor, LightPhase),
+	NATIVE_CLS_PROP_NOVAR(Actor, LightRadius),
+	NATIVE_CLS_PROP_NOVAR(Actor, LightSaturation),
+	NATIVE_CLS_PROP_NOVAR(Actor, LightType),
+	NATIVE_CLS_PROP_NOVAR(Actor, LightingTag),
+	NATIVE_CLS_PROP_NOVAR(Actor, Location),
+	NATIVE_CLS_PROP_NOVAR(Actor, Mass),
+	NATIVE_CLS_PROP_NOVAR(Actor, Mesh),
+	NATIVE_CLS_PROP_NOVAR(Actor, MiscNumber),
+	NATIVE_CLS_PROP_NOVAR(Actor, MultiSkins),
+	NATIVE_CLS_PROP_NOVAR(Actor, NetPriority),
+	NATIVE_CLS_PROP_NOVAR(Actor, NetTag),
+	NATIVE_CLS_PROP_NOVAR(Actor, NetUpdateFrequency),
+	NATIVE_CLS_PROP_NOVAR(Actor, OddsOfAppearing),
+	NATIVE_CLS_PROP_NOVAR(Actor, OldAnimRate),
+	NATIVE_CLS_PROP_NOVAR(Actor, OldLocation),
+	NATIVE_CLS_PROP_NOVAR(Actor, OtherTag),
+	NATIVE_CLS_PROP_NOVAR(Actor, Owner),
+	NATIVE_CLS_PROP_NOVAR(Actor, PendingTouch),
+	NATIVE_CLS_PROP_NOVAR(Actor, PhysAlpha),
+	NATIVE_CLS_PROP_NOVAR(Actor, PhysRate),
+	NATIVE_CLS_PROP_NOVAR(Actor, Physics),
+	NATIVE_CLS_PROP_NOVAR(Actor, PrePivot),
+	NATIVE_CLS_PROP_NOVAR(Actor, Region),
+	NATIVE_CLS_PROP_NOVAR(Actor, RemoteRole),
+	NATIVE_CLS_PROP_NOVAR(Actor, LastRenderTime),
+	NATIVE_CLS_PROP_NOVAR(Actor, DistanceFromPlayer),
+	NATIVE_CLS_PROP_NOVAR(Actor, RenderInterface),
+	NATIVE_CLS_PROP_NOVAR(Actor, RenderIteratorClass),
+	NATIVE_CLS_PROP_NOVAR(Actor, Role),
+	NATIVE_CLS_PROP_NOVAR(Actor, Rotation),
+	NATIVE_CLS_PROP_NOVAR(Actor, RotationRate),
+	NATIVE_CLS_PROP_NOVAR(Actor, ScaleGlow),
+	NATIVE_CLS_PROP_NOVAR(Actor, SimAnim),
+	NATIVE_CLS_PROP_NOVAR(Actor, SkelAnim),
+	NATIVE_CLS_PROP_NOVAR(Actor, Skin),
+	NATIVE_CLS_PROP_NOVAR(Actor, SoundPitch),
+	NATIVE_CLS_PROP_NOVAR(Actor, SoundRadius),
+	NATIVE_CLS_PROP_NOVAR(Actor, SoundVolume),
+	NATIVE_CLS_PROP_NOVAR(Actor, SpecialTag),
+	NATIVE_CLS_PROP_NOVAR(Actor, Sprite),
+	NATIVE_CLS_PROP_NOVAR(Actor, SpriteProjForward),
+	NATIVE_CLS_PROP_NOVAR(Actor, StandingCount),
+	NATIVE_CLS_PROP_NOVAR(Actor, Style),
+	NATIVE_CLS_PROP_NOVAR(Actor, Tag),
+	NATIVE_CLS_PROP_NOVAR(Actor, Target),
+	NATIVE_CLS_PROP_NOVAR(Actor, Texture),
+	NATIVE_CLS_PROP_NOVAR(Actor, TimerCounter),
+	NATIVE_CLS_PROP_NOVAR(Actor, TimerRate),
+	NATIVE_CLS_PROP_NOVAR(Actor, Touching),
+	NATIVE_CLS_PROP_NOVAR(Actor, TransientSoundRadius),
+	NATIVE_CLS_PROP_NOVAR(Actor, TransientSoundVolume),
+	NATIVE_CLS_PROP_NOVAR(Actor, TweenRate),
+	NATIVE_CLS_PROP_NOVAR(Actor, Velocity),
+	NATIVE_CLS_PROP_NOVAR(Actor, VisibilityHeight),
+	NATIVE_CLS_PROP_NOVAR(Actor, VisibilityRadius),
+	NATIVE_CLS_PROP_NOVAR(Actor, VolumeBrightness),
+	NATIVE_CLS_PROP_NOVAR(Actor, VolumeFog),
+	NATIVE_CLS_PROP_NOVAR(Actor, VolumeRadius),
+	NATIVE_CLS_PROP_NOVAR(Actor, XLevel),
+	NATIVE_CLS_PROP_NOVAR(Actor, bActorShadows),
+	NATIVE_CLS_PROP_NOVAR(Actor, bAlwaysRelevant),
+	NATIVE_CLS_PROP_NOVAR(Actor, bAlwaysTick),
+	NATIVE_CLS_PROP_NOVAR(Actor, bAnimByOwner),
+	NATIVE_CLS_PROP_NOVAR(Actor, bAnimFinished),
+	NATIVE_CLS_PROP_NOVAR(Actor, bAnimLoop),
+	NATIVE_CLS_PROP_NOVAR(Actor, bAnimNotify),
+	NATIVE_CLS_PROP_NOVAR(Actor, bAssimilated),
+	NATIVE_CLS_PROP_NOVAR(Actor, bBlockActors),
+	NATIVE_CLS_PROP_NOVAR(Actor, bBlockPlayers),
+	NATIVE_CLS_PROP_NOVAR(Actor, bBlockSight),
+	NATIVE_CLS_PROP_NOVAR(Actor, bBounce),
+	NATIVE_CLS_PROP_NOVAR(Actor, bCanTeleport),
+	NATIVE_CLS_PROP_NOVAR(Actor, bCarriedItem),
+	NATIVE_CLS_PROP_NOVAR(Actor, bClientAnim),
+	NATIVE_CLS_PROP_NOVAR(Actor, bClientDemoNetFunc),
+	NATIVE_CLS_PROP_NOVAR(Actor, bClientDemoRecording),
+	NATIVE_CLS_PROP_NOVAR(Actor, bCollideActors),
+	NATIVE_CLS_PROP_NOVAR(Actor, bCollideWhenPlacing),
+	NATIVE_CLS_PROP_NOVAR(Actor, bCollideWorld),
+	NATIVE_CLS_PROP_NOVAR(Actor, bCorona),
+	NATIVE_CLS_PROP_NOVAR(Actor, bDeleteMe),
+	NATIVE_CLS_PROP_NOVAR(Actor, bDemoRecording),
+	NATIVE_CLS_PROP_NOVAR(Actor, bDifficulty0),
+	NATIVE_CLS_PROP_NOVAR(Actor, bDifficulty1),
+	NATIVE_CLS_PROP_NOVAR(Actor, bDifficulty2),
+	NATIVE_CLS_PROP_NOVAR(Actor, bDifficulty3),
+	NATIVE_CLS_PROP_NOVAR(Actor, bDirectional),
+	NATIVE_CLS_PROP_NOVAR(Actor, bDynamicLight),
+	NATIVE_CLS_PROP_NOVAR(Actor, bEdLocked),
+	NATIVE_CLS_PROP_NOVAR(Actor, bEdShouldSnap),
+	NATIVE_CLS_PROP_NOVAR(Actor, bEdSnap),
+	NATIVE_CLS_PROP_NOVAR(Actor, bFilterByVolume),
+	NATIVE_CLS_PROP_NOVAR(Actor, bFixedRotationDir),
+	NATIVE_CLS_PROP_NOVAR(Actor, bForcePhysicsUpdate),
+	NATIVE_CLS_PROP_NOVAR(Actor, bForceStasis),
+	NATIVE_CLS_PROP_NOVAR(Actor, bGameRelevant),
+	NATIVE_CLS_PROP_NOVAR(Actor, bHidden),
+	NATIVE_CLS_PROP_NOVAR(Actor, bHiddenEd),
+	NATIVE_CLS_PROP_NOVAR(Actor, bHighDetail),
+	NATIVE_CLS_PROP_NOVAR(Actor, bHighlighted),
+	NATIVE_CLS_PROP_NOVAR(Actor, bHurtEntry),
+	NATIVE_CLS_PROP_NOVAR(Actor, bInterpolating),
+	NATIVE_CLS_PROP_NOVAR(Actor, bIsItemGoal),
+	NATIVE_CLS_PROP_NOVAR(Actor, bIsKillGoal),
+	NATIVE_CLS_PROP_NOVAR(Actor, bIsMover),
+	NATIVE_CLS_PROP_NOVAR(Actor, bIsPawn),
+	NATIVE_CLS_PROP_NOVAR(Actor, bIsSecretGoal),
+	NATIVE_CLS_PROP_NOVAR(Actor, bJustTeleported),
+	NATIVE_CLS_PROP_NOVAR(Actor, bLensFlare),
+	NATIVE_CLS_PROP_NOVAR(Actor, bLightChanged),
+	NATIVE_CLS_PROP_NOVAR(Actor, bMemorized),
+	NATIVE_CLS_PROP_NOVAR(Actor, bMeshCurvy),
+	NATIVE_CLS_PROP_NOVAR(Actor, bMeshEnviroMap),
+	NATIVE_CLS_PROP_NOVAR(Actor, bMovable),
+	NATIVE_CLS_PROP_NOVAR(Actor, bNet),
+	NATIVE_CLS_PROP_NOVAR(Actor, bNetFeel),
+	NATIVE_CLS_PROP_NOVAR(Actor, bNetHear),
+	NATIVE_CLS_PROP_NOVAR(Actor, bNetInitial),
+	NATIVE_CLS_PROP_NOVAR(Actor, bNetOptional),
+	NATIVE_CLS_PROP_NOVAR(Actor, bNetOwner),
+	NATIVE_CLS_PROP_NOVAR(Actor, bNetRelevant),
+	NATIVE_CLS_PROP_NOVAR(Actor, bNetSee),
+	NATIVE_CLS_PROP_NOVAR(Actor, bNetSpecial),
+	NATIVE_CLS_PROP_NOVAR(Actor, bNetTemporary),
+	NATIVE_CLS_PROP_NOVAR(Actor, bNoDelete),
+	NATIVE_CLS_PROP_NOVAR(Actor, bNoSmooth),
+	NATIVE_CLS_PROP_NOVAR(Actor, bOnlyOwnerSee),
+	NATIVE_CLS_PROP_NOVAR(Actor, bOwnerNoSee),
+	NATIVE_CLS_PROP_NOVAR(Actor, bParticles),
+	NATIVE_CLS_PROP_NOVAR(Actor, bProjTarget),
+	NATIVE_CLS_PROP_NOVAR(Actor, bRandomFrame),
+	NATIVE_CLS_PROP_NOVAR(Actor, bReplicateInstigator),
+	NATIVE_CLS_PROP_NOVAR(Actor, bRotateToDesired),
+	NATIVE_CLS_PROP_NOVAR(Actor, bScriptInitialized),
+	NATIVE_CLS_PROP_NOVAR(Actor, bSelected),
+	NATIVE_CLS_PROP_NOVAR(Actor, bShadowCast),
+	NATIVE_CLS_PROP_NOVAR(Actor, bSimFall),
+	NATIVE_CLS_PROP_NOVAR(Actor, bSimulatedPawn),
+	NATIVE_CLS_PROP_NOVAR(Actor, bSinglePlayer),
+	NATIVE_CLS_PROP_NOVAR(Actor, bSpecialLit),
+	NATIVE_CLS_PROP_NOVAR(Actor, bStasis),
+	NATIVE_CLS_PROP_NOVAR(Actor, bStatic),
+	NATIVE_CLS_PROP_NOVAR(Actor, bTempEditor),
+	NATIVE_CLS_PROP_NOVAR(Actor, bTicked),
+	NATIVE_CLS_PROP_NOVAR(Actor, bTimerLoop),
+	NATIVE_CLS_PROP_NOVAR(Actor, bTrailerPrePivot),
+	NATIVE_CLS_PROP_NOVAR(Actor, bTrailerSameRotation),
+	NATIVE_CLS_PROP_NOVAR(Actor, bTravel),
+	NATIVE_CLS_PROP_NOVAR(Actor, bUnlit),
+
+	// Deus Ex additions
+	NATIVE_CLS_PROP_NOVAR(Actor, BlendAnimLast),
+	NATIVE_CLS_PROP_NOVAR(Actor, BlendAnimMinRate),
+	NATIVE_CLS_PROP_NOVAR(Actor, OldBlendAnimRate),
+	NATIVE_CLS_PROP_NOVAR(Actor, SimBlendAnim),
+	NATIVE_CLS_PROP_NOVAR(Actor, BindName),
+	NATIVE_CLS_PROP_NOVAR(Actor, BarkBindName),
+	NATIVE_CLS_PROP_NOVAR(Actor, FamiliarName),
+	NATIVE_CLS_PROP_NOVAR(Actor, UnfamiliarName),
+	NATIVE_CLS_PROP_NOVAR(Actor, ConListItems),
+	NATIVE_CLS_PROP_NOVAR(Actor, LastConEndTime),
+	NATIVE_CLS_PROP_NOVAR(Actor, ConStartInterval),
+	NATIVE_CLS_PROP_NOVAR(Actor, VisUpdateTime),
+	NATIVE_CLS_PROP_NOVAR(Actor, CurrentVisibility),
+	NATIVE_CLS_PROP_NOVAR(Actor, LastVisibility),
+	NATIVE_CLS_PROP_NOVAR(Actor, SmellClass),
+	NATIVE_CLS_PROP_NOVAR(Actor, LastSmellNode),
+	NATIVE_CLS_PROP_NOVAR(Actor, bOwned),
+	NATIVE_CLS_PROP_NOVAR(Actor, bVisionImportant),
+
+	// Unreal 227 Additions
+	NATIVE_CLS_PROP_NOVAR(Actor, bNetNotify),
+	NATIVE_CLS_PROP_NOVAR(Actor, bHandleOwnCorona),
+	NATIVE_CLS_PROP_NOVAR(Actor, bRenderMultiEnviroMaps),
+	NATIVE_CLS_PROP_NOVAR(Actor, bWorldGeometry),
+	NATIVE_CLS_PROP_NOVAR(Actor, bUseMeshCollision),
+	NATIVE_CLS_PROP_NOVAR(Actor, bEditorSelectRender),
+	NATIVE_CLS_PROP_NOVAR(Actor, bNoDynamicShadowCast),
+	NATIVE_CLS_PROP_NOVAR(Actor, bIsInOctree),
+	NATIVE_CLS_PROP_NOVAR(Actor, bProjectorDecal),
+	NATIVE_CLS_PROP_NOVAR(Actor, bUseLitSprite),
+	NATIVE_CLS_PROP_NOVAR(Actor, bAlwaysRender),
+
+	NATIVE_CLS_PROP_NOVAR(Actor, LastRenderedTime),
+	NATIVE_CLS_PROP_NOVAR(Actor, ActorRenderColor),
+	NATIVE_CLS_PROP_NOVAR(Actor, ActorGUnlitColor),
+	NATIVE_CLS_PROP_NOVAR(Actor, CollisionOverride),
+	NATIVE_CLS_PROP_NOVAR(Actor, MeshInstance),
+	NATIVE_CLS_PROP_NOVAR(Actor, RelativeLocation),
+	NATIVE_CLS_PROP_NOVAR(Actor, RelativeRotation),
+	NATIVE_CLS_PROP_NOVAR(Actor, LightDataPtr),
+	NATIVE_CLS_PROP_NOVAR(Actor, MeshDataPtr),
+	NATIVE_CLS_PROP_NOVAR(Actor, ProjectorList),
+	NATIVE_CLS_PROP_NOVAR(Actor, NetInitialProperties),
+	NATIVE_CLS_PROP_NOVAR(Actor, RealTouching),
+
+	NATIVE_CLS_PROP_NOVAR(Actor, DefaultAnimationNotify),
+	NATIVE_CLS_PROP_NOVAR(Actor, AnimationNotify),
+
+	NATIVE_CLS_PROP_NOVAR(Actor, bSkipActorReplication),
+	NATIVE_CLS_PROP_NOVAR(Actor, bRepAnimations),
+	NATIVE_CLS_PROP_NOVAR(Actor, bRepAmbientSound),
+	NATIVE_CLS_PROP_NOVAR(Actor, bSimulatedPawnRep),
+	NATIVE_CLS_PROP_NOVAR(Actor, bRepMesh),
+};
+
+NativeClassProperty NativeProps_Pawn[] =
+{
+	NATIVE_CLS_PROP_NOVAR(Pawn, AccelRate),
+	NATIVE_CLS_PROP_NOVAR(Pawn, AirControl),
+	NATIVE_CLS_PROP_NOVAR(Pawn, AirSpeed),
+	NATIVE_CLS_PROP_NOVAR(Pawn, AlarmTag),
+	NATIVE_CLS_PROP_NOVAR(Pawn, Alertness),
+	NATIVE_CLS_PROP_NOVAR(Pawn, AttitudeToPlayer),
+	NATIVE_CLS_PROP_NOVAR(Pawn, AvgPhysicsTime),
+	NATIVE_CLS_PROP_NOVAR(Pawn, BaseEyeHeight),
+	NATIVE_CLS_PROP_NOVAR(Pawn, CombatStyle),
+	NATIVE_CLS_PROP_NOVAR(Pawn, DamageScaling),
+	NATIVE_CLS_PROP_NOVAR(Pawn, DesiredSpeed),
+	NATIVE_CLS_PROP_NOVAR(Pawn, Destination),
+	NATIVE_CLS_PROP_NOVAR(Pawn, Die),
+	NATIVE_CLS_PROP_NOVAR(Pawn, DieCount),
+	NATIVE_CLS_PROP_NOVAR(Pawn, DropWhenKilled),
+	NATIVE_CLS_PROP_NOVAR(Pawn, Enemy),
+	NATIVE_CLS_PROP_NOVAR(Pawn, EyeHeight),
+	NATIVE_CLS_PROP_NOVAR(Pawn, FaceTarget),
+	NATIVE_CLS_PROP_NOVAR(Pawn, Floor),
+	NATIVE_CLS_PROP_NOVAR(Pawn, Focus),
+	NATIVE_CLS_PROP_NOVAR(Pawn, FootRegion),
+	NATIVE_CLS_PROP_NOVAR(Pawn, FovAngle),
+	NATIVE_CLS_PROP_NOVAR(Pawn, GroundSpeed),
+	NATIVE_CLS_PROP_NOVAR(Pawn, HeadRegion),
+	NATIVE_CLS_PROP_NOVAR(Pawn, Health),
+	NATIVE_CLS_PROP_NOVAR(Pawn, HearingThreshold),
+	NATIVE_CLS_PROP_NOVAR(Pawn, HitSound1),
+	NATIVE_CLS_PROP_NOVAR(Pawn, HitSound2),
+	NATIVE_CLS_PROP_NOVAR(Pawn, Intelligence),
+	NATIVE_CLS_PROP_NOVAR(Pawn, ItemCount),
+	NATIVE_CLS_PROP_NOVAR(Pawn, JumpZ),
+	NATIVE_CLS_PROP_NOVAR(Pawn, KillCount),
+	NATIVE_CLS_PROP_NOVAR(Pawn, Land),
+	NATIVE_CLS_PROP_NOVAR(Pawn, LastPainSound),
+	NATIVE_CLS_PROP_NOVAR(Pawn, LastSeeingPos),
+	NATIVE_CLS_PROP_NOVAR(Pawn, LastSeenPos),
+	NATIVE_CLS_PROP_NOVAR(Pawn, LastSeenTime),
+	NATIVE_CLS_PROP_NOVAR(Pawn, MaxDesiredSpeed),
+	NATIVE_CLS_PROP_NOVAR(Pawn, MaxStepHeight),
+	NATIVE_CLS_PROP_NOVAR(Pawn, MeleeRange),
+	NATIVE_CLS_PROP_NOVAR(Pawn, MenuName),
+	NATIVE_CLS_PROP_NOVAR(Pawn, MinHitWall),
+	NATIVE_CLS_PROP_NOVAR(Pawn, MoveTarget),
+	NATIVE_CLS_PROP_NOVAR(Pawn, MoveTimer),
+	NATIVE_CLS_PROP_NOVAR(Pawn, NameArticle),
+	NATIVE_CLS_PROP_NOVAR(Pawn, NextLabel),
+	NATIVE_CLS_PROP_NOVAR(Pawn, NextState),
+	NATIVE_CLS_PROP_NOVAR(Pawn, OldMessageTime),
+	NATIVE_CLS_PROP_NOVAR(Pawn, OrthoZoom),
+	NATIVE_CLS_PROP_NOVAR(Pawn, PainTime),
+	NATIVE_CLS_PROP_NOVAR(Pawn, PendingWeapon),
+	NATIVE_CLS_PROP_NOVAR(Pawn, PeripheralVision),
+	NATIVE_CLS_PROP_NOVAR(Pawn, PlayerReStartState),
+	NATIVE_CLS_PROP_NOVAR(Pawn, PlayerReplicationInfo),
+	NATIVE_CLS_PROP_NOVAR(Pawn, PlayerReplicationInfoClass),
+	NATIVE_CLS_PROP_NOVAR(Pawn, ReducedDamagePct),
+	NATIVE_CLS_PROP_NOVAR(Pawn, ReducedDamageType),
+	NATIVE_CLS_PROP_NOVAR(Pawn, RouteCache),
+	NATIVE_CLS_PROP_NOVAR(Pawn, SecretCount),
+	NATIVE_CLS_PROP_NOVAR(Pawn, SelectedItem),
+	NATIVE_CLS_PROP_NOVAR(Pawn, SelectionMesh),
+	NATIVE_CLS_PROP_NOVAR(Pawn, Shadow),
+	NATIVE_CLS_PROP_NOVAR(Pawn, SharedAlarmTag),
+	NATIVE_CLS_PROP_NOVAR(Pawn, SightCounter),
+	NATIVE_CLS_PROP_NOVAR(Pawn, SightRadius),
+	NATIVE_CLS_PROP_NOVAR(Pawn, Skill),
+	NATIVE_CLS_PROP_NOVAR(Pawn, SoundDampening),
+	NATIVE_CLS_PROP_NOVAR(Pawn, SpecialGoal),
+	NATIVE_CLS_PROP_NOVAR(Pawn, SpecialMesh),
+	NATIVE_CLS_PROP_NOVAR(Pawn, SpecialPause),
+	NATIVE_CLS_PROP_NOVAR(Pawn, SpeechTime),
+	NATIVE_CLS_PROP_NOVAR(Pawn, SplashTime),
+	NATIVE_CLS_PROP_NOVAR(Pawn, Spree),
+	NATIVE_CLS_PROP_NOVAR(Pawn, Stimulus),
+	NATIVE_CLS_PROP_NOVAR(Pawn, UnderWaterTime),
+	NATIVE_CLS_PROP_NOVAR(Pawn, ViewRotation),
+	NATIVE_CLS_PROP_NOVAR(Pawn, Visibility),
+	NATIVE_CLS_PROP_NOVAR(Pawn, VoicePitch),
+	NATIVE_CLS_PROP_NOVAR(Pawn, VoiceType),
+	NATIVE_CLS_PROP_NOVAR(Pawn, WalkBob),
+	NATIVE_CLS_PROP_NOVAR(Pawn, WaterSpeed),
+	NATIVE_CLS_PROP_NOVAR(Pawn, WaterStep),
+	NATIVE_CLS_PROP_NOVAR(Pawn, Weapon),
+	NATIVE_CLS_PROP_NOVAR(Pawn, bAdvancedTactics),
+	NATIVE_CLS_PROP_NOVAR(Pawn, bAltFire),
+	NATIVE_CLS_PROP_NOVAR(Pawn, bAutoActivate),
+	NATIVE_CLS_PROP_NOVAR(Pawn, bAvoidLedges),
+	NATIVE_CLS_PROP_NOVAR(Pawn, bBehindView),
+	NATIVE_CLS_PROP_NOVAR(Pawn, bCanDoSpecial),
+	NATIVE_CLS_PROP_NOVAR(Pawn, bCanFly),
+	NATIVE_CLS_PROP_NOVAR(Pawn, bCanJump),
+	NATIVE_CLS_PROP_NOVAR(Pawn, bCanOpenDoors),
+	NATIVE_CLS_PROP_NOVAR(Pawn, bCanStrafe),
+	NATIVE_CLS_PROP_NOVAR(Pawn, bCanSwim),
+	NATIVE_CLS_PROP_NOVAR(Pawn, bCanWalk),
+	NATIVE_CLS_PROP_NOVAR(Pawn, bCountJumps),
+	NATIVE_CLS_PROP_NOVAR(Pawn, bDrowning),
+	NATIVE_CLS_PROP_NOVAR(Pawn, bDuck),
+	NATIVE_CLS_PROP_NOVAR(Pawn, bExtra0),
+	NATIVE_CLS_PROP_NOVAR(Pawn, bExtra1),
+	NATIVE_CLS_PROP_NOVAR(Pawn, bExtra2),
+	NATIVE_CLS_PROP_NOVAR(Pawn, bExtra3),
+	NATIVE_CLS_PROP_NOVAR(Pawn, bFire),
+	NATIVE_CLS_PROP_NOVAR(Pawn, bFixedStart),
+	NATIVE_CLS_PROP_NOVAR(Pawn, bFreeLook),
+	NATIVE_CLS_PROP_NOVAR(Pawn, bFromWall),
+	NATIVE_CLS_PROP_NOVAR(Pawn, bHitSlopedWall),
+	NATIVE_CLS_PROP_NOVAR(Pawn, bHunting),
+	NATIVE_CLS_PROP_NOVAR(Pawn, bIsFemale),
+	NATIVE_CLS_PROP_NOVAR(Pawn, bIsHuman),
+	NATIVE_CLS_PROP_NOVAR(Pawn, bIsMultiSkinned),
+	NATIVE_CLS_PROP_NOVAR(Pawn, bIsPlayer),
+	NATIVE_CLS_PROP_NOVAR(Pawn, bIsWalking),
+	NATIVE_CLS_PROP_NOVAR(Pawn, bJumpOffPawn),
+	NATIVE_CLS_PROP_NOVAR(Pawn, bJustLanded),
+	NATIVE_CLS_PROP_NOVAR(Pawn, bLOSflag),
+	NATIVE_CLS_PROP_NOVAR(Pawn, bLook),
+	NATIVE_CLS_PROP_NOVAR(Pawn, bNeverSwitchOnPickup),
+	NATIVE_CLS_PROP_NOVAR(Pawn, bReducedSpeed),
+	NATIVE_CLS_PROP_NOVAR(Pawn, bRun),
+	NATIVE_CLS_PROP_NOVAR(Pawn, bShootSpecial),
+	NATIVE_CLS_PROP_NOVAR(Pawn, bSnapLevel),
+	NATIVE_CLS_PROP_NOVAR(Pawn, bStopAtLedges),
+	NATIVE_CLS_PROP_NOVAR(Pawn, bStrafe),
+	NATIVE_CLS_PROP_NOVAR(Pawn, bUpAndOut),
+	NATIVE_CLS_PROP_NOVAR(Pawn, bUpdatingDisplay),
+	NATIVE_CLS_PROP_NOVAR(Pawn, bViewTarget),
+	NATIVE_CLS_PROP_NOVAR(Pawn, bWarping),
+	NATIVE_CLS_PROP_NOVAR(Pawn, bZoom),
+	NATIVE_CLS_PROP_NOVAR(Pawn, carriedDecoration),
+	NATIVE_CLS_PROP_NOVAR(Pawn, home),
+	NATIVE_CLS_PROP_NOVAR(Pawn, nextPawn),
+	NATIVE_CLS_PROP_NOVAR(Pawn, noise1loudness),
+	NATIVE_CLS_PROP_NOVAR(Pawn, noise1other),
+	NATIVE_CLS_PROP_NOVAR(Pawn, noise1spot),
+	NATIVE_CLS_PROP_NOVAR(Pawn, noise1time),
+	NATIVE_CLS_PROP_NOVAR(Pawn, noise2loudness),
+	NATIVE_CLS_PROP_NOVAR(Pawn, noise2other),
+	NATIVE_CLS_PROP_NOVAR(Pawn, noise2spot),
+	NATIVE_CLS_PROP_NOVAR(Pawn, noise2time),
+
+	// Deus Ex additions
+	NATIVE_CLS_PROP_NOVAR(Pawn, bCanGlide),
+	NATIVE_CLS_PROP_NOVAR(Pawn, HealthHead),
+	NATIVE_CLS_PROP_NOVAR(Pawn, HealthTorso),
+	NATIVE_CLS_PROP_NOVAR(Pawn, HealthLegLeft),
+	NATIVE_CLS_PROP_NOVAR(Pawn, HealthLegRight),
+	NATIVE_CLS_PROP_NOVAR(Pawn, HealthArmLeft),
+	NATIVE_CLS_PROP_NOVAR(Pawn, HealthArmRight),
+	NATIVE_CLS_PROP_NOVAR(Pawn, bIsSpeaking),
+	NATIVE_CLS_PROP_NOVAR(Pawn, bWasSpeaking),
+	NATIVE_CLS_PROP_NOVAR(Pawn, lastPhoneme),
+	NATIVE_CLS_PROP_NOVAR(Pawn, nextPhoneme),
+	NATIVE_CLS_PROP_NOVAR(Pawn, animTimer),
+	NATIVE_CLS_PROP_NOVAR(Pawn, bOnFire),
+	NATIVE_CLS_PROP_NOVAR(Pawn, burnTimer),
+	NATIVE_CLS_PROP_NOVAR(Pawn, AIHorizontalFov),
+	NATIVE_CLS_PROP_NOVAR(Pawn, AspectRatio),
+	NATIVE_CLS_PROP_NOVAR(Pawn, AngularResolution),
+	NATIVE_CLS_PROP_NOVAR(Pawn, MinAngularSize),
+	NATIVE_CLS_PROP_NOVAR(Pawn, VisibilityThreshold),
+	NATIVE_CLS_PROP_NOVAR(Pawn, SmellThreshold),
+	NATIVE_CLS_PROP_NOVAR(Pawn, Alliance),
+	NATIVE_CLS_PROP_NOVAR(Pawn, AIAddViewRotation),
+
+	// Unreal 227 additions
+	NATIVE_CLS_PROP_NOVAR(Pawn, BleedingActor),
+	NATIVE_CLS_PROP_NOVAR(Pawn, bIsBleeding),
+	NATIVE_CLS_PROP_NOVAR(Pawn, SightDistanceMulti),
+	NATIVE_CLS_PROP_NOVAR(Pawn, SightCheckType),
+	NATIVE_CLS_PROP_NOVAR(Pawn, SerpentineDist),
+	NATIVE_CLS_PROP_NOVAR(Pawn, SerpentineTime),
+	NATIVE_CLS_PROP_NOVAR(Pawn, MovementStart),
+	NATIVE_CLS_PROP_NOVAR(Pawn, bIsCrawler),
+	NATIVE_CLS_PROP_NOVAR(Pawn, HuntOffDistance),
+	NATIVE_CLS_PROP_NOVAR(Pawn, bDoAutoSerpentine),
+};
+
+NativeClassProperty NativeProps_PlayerPawn[] =
+{
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, AppliedBob),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, Bob),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, BorrowedMouseX),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, BorrowedMouseY),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, CarcassType),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, CdTrack),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, ClientUpdateTime),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, ConstantGlowFog),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, ConstantGlowScale),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, CurrentTimeStamp),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, DefaultFOV),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, DelayedCommand),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, DemoViewPitch),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, DemoViewYaw),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, DesiredFOV),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, DesiredFlashFog),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, DesiredFlashScale),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, DodgeClickTime),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, DodgeClickTimer),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, FailedView),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, FlashFog),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, FlashScale),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, FreeMoves),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, GameReplicationInfo),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, HUDType),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, Handedness),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, InstantFlash),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, InstantFog),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, JumpSound),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, LandBob),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, LastMessageWindow),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, LastPlaySound),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, LastUpdateTime),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, MaxTimeMargin),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, Misc1),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, Misc2),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, MouseSensitivity),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, MouseSmoothThreshold),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, MouseZeroTime),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, MyAutoAim),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, NoPauseMessage),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, OwnCamera),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, Password),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, PendingMove),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, Player),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, ProgressColor),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, ProgressMessage),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, ProgressTimeOut),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, QuickSaveString),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, ReceivedSecretChecksum),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, RendMap),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, SavedMoves),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, Scoring),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, ScoringType),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, ServerTimeStamp),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, ShowFlags),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, SmoothMouseX),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, SmoothMouseY),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, Song),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, SongSection),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, SpecialMenu),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, TargetEyeHeight),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, TargetViewRotation),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, TargetWeaponViewOffset),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, TimeMargin),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, Transition),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, ViewTarget),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, ViewingFrom),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, WeaponPriority),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, ZoomLevel),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, aBaseX),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, aBaseY),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, aBaseZ),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, aExtra0),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, aExtra1),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, aExtra2),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, aExtra3),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, aExtra4),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, aForward),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, aLookUp),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, aMouseX),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, aMouseY),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, aStrafe),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, aTurn),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, aUp),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, bAdmin),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, bAlwaysMouseLook),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, bAnimTransition),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, bBadConnectionAlert),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, bCenterView),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, bCheatsEnabled),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, bDelayedCommand),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, bEdgeBack),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, bEdgeForward),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, bEdgeLeft),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, bEdgeRight),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, bFixedCamera),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, bFrozen),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, bInvertMouse),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, bIsCrouching),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, bIsTurning),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, bIsTyping),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, bJumpStatus),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, bJustAltFired),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, bJustFired),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, bKeyboardLook),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, bLookUpStairs),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, bMaxMouseSmoothing),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, bMessageBeep),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, bMouseZeroed),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, bNeverAutoSwitch),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, bNoFlash),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, bNoVoices),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, bPressedJump),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, bReadyToPlay),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, bReducedVis),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, bRising),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, bShakeDir),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, bShowMenu),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, bShowScores),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, bSinglePlayer),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, bSnapToLevel),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, bSpecialMenu),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, bUpdatePosition),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, bUpdating),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, bWasBack),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, bWasForward),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, bWasLeft),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, bWasRight),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, bWokeUp),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, bZooming),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, bobtime),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, maxshake),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, myHUD),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, ngSecretSet),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, ngWorldSecret),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, shakemag),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, shaketimer),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, shakevert),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawn, verttimer),
+};
+
+NativeClassProperty NativeProps_LevelInfo[] =
+{
+	NATIVE_CLS_PROP_NOVAR(LevelInfo, AIProfile),
+	NATIVE_CLS_PROP_NOVAR(LevelInfo, Author),
+	NATIVE_CLS_PROP_NOVAR(LevelInfo, AvgAITime),
+	NATIVE_CLS_PROP_NOVAR(LevelInfo, Brightness),
+	NATIVE_CLS_PROP_NOVAR(LevelInfo, CdTrack),
+	NATIVE_CLS_PROP_NOVAR(LevelInfo, ComputerName),
+	NATIVE_CLS_PROP_NOVAR(LevelInfo, Day),
+	NATIVE_CLS_PROP_NOVAR(LevelInfo, DayOfWeek),
+	NATIVE_CLS_PROP_NOVAR(LevelInfo, DefaultGameType),
+	NATIVE_CLS_PROP_NOVAR(LevelInfo, DefaultTexture),
+	NATIVE_CLS_PROP_NOVAR(LevelInfo, EngineVersion),
+	NATIVE_CLS_PROP_NOVAR(LevelInfo, Game),
+	NATIVE_CLS_PROP_NOVAR(LevelInfo, Hour),
+	NATIVE_CLS_PROP_NOVAR(LevelInfo, HubStackLevel),
+	NATIVE_CLS_PROP_NOVAR(LevelInfo, IdealPlayerCount),
+	NATIVE_CLS_PROP_NOVAR(LevelInfo, LevelAction),
+	NATIVE_CLS_PROP_NOVAR(LevelInfo, LevelEnterText),
+	NATIVE_CLS_PROP_NOVAR(LevelInfo, LocalizedPkg),
+	NATIVE_CLS_PROP_NOVAR(LevelInfo, Millisecond),
+	NATIVE_CLS_PROP_NOVAR(LevelInfo, MinNetVersion),
+	NATIVE_CLS_PROP_NOVAR(LevelInfo, Minute),
+	NATIVE_CLS_PROP_NOVAR(LevelInfo, Month),
+	NATIVE_CLS_PROP_NOVAR(LevelInfo, NavigationPointList),
+	NATIVE_CLS_PROP_NOVAR(LevelInfo, NetMode),
+	NATIVE_CLS_PROP_NOVAR(LevelInfo, NextSwitchCountdown),
+	NATIVE_CLS_PROP_NOVAR(LevelInfo, NextURL),
+	NATIVE_CLS_PROP_NOVAR(LevelInfo, Pauser),
+	NATIVE_CLS_PROP_NOVAR(LevelInfo, PawnList),
+	NATIVE_CLS_PROP_NOVAR(LevelInfo, PlayerDoppler),
+	NATIVE_CLS_PROP_NOVAR(LevelInfo, RecommendedEnemies),
+	NATIVE_CLS_PROP_NOVAR(LevelInfo, RecommendedTeammates),
+	NATIVE_CLS_PROP_NOVAR(LevelInfo, Screenshot),
+	NATIVE_CLS_PROP_NOVAR(LevelInfo, Second),
+	NATIVE_CLS_PROP_NOVAR(LevelInfo, Song),
+	NATIVE_CLS_PROP_NOVAR(LevelInfo, SongSection),
+	NATIVE_CLS_PROP_NOVAR(LevelInfo, SpawnNotify),
+	NATIVE_CLS_PROP_NOVAR(LevelInfo, Summary),
+	NATIVE_CLS_PROP_NOVAR(LevelInfo, TimeDilation),
+	NATIVE_CLS_PROP_NOVAR(LevelInfo, TimeSeconds),
+	NATIVE_CLS_PROP_NOVAR(LevelInfo, Title),
+	NATIVE_CLS_PROP_NOVAR(LevelInfo, VisibleGroups),
+	NATIVE_CLS_PROP_NOVAR(LevelInfo, Year),
+	NATIVE_CLS_PROP_NOVAR(LevelInfo, bAggressiveLOD),
+	NATIVE_CLS_PROP_NOVAR(LevelInfo, bAllowFOV),
+	NATIVE_CLS_PROP_NOVAR(LevelInfo, bBegunPlay),
+	NATIVE_CLS_PROP_NOVAR(LevelInfo, bCheckWalkSurfaces),
+	NATIVE_CLS_PROP_NOVAR(LevelInfo, bDropDetail),
+	NATIVE_CLS_PROP_NOVAR(LevelInfo, bHighDetailMode),
+	NATIVE_CLS_PROP_NOVAR(LevelInfo, bHumansOnly),
+	NATIVE_CLS_PROP_NOVAR(LevelInfo, bLonePlayer),
+	NATIVE_CLS_PROP_NOVAR(LevelInfo, bLowRes),
+	NATIVE_CLS_PROP_NOVAR(LevelInfo, bNeverPrecache),
+	NATIVE_CLS_PROP_NOVAR(LevelInfo, bNextItems),
+	NATIVE_CLS_PROP_NOVAR(LevelInfo, bNoCheating),
+	NATIVE_CLS_PROP_NOVAR(LevelInfo, bPlayersOnly),
+	NATIVE_CLS_PROP_NOVAR(LevelInfo, bStartup),
+
+	// 227 additions
+	NATIVE_CLS_PROP_NOVAR(LevelInfo, bSupportsRealCrouching),
+	NATIVE_CLS_PROP_NOVAR(LevelInfo, EdBuildOpt),
+	NATIVE_CLS_PROP_NOVAR(LevelInfo, backup_Song),
+	NATIVE_CLS_PROP_NOVAR(LevelInfo, backup_SongSection),
+	NATIVE_CLS_PROP_NOVAR(LevelInfo, WhiteTexture),
+	NATIVE_CLS_PROP_NOVAR(LevelInfo, TemplateLightTex),
+	NATIVE_CLS_PROP_NOVAR(LevelInfo, EngineSubVersion),
+	NATIVE_CLS_PROP_NOVAR(LevelInfo, FootprintManager),
+	NATIVE_CLS_PROP_NOVAR(LevelInfo, ObjList),
+	NATIVE_CLS_PROP_NOVAR(LevelInfo, DynamicZonesList),
+	NATIVE_CLS_PROP_NOVAR(LevelInfo, ReplicationTarget),
+};
+
+NativeClassProperty NativeProps_Light[] =
+{
+	NATIVE_CLS_PROP_NOVAR(Light, ShadowMoverTags),
+	NATIVE_CLS_PROP_NOVAR(Light, MoverShadowSurfs),
+};
+
+NativeClassProperty NativeProps_Inventory[] =
+{
+	NATIVE_CLS_PROP_NOVAR(Inventory, AbsorptionPriority),
+	NATIVE_CLS_PROP_NOVAR(Inventory, ActivateSound),
+	NATIVE_CLS_PROP_NOVAR(Inventory, ArmorAbsorption),
+	NATIVE_CLS_PROP_NOVAR(Inventory, AutoSwitchPriority),
+	NATIVE_CLS_PROP_NOVAR(Inventory, BobDamping),
+	NATIVE_CLS_PROP_NOVAR(Inventory, Charge),
+	NATIVE_CLS_PROP_NOVAR(Inventory, DeActivateSound),
+	NATIVE_CLS_PROP_NOVAR(Inventory, FlashCount),
+	NATIVE_CLS_PROP_NOVAR(Inventory, Icon),
+	NATIVE_CLS_PROP_NOVAR(Inventory, InventoryGroup),
+	NATIVE_CLS_PROP_NOVAR(Inventory, ItemArticle),
+	NATIVE_CLS_PROP_NOVAR(Inventory, ItemMessageClass),
+	NATIVE_CLS_PROP_NOVAR(Inventory, ItemName),
+	NATIVE_CLS_PROP_NOVAR(Inventory, M_Activated),
+	NATIVE_CLS_PROP_NOVAR(Inventory, M_Deactivated),
+	NATIVE_CLS_PROP_NOVAR(Inventory, M_Selected),
+	NATIVE_CLS_PROP_NOVAR(Inventory, MaxDesireability),
+	NATIVE_CLS_PROP_NOVAR(Inventory, MuzzleFlashMesh),
+	NATIVE_CLS_PROP_NOVAR(Inventory, MuzzleFlashScale),
+	NATIVE_CLS_PROP_NOVAR(Inventory, MuzzleFlashStyle),
+	NATIVE_CLS_PROP_NOVAR(Inventory, MuzzleFlashTexture),
+	NATIVE_CLS_PROP_NOVAR(Inventory, NextArmor),
+	NATIVE_CLS_PROP_NOVAR(Inventory, OldFlashCount),
+	NATIVE_CLS_PROP_NOVAR(Inventory, PickupMessage),
+	NATIVE_CLS_PROP_NOVAR(Inventory, PickupMessageClass),
+	NATIVE_CLS_PROP_NOVAR(Inventory, PickupSound),
+	NATIVE_CLS_PROP_NOVAR(Inventory, PickupViewMesh),
+	NATIVE_CLS_PROP_NOVAR(Inventory, PickupViewScale),
+	NATIVE_CLS_PROP_NOVAR(Inventory, PlayerLastTouched),
+	NATIVE_CLS_PROP_NOVAR(Inventory, PlayerViewMesh),
+	NATIVE_CLS_PROP_NOVAR(Inventory, PlayerViewOffset),
+	NATIVE_CLS_PROP_NOVAR(Inventory, PlayerViewScale),
+	NATIVE_CLS_PROP_NOVAR(Inventory, ProtectionType1),
+	NATIVE_CLS_PROP_NOVAR(Inventory, ProtectionType2),
+	NATIVE_CLS_PROP_NOVAR(Inventory, RespawnSound),
+	NATIVE_CLS_PROP_NOVAR(Inventory, RespawnTime),
+	NATIVE_CLS_PROP_NOVAR(Inventory, StatusIcon),
+	NATIVE_CLS_PROP_NOVAR(Inventory, ThirdPersonMesh),
+	NATIVE_CLS_PROP_NOVAR(Inventory, ThirdPersonScale),
+	NATIVE_CLS_PROP_NOVAR(Inventory, bActivatable),
+	NATIVE_CLS_PROP_NOVAR(Inventory, bActive),
+	NATIVE_CLS_PROP_NOVAR(Inventory, bAmbientGlow),
+	NATIVE_CLS_PROP_NOVAR(Inventory, bDisplayableInv),
+	NATIVE_CLS_PROP_NOVAR(Inventory, bFirstFrame),
+	NATIVE_CLS_PROP_NOVAR(Inventory, bHeldItem),
+	NATIVE_CLS_PROP_NOVAR(Inventory, bInstantRespawn),
+	NATIVE_CLS_PROP_NOVAR(Inventory, bIsAnArmor),
+	NATIVE_CLS_PROP_NOVAR(Inventory, bMuzzleFlashParticles),
+	NATIVE_CLS_PROP_NOVAR(Inventory, bRotatingPickup),
+	NATIVE_CLS_PROP_NOVAR(Inventory, bSleepTouch),
+	NATIVE_CLS_PROP_NOVAR(Inventory, bSteadyFlash3rd),
+	NATIVE_CLS_PROP_NOVAR(Inventory, bSteadyToggle),
+	NATIVE_CLS_PROP_NOVAR(Inventory, bToggleSteadyFlash),
+	NATIVE_CLS_PROP_NOVAR(Inventory, bTossedOut),
+	NATIVE_CLS_PROP_NOVAR(Inventory, myMarker),
+};
+
+NativeClassProperty NativeProps_PlayerReplicationInfo[] =
+{
+	NATIVE_CLS_PROP_NOVAR(PlayerReplicationInfo, Deaths),
+	NATIVE_CLS_PROP_NOVAR(PlayerReplicationInfo, HasFlag),
+	NATIVE_CLS_PROP_NOVAR(PlayerReplicationInfo, OldName),
+	NATIVE_CLS_PROP_NOVAR(PlayerReplicationInfo, PacketLoss),
+	NATIVE_CLS_PROP_NOVAR(PlayerReplicationInfo, Ping),
+	NATIVE_CLS_PROP_NOVAR(PlayerReplicationInfo, PlayerID),
+	NATIVE_CLS_PROP_NOVAR(PlayerReplicationInfo, PlayerLocation),
+	NATIVE_CLS_PROP_NOVAR(PlayerReplicationInfo, PlayerName),
+	NATIVE_CLS_PROP_NOVAR(PlayerReplicationInfo, PlayerZone),
+	NATIVE_CLS_PROP_NOVAR(PlayerReplicationInfo, Score),
+	NATIVE_CLS_PROP_NOVAR(PlayerReplicationInfo, StartTime),
+	NATIVE_CLS_PROP_NOVAR(PlayerReplicationInfo, TalkTexture),
+	NATIVE_CLS_PROP_NOVAR(PlayerReplicationInfo, Team),
+	NATIVE_CLS_PROP_NOVAR(PlayerReplicationInfo, TeamID),
+	NATIVE_CLS_PROP_NOVAR(PlayerReplicationInfo, TeamName),
+	NATIVE_CLS_PROP_NOVAR(PlayerReplicationInfo, TimeAcc),
+	NATIVE_CLS_PROP_NOVAR(PlayerReplicationInfo, VoiceType),
+	NATIVE_CLS_PROP_NOVAR(PlayerReplicationInfo, bAdmin),
+	NATIVE_CLS_PROP_NOVAR(PlayerReplicationInfo, bFeigningDeath),
+	NATIVE_CLS_PROP_NOVAR(PlayerReplicationInfo, bIsABot),
+	NATIVE_CLS_PROP_NOVAR(PlayerReplicationInfo, bIsFemale),
+	NATIVE_CLS_PROP_NOVAR(PlayerReplicationInfo, bIsSpectator),
+	NATIVE_CLS_PROP_NOVAR(PlayerReplicationInfo, bWaitingPlayer),
+};
+
+NativeClassProperty NativeProps_Weapon[] =
+{
+	NATIVE_CLS_PROP_NOVAR(Weapon, AIRating),
+	NATIVE_CLS_PROP_NOVAR(Weapon, AdjustedAim),
+	NATIVE_CLS_PROP_NOVAR(Weapon, AltDamageType),
+	NATIVE_CLS_PROP_NOVAR(Weapon, AltFireSound),
+	NATIVE_CLS_PROP_NOVAR(Weapon, AltProjectileClass),
+	NATIVE_CLS_PROP_NOVAR(Weapon, AltProjectileSpeed),
+	NATIVE_CLS_PROP_NOVAR(Weapon, AltRefireRate),
+	NATIVE_CLS_PROP_NOVAR(Weapon, AmmoName),
+	NATIVE_CLS_PROP_NOVAR(Weapon, AmmoType),
+	NATIVE_CLS_PROP_NOVAR(Weapon, CockingSound),
+	NATIVE_CLS_PROP_NOVAR(Weapon, DeathMessage),
+	NATIVE_CLS_PROP_NOVAR(Weapon, FireOffset),
+	NATIVE_CLS_PROP_NOVAR(Weapon, FireSound),
+	NATIVE_CLS_PROP_NOVAR(Weapon, FiringSpeed),
+	NATIVE_CLS_PROP_NOVAR(Weapon, FlareOffset),
+	NATIVE_CLS_PROP_NOVAR(Weapon, FlashC),
+	NATIVE_CLS_PROP_NOVAR(Weapon, FlashLength),
+	NATIVE_CLS_PROP_NOVAR(Weapon, FlashO),
+	NATIVE_CLS_PROP_NOVAR(Weapon, FlashS),
+	NATIVE_CLS_PROP_NOVAR(Weapon, FlashTime),
+	NATIVE_CLS_PROP_NOVAR(Weapon, FlashY),
+	NATIVE_CLS_PROP_NOVAR(Weapon, MFTexture),
+	NATIVE_CLS_PROP_NOVAR(Weapon, MaxTargetRange),
+	NATIVE_CLS_PROP_NOVAR(Weapon, MessageNoAmmo),
+	NATIVE_CLS_PROP_NOVAR(Weapon, Misc1Sound),
+	NATIVE_CLS_PROP_NOVAR(Weapon, Misc2Sound),
+	NATIVE_CLS_PROP_NOVAR(Weapon, Misc3Sound),
+	NATIVE_CLS_PROP_NOVAR(Weapon, MuzzleFlare),
+	NATIVE_CLS_PROP_NOVAR(Weapon, MuzzleScale),
+	NATIVE_CLS_PROP_NOVAR(Weapon, MyDamageType),
+	NATIVE_CLS_PROP_NOVAR(Weapon, NameColor),
+	NATIVE_CLS_PROP_NOVAR(Weapon, PickupAmmoCount),
+	NATIVE_CLS_PROP_NOVAR(Weapon, ProjectileClass),
+	NATIVE_CLS_PROP_NOVAR(Weapon, ProjectileSpeed),
+	NATIVE_CLS_PROP_NOVAR(Weapon, RefireRate),
+	NATIVE_CLS_PROP_NOVAR(Weapon, ReloadCount),
+	NATIVE_CLS_PROP_NOVAR(Weapon, SelectSound),
+	NATIVE_CLS_PROP_NOVAR(Weapon, aimerror),
+	NATIVE_CLS_PROP_NOVAR(Weapon, bAltInstantHit),
+	NATIVE_CLS_PROP_NOVAR(Weapon, bAltWarnTarget),
+	NATIVE_CLS_PROP_NOVAR(Weapon, bCanThrow),
+	NATIVE_CLS_PROP_NOVAR(Weapon, bChangeWeapon),
+	NATIVE_CLS_PROP_NOVAR(Weapon, bDrawMuzzleFlash),
+	NATIVE_CLS_PROP_NOVAR(Weapon, bHideWeapon),
+	NATIVE_CLS_PROP_NOVAR(Weapon, bInstantHit),
+	NATIVE_CLS_PROP_NOVAR(Weapon, bLockedOn),
+	NATIVE_CLS_PROP_NOVAR(Weapon, bMeleeWeapon),
+	NATIVE_CLS_PROP_NOVAR(Weapon, bMuzzleFlash),
+	NATIVE_CLS_PROP_NOVAR(Weapon, bOwnsCrosshair),
+	NATIVE_CLS_PROP_NOVAR(Weapon, bPointing),
+	NATIVE_CLS_PROP_NOVAR(Weapon, bRapidFire),
+	NATIVE_CLS_PROP_NOVAR(Weapon, bRecommendAltSplashDamage),
+	NATIVE_CLS_PROP_NOVAR(Weapon, bRecommendSplashDamage),
+	NATIVE_CLS_PROP_NOVAR(Weapon, bSetFlashTime),
+	NATIVE_CLS_PROP_NOVAR(Weapon, bSpecialIcon),
+	NATIVE_CLS_PROP_NOVAR(Weapon, bSplashDamage),
+	NATIVE_CLS_PROP_NOVAR(Weapon, bWarnTarget),
+	NATIVE_CLS_PROP_NOVAR(Weapon, bWeaponStay),
+	NATIVE_CLS_PROP_NOVAR(Weapon, bWeaponUp),
+	NATIVE_CLS_PROP_NOVAR(Weapon, shakemag),
+	NATIVE_CLS_PROP_NOVAR(Weapon, shaketime),
+	NATIVE_CLS_PROP_NOVAR(Weapon, shakevert),
+};
+
+NativeClassProperty NativeProps_GameInfo[] =
+{
+	NATIVE_CLS_PROP_NOVAR(GameInfo, AdminPassword),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, AutoAim),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, BaseMutator),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, BeaconName),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, BotMenuType),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, CurrentID),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, DMMessageClass),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, DamageMutator),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, DeathMessageClass),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, DefaultPlayerClass),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, DefaultPlayerName),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, DefaultPlayerState),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, DefaultWeapon),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, DemoBuild),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, DemoHasTuts),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, Difficulty),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, EnabledMutators),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, EnteredMessage),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, FailedPlaceMessage),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, FailedSpawnMessage),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, FailedTeamMessage),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, GameMenuType),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, GameName),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, GameOptionsMenuType),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, GamePassword),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, GameReplicationInfo),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, GameReplicationInfoClass),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, GameSpeed),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, GameUMenuType),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, HUDType),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, IPBanned),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, IPPolicies),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, ItemGoals),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, KillGoals),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, LeftMessage),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, LocalLog),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, LocalLogFileName),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, MapListType),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, MapPrefix),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, MaxPlayers),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, MaxSpectators),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, MaxedOutMessage),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, MessageMutator),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, MultiplayerUMenuType),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, MutatorClass),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, NameChangedMessage),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, NeedPassword),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, NumPlayers),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, NumSpectators),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, RulesMenuType),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, ScoreBoardType),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, SecretGoals),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, SentText),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, ServerLogName),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, SettingsMenuType),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, SpecialDamageString),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, StartTime),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, StatLogClass),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, SwitchLevelMessage),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, WaterZoneType),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, WorldLog),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, WorldLogFileName),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, WrongPassword),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, bAllowFOV),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, bAlternateMode),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, bBatchLocal),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, bCanChangeSkin),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, bCanViewOthers),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, bClassicDeathMessages),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, bCoopWeaponMode),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, bDeathMatch),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, bExternalBatcher),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, bGameEnded),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, bHumansOnly),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, bLocalLog),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, bLoggingGame),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, bLowGore),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, bMuteSpectators),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, bNoCheating),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, bNoMonsters),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, bOverTime),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, bPauseable),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, bRestartLevel),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, bTeamGame),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, bVeryLowGore),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, bWorldLog),
+
+	// 227 Additions
+	NATIVE_CLS_PROP_NOVAR(GameInfo, LastPreloginIP),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, LastLoginPlayerNames),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, LastPreloginIdentity),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, LastPreloginIdent),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, MaleGender),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, FemaleGender),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, GameRules),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, AccessManager),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, AccessManagerClass),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, BleedingDamageMin),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, BleedingDamageMax),
+
+	NATIVE_CLS_PROP_NOVAR(GameInfo, bBleedingEnabled),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, bBleedingDamageEnabled),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, bAllHealthStopsBleeding),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, bBandagesStopBleeding),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, bMessageAdminsAliases),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, bLogNewPlayerAliases),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, bLogDownloadsToClient),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, bHandleDownloadMessaging),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, bShowRecoilAnimations),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, bCastShadow),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, bDecoShadows),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, bCastProjectorShadows),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, bUseRealtimeShadow),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, bNoWalkInAir),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, bProjectorDecals),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, bIsSavedGame),
+	NATIVE_CLS_PROP_NOVAR(GameInfo, bAlwaysEnhancedSightCheck),
+};
+
+NativeClassProperty NativeProps_ZoneInfo[] =
+{
+	NATIVE_CLS_PROP_NOVAR(ZoneInfo, AmbientBrightness),
+	NATIVE_CLS_PROP_NOVAR(ZoneInfo, AmbientHue),
+	NATIVE_CLS_PROP_NOVAR(ZoneInfo, AmbientSaturation),
+	NATIVE_CLS_PROP_NOVAR(ZoneInfo, CutoffHz),
+	NATIVE_CLS_PROP_NOVAR(ZoneInfo, DamagePerSec),
+	NATIVE_CLS_PROP_NOVAR(ZoneInfo, DamageString),
+	NATIVE_CLS_PROP_NOVAR(ZoneInfo, DamageType),
+	NATIVE_CLS_PROP_NOVAR(ZoneInfo, Delay),
+	NATIVE_CLS_PROP_NOVAR(ZoneInfo, EntryActor),
+	NATIVE_CLS_PROP_NOVAR(ZoneInfo, EntrySound),
+	NATIVE_CLS_PROP_NOVAR(ZoneInfo, EnvironmentMap),
+	NATIVE_CLS_PROP_NOVAR(ZoneInfo, ExitActor),
+	NATIVE_CLS_PROP_NOVAR(ZoneInfo, ExitSound),
+	NATIVE_CLS_PROP_NOVAR(ZoneInfo, FogColor),
+	NATIVE_CLS_PROP_NOVAR(ZoneInfo, FogDistance),
+	NATIVE_CLS_PROP_NOVAR(ZoneInfo, Gain),
+	NATIVE_CLS_PROP_NOVAR(ZoneInfo, LensFlare),
+	NATIVE_CLS_PROP_NOVAR(ZoneInfo, LensFlareOffset),
+	NATIVE_CLS_PROP_NOVAR(ZoneInfo, LensFlareScale),
+	NATIVE_CLS_PROP_NOVAR(ZoneInfo, MasterGain),
+	NATIVE_CLS_PROP_NOVAR(ZoneInfo, MaxCarcasses),
+	NATIVE_CLS_PROP_NOVAR(ZoneInfo, MaxLightCount),
+	NATIVE_CLS_PROP_NOVAR(ZoneInfo, MaxLightingPolyCount),
+	NATIVE_CLS_PROP_NOVAR(ZoneInfo, MinLightCount),
+	NATIVE_CLS_PROP_NOVAR(ZoneInfo, MinLightingPolyCount),
+	NATIVE_CLS_PROP_NOVAR(ZoneInfo, NumCarcasses),
+	NATIVE_CLS_PROP_NOVAR(ZoneInfo, SkyZone),
+	NATIVE_CLS_PROP_NOVAR(ZoneInfo, SpeedOfSound),
+	NATIVE_CLS_PROP_NOVAR(ZoneInfo, TexUPanSpeed),
+	NATIVE_CLS_PROP_NOVAR(ZoneInfo, TexVPanSpeed),
+	NATIVE_CLS_PROP_NOVAR(ZoneInfo, ViewFlash),
+	NATIVE_CLS_PROP_NOVAR(ZoneInfo, ViewFog),
+	NATIVE_CLS_PROP_NOVAR(ZoneInfo, ZoneFluidFriction),
+	NATIVE_CLS_PROP_NOVAR(ZoneInfo, ZoneGravity),
+	NATIVE_CLS_PROP_NOVAR(ZoneInfo, ZoneGroundFriction),
+	NATIVE_CLS_PROP_NOVAR(ZoneInfo, ZoneName),
+	NATIVE_CLS_PROP_NOVAR(ZoneInfo, ZonePlayerCount),
+	NATIVE_CLS_PROP_NOVAR(ZoneInfo, ZonePlayerEvent),
+	NATIVE_CLS_PROP_NOVAR(ZoneInfo, ZoneTag),
+	NATIVE_CLS_PROP_NOVAR(ZoneInfo, ZoneTerminalVelocity),
+	NATIVE_CLS_PROP_NOVAR(ZoneInfo, ZoneVelocity),
+	NATIVE_CLS_PROP_NOVAR(ZoneInfo, bBounceVelocity),
+	NATIVE_CLS_PROP_NOVAR(ZoneInfo, bDestructive),
+	NATIVE_CLS_PROP_NOVAR(ZoneInfo, bFogZone),
+	NATIVE_CLS_PROP_NOVAR(ZoneInfo, bGravityZone),
+	NATIVE_CLS_PROP_NOVAR(ZoneInfo, bKillZone),
+	NATIVE_CLS_PROP_NOVAR(ZoneInfo, bMoveProjectiles),
+	NATIVE_CLS_PROP_NOVAR(ZoneInfo, bNeutralZone),
+	NATIVE_CLS_PROP_NOVAR(ZoneInfo, bNoInventory),
+	NATIVE_CLS_PROP_NOVAR(ZoneInfo, bPainZone),
+	NATIVE_CLS_PROP_NOVAR(ZoneInfo, bRaytraceReverb),
+	NATIVE_CLS_PROP_NOVAR(ZoneInfo, bReverbZone),
+	NATIVE_CLS_PROP_NOVAR(ZoneInfo, bWaterZone),
+	NATIVE_CLS_PROP_NOVAR(ZoneInfo, locationid),
+
+	// 227 Additions
+	NATIVE_CLS_PROP_NOVAR(ZoneInfo, SkyZoneInfoTag),
+	NATIVE_CLS_PROP_NOVAR(ZoneInfo, SkyZoneInfoLevelID),
+	NATIVE_CLS_PROP_NOVAR(ZoneInfo, MinWalkableZ),
+	NATIVE_CLS_PROP_NOVAR(ZoneInfo, ZoneTimeDilation),
+	NATIVE_CLS_PROP_NOVAR(ZoneInfo, bDistanceFogClips),
+	NATIVE_CLS_PROP_NOVAR(ZoneInfo, bDistanceFog),
+	NATIVE_CLS_PROP_NOVAR(ZoneInfo, FogDistanceStart),
+	NATIVE_CLS_PROP_NOVAR(ZoneInfo, bZoneBasedFog),
+	NATIVE_CLS_PROP_NOVAR(ZoneInfo, FadeTime),
+	NATIVE_CLS_PROP_NOVAR(ZoneInfo, EnvironmentUScale),
+	NATIVE_CLS_PROP_NOVAR(ZoneInfo, EnvironmentVScale),
+	NATIVE_CLS_PROP_NOVAR(ZoneInfo, EnvironmentColor),
+	NATIVE_CLS_PROP_NOVAR(ZoneInfo, DirtyShadowLevel),
+	NATIVE_CLS_PROP_NOVAR(ZoneInfo, LightMapDetailLevels),
+	NATIVE_CLS_PROP_NOVAR(ZoneInfo, EFXAmbients),
+	NATIVE_CLS_PROP_NOVAR(ZoneInfo, VisNotify),
+	NATIVE_CLS_PROP_NOVAR(ZoneInfo, bRepZoneProperties),
+};
+
+NativeClassProperty NativeProps_Canvas[] =
+{
+	NATIVE_CLS_PROP_NOVAR(Canvas, BigFont),
+	NATIVE_CLS_PROP_NOVAR(Canvas, ClipX),
+	NATIVE_CLS_PROP_NOVAR(Canvas, ClipY),
+	NATIVE_CLS_PROP_NOVAR(Canvas, CurX),
+	NATIVE_CLS_PROP_NOVAR(Canvas, CurY),
+	NATIVE_CLS_PROP_NOVAR(Canvas, CurYL),
+	NATIVE_CLS_PROP_NOVAR(Canvas, DrawColor),
+	NATIVE_CLS_PROP_NOVAR(Canvas, Font),
+	NATIVE_CLS_PROP_NOVAR(Canvas, FramePtr),
+	NATIVE_CLS_PROP_NOVAR(Canvas, LargeFont),
+	NATIVE_CLS_PROP_NOVAR(Canvas, MedFont),
+	NATIVE_CLS_PROP_NOVAR(Canvas, OrgX),
+	NATIVE_CLS_PROP_NOVAR(Canvas, OrgY),
+	NATIVE_CLS_PROP_NOVAR(Canvas, RenderPtr),
+	NATIVE_CLS_PROP_NOVAR(Canvas, SizeX),
+	NATIVE_CLS_PROP_NOVAR(Canvas, SizeY),
+	NATIVE_CLS_PROP_NOVAR(Canvas, SmallFont),
+	NATIVE_CLS_PROP_NOVAR(Canvas, SpaceX),
+	NATIVE_CLS_PROP_NOVAR(Canvas, SpaceY),
+	NATIVE_CLS_PROP_NOVAR(Canvas, Style),
+	NATIVE_CLS_PROP_NOVAR(Canvas, Viewport),
+	NATIVE_CLS_PROP_NOVAR(Canvas, Z),
+	NATIVE_CLS_PROP_NOVAR(Canvas, bCenter),
+	NATIVE_CLS_PROP_NOVAR(Canvas, bNoSmooth),
+};
+
+NativeClassProperty NativeProps_SavedMove[] =
+{
+	NATIVE_CLS_PROP_NOVAR(SavedMove, Delta),
+	NATIVE_CLS_PROP_NOVAR(SavedMove, DodgeMove),
+	NATIVE_CLS_PROP_NOVAR(SavedMove, NextMove),
+	NATIVE_CLS_PROP_NOVAR(SavedMove, TimeStamp),
+	NATIVE_CLS_PROP_NOVAR(SavedMove, bAltFire),
+	NATIVE_CLS_PROP_NOVAR(SavedMove, bDuck),
+	NATIVE_CLS_PROP_NOVAR(SavedMove, bFire),
+	NATIVE_CLS_PROP_NOVAR(SavedMove, bForceAltFire),
+	NATIVE_CLS_PROP_NOVAR(SavedMove, bForceFire),
+	NATIVE_CLS_PROP_NOVAR(SavedMove, bPressedJump),
+	NATIVE_CLS_PROP_NOVAR(SavedMove, bRun),
+};
+
+NativeClassProperty NativeProps_StatLog[] =
+{
+	NATIVE_CLS_PROP_NOVAR(StatLog, Context),
+	NATIVE_CLS_PROP_NOVAR(StatLog, DecoderRingURL),
+	NATIVE_CLS_PROP_NOVAR(StatLog, GameCreator),
+	NATIVE_CLS_PROP_NOVAR(StatLog, GameCreatorURL),
+	NATIVE_CLS_PROP_NOVAR(StatLog, GameName),
+	NATIVE_CLS_PROP_NOVAR(StatLog, LocalBatcherParams),
+	NATIVE_CLS_PROP_NOVAR(StatLog, LocalBatcherURL),
+	NATIVE_CLS_PROP_NOVAR(StatLog, LocalLogDir),
+	NATIVE_CLS_PROP_NOVAR(StatLog, LocalStandard),
+	NATIVE_CLS_PROP_NOVAR(StatLog, LocalStatsURL),
+	NATIVE_CLS_PROP_NOVAR(StatLog, LogInfoURL),
+	NATIVE_CLS_PROP_NOVAR(StatLog, LogVersion),
+	NATIVE_CLS_PROP_NOVAR(StatLog, TimeStamp),
+	NATIVE_CLS_PROP_NOVAR(StatLog, WorldBatcherParams),
+	NATIVE_CLS_PROP_NOVAR(StatLog, WorldBatcherURL),
+	NATIVE_CLS_PROP_NOVAR(StatLog, WorldLogDir),
+	NATIVE_CLS_PROP_NOVAR(StatLog, WorldStandard),
+	NATIVE_CLS_PROP_NOVAR(StatLog, WorldStatsURL),
+	NATIVE_CLS_PROP_NOVAR(StatLog, bWorld),
+	NATIVE_CLS_PROP_NOVAR(StatLog, bWorldBatcherError),
+};
+
+NativeClassProperty NativeProps_Texture[] =
+{
+	NATIVE_CLS_PROP_NOVAR(Texture, Accumulator),
+	NATIVE_CLS_PROP_NOVAR(Texture, Alpha),
+	NATIVE_CLS_PROP_NOVAR(Texture, AnimCurrent),
+	NATIVE_CLS_PROP_NOVAR(Texture, AnimNext),
+	NATIVE_CLS_PROP_NOVAR(Texture, BumpMap),
+	NATIVE_CLS_PROP_NOVAR(Texture, CompFormat),
+	NATIVE_CLS_PROP_NOVAR(Texture, CompMips),
+	NATIVE_CLS_PROP_NOVAR(Texture, DetailTexture),
+	NATIVE_CLS_PROP_NOVAR(Texture, Diffuse),
+	NATIVE_CLS_PROP_NOVAR(Texture, DrawScale),
+	NATIVE_CLS_PROP_NOVAR(Texture, FootstepSound),
+	NATIVE_CLS_PROP_NOVAR(Texture, Friction),
+	NATIVE_CLS_PROP_NOVAR(Texture, HitSound),
+	NATIVE_CLS_PROP_NOVAR(Texture, LODSet),
+	NATIVE_CLS_PROP_NOVAR(Texture, MacroTexture),
+	NATIVE_CLS_PROP_NOVAR(Texture, MaxFrameRate),
+	NATIVE_CLS_PROP_NOVAR(Texture, MinFrameRate),
+	NATIVE_CLS_PROP_NOVAR(Texture, MipMult),
+	NATIVE_CLS_PROP_NOVAR(Texture, Mips),
+	NATIVE_CLS_PROP_NOVAR(Texture, PrimeCount),
+	NATIVE_CLS_PROP_NOVAR(Texture, PrimeCurrent),
+	NATIVE_CLS_PROP_NOVAR(Texture, Specular),
+	NATIVE_CLS_PROP_NOVAR(Texture, bAutoUPan),
+	NATIVE_CLS_PROP_NOVAR(Texture, bAutoVPan),
+	NATIVE_CLS_PROP_NOVAR(Texture, bBigWavy),
+	NATIVE_CLS_PROP_NOVAR(Texture, bCloudWavy),
+	NATIVE_CLS_PROP_NOVAR(Texture, bDirtyShadows),
+	NATIVE_CLS_PROP_NOVAR(Texture, bEnvironment),
+	NATIVE_CLS_PROP_NOVAR(Texture, bFakeBackdrop),
+	NATIVE_CLS_PROP_NOVAR(Texture, bGouraud),
+	NATIVE_CLS_PROP_NOVAR(Texture, bHasComp),
+	NATIVE_CLS_PROP_NOVAR(Texture, bHighColorQuality),
+	NATIVE_CLS_PROP_NOVAR(Texture, bHighLedge),
+	NATIVE_CLS_PROP_NOVAR(Texture, bHighShadowDetail),
+	NATIVE_CLS_PROP_NOVAR(Texture, bHighTextureQuality),
+	NATIVE_CLS_PROP_NOVAR(Texture, bInvisible),
+	NATIVE_CLS_PROP_NOVAR(Texture, bLowShadowDetail),
+	NATIVE_CLS_PROP_NOVAR(Texture, bMasked),
+	NATIVE_CLS_PROP_NOVAR(Texture, bMirrored),
+	NATIVE_CLS_PROP_NOVAR(Texture, bModulate),
+	NATIVE_CLS_PROP_NOVAR(Texture, bNoMerge),
+	NATIVE_CLS_PROP_NOVAR(Texture, bNoSmooth),
+	NATIVE_CLS_PROP_NOVAR(Texture, bNotSolid),
+	NATIVE_CLS_PROP_NOVAR(Texture, bParametric),
+	NATIVE_CLS_PROP_NOVAR(Texture, bPortal),
+	NATIVE_CLS_PROP_NOVAR(Texture, bRealtime),
+	NATIVE_CLS_PROP_NOVAR(Texture, bRealtimeChanged),
+	NATIVE_CLS_PROP_NOVAR(Texture, bSemisolid),
+	NATIVE_CLS_PROP_NOVAR(Texture, bSmallWavy),
+	NATIVE_CLS_PROP_NOVAR(Texture, bSpecialLit),
+	NATIVE_CLS_PROP_NOVAR(Texture, bTransparent),
+	NATIVE_CLS_PROP_NOVAR(Texture, bTwoSided),
+	NATIVE_CLS_PROP_NOVAR(Texture, bUnlit),
+	NATIVE_CLS_PROP_NOVAR(Texture, bWaterWavy),
+	NATIVE_CLS_PROP_NOVAR(Texture, bX2),
+	NATIVE_CLS_PROP_NOVAR(Texture, bX3),
+	NATIVE_CLS_PROP_NOVAR(Texture, bX4),
+	NATIVE_CLS_PROP_NOVAR(Texture, bX5),
+	NATIVE_CLS_PROP_NOVAR(Texture, bX6),
+	NATIVE_CLS_PROP_NOVAR(Texture, bX7),
+};
+
+NativeClassProperty NativeProps_Ammo[] =
+{
+	NATIVE_CLS_PROP_NOVAR(Ammo, AmmoAmount),
+	NATIVE_CLS_PROP_NOVAR(Ammo, MaxAmmo),
+	NATIVE_CLS_PROP_NOVAR(Ammo, PAmmo),
+	NATIVE_CLS_PROP_NOVAR(Ammo, ParentAmmo),
+	NATIVE_CLS_PROP_NOVAR(Ammo, UsedInWeaponSlot),
+};
+
+NativeClassProperty NativeProps_NavigationPoint[] =
+{
+	NATIVE_CLS_PROP_NOVAR(NavigationPoint, ExtraCost),
+	NATIVE_CLS_PROP_NOVAR(NavigationPoint, Paths),
+	NATIVE_CLS_PROP_NOVAR(NavigationPoint, PrunedPaths),
+	NATIVE_CLS_PROP_NOVAR(NavigationPoint, RouteCache),
+	NATIVE_CLS_PROP_NOVAR(NavigationPoint, VisNoReachPaths),
+	NATIVE_CLS_PROP_NOVAR(NavigationPoint, bAutoBuilt),
+	NATIVE_CLS_PROP_NOVAR(NavigationPoint, bEndPoint),
+	NATIVE_CLS_PROP_NOVAR(NavigationPoint, bEndPointOnly),
+	NATIVE_CLS_PROP_NOVAR(NavigationPoint, bNeverUseStrafing),
+	NATIVE_CLS_PROP_NOVAR(NavigationPoint, bOneWayPath),
+	NATIVE_CLS_PROP_NOVAR(NavigationPoint, bPlayerOnly),
+	NATIVE_CLS_PROP_NOVAR(NavigationPoint, bSpecialCost),
+	NATIVE_CLS_PROP_NOVAR(NavigationPoint, bTwoWay),
+	NATIVE_CLS_PROP_NOVAR(NavigationPoint, bestPathWeight),
+	NATIVE_CLS_PROP_NOVAR(NavigationPoint, cost),
+	NATIVE_CLS_PROP_NOVAR(NavigationPoint, nextNavigationPoint),
+	NATIVE_CLS_PROP_NOVAR(NavigationPoint, nextOrdered),
+	NATIVE_CLS_PROP_NOVAR(NavigationPoint, ownerTeam),
+	NATIVE_CLS_PROP_NOVAR(NavigationPoint, prevOrdered),
+	NATIVE_CLS_PROP_NOVAR(NavigationPoint, previousPath),
+	NATIVE_CLS_PROP_NOVAR(NavigationPoint, startPath),
+	NATIVE_CLS_PROP_NOVAR(NavigationPoint, taken),
+	NATIVE_CLS_PROP_NOVAR(NavigationPoint, upstreamPaths),
+	NATIVE_CLS_PROP_NOVAR(NavigationPoint, visitedWeight),
+};
+
+NativeClassProperty NativeProps_Mutator[] =
+{
+	NATIVE_CLS_PROP_NOVAR(Mutator, DefaultWeapon),
+	NATIVE_CLS_PROP_NOVAR(Mutator, NextDamageMutator),
+	NATIVE_CLS_PROP_NOVAR(Mutator, NextHUDMutator),
+	NATIVE_CLS_PROP_NOVAR(Mutator, NextMessageMutator),
+	NATIVE_CLS_PROP_NOVAR(Mutator, NextMutator),
+	NATIVE_CLS_PROP_NOVAR(Mutator, bHUDMutator),
+};
+
+NativeClassProperty NativeProps_Mover[] =
+{
+	NATIVE_CLS_PROP_NOVAR(Mover, BasePos),
+	NATIVE_CLS_PROP_NOVAR(Mover, BaseRot),
+	NATIVE_CLS_PROP_NOVAR(Mover, BrushRaytraceKey),
+	NATIVE_CLS_PROP_NOVAR(Mover, BumpEvent),
+	NATIVE_CLS_PROP_NOVAR(Mover, BumpType),
+	NATIVE_CLS_PROP_NOVAR(Mover, ClientUpdate),
+	NATIVE_CLS_PROP_NOVAR(Mover, ClosedSound),
+	NATIVE_CLS_PROP_NOVAR(Mover, ClosingSound),
+	NATIVE_CLS_PROP_NOVAR(Mover, DamageThreshold),
+	NATIVE_CLS_PROP_NOVAR(Mover, DelayTime),
+	NATIVE_CLS_PROP_NOVAR(Mover, EncroachDamage),
+	NATIVE_CLS_PROP_NOVAR(Mover, Follower),
+	NATIVE_CLS_PROP_NOVAR(Mover, KeyNum),
+	NATIVE_CLS_PROP_NOVAR(Mover, KeyPos),
+	NATIVE_CLS_PROP_NOVAR(Mover, KeyRot),
+	NATIVE_CLS_PROP_NOVAR(Mover, Leader),
+	NATIVE_CLS_PROP_NOVAR(Mover, MoveAmbientSound),
+	NATIVE_CLS_PROP_NOVAR(Mover, MoveTime),
+	NATIVE_CLS_PROP_NOVAR(Mover, MoverEncroachType),
+	NATIVE_CLS_PROP_NOVAR(Mover, MoverGlideType),
+	NATIVE_CLS_PROP_NOVAR(Mover, NumKeys),
+	NATIVE_CLS_PROP_NOVAR(Mover, OldPos),
+	NATIVE_CLS_PROP_NOVAR(Mover, OldPrePivot),
+	NATIVE_CLS_PROP_NOVAR(Mover, OldRot),
+	NATIVE_CLS_PROP_NOVAR(Mover, OpenedSound),
+	NATIVE_CLS_PROP_NOVAR(Mover, OpeningSound),
+	NATIVE_CLS_PROP_NOVAR(Mover, OtherTime),
+	NATIVE_CLS_PROP_NOVAR(Mover, PlayerBumpEvent),
+	NATIVE_CLS_PROP_NOVAR(Mover, PrevKeyNum),
+	NATIVE_CLS_PROP_NOVAR(Mover, RealPosition),
+	NATIVE_CLS_PROP_NOVAR(Mover, RealRotation),
+	NATIVE_CLS_PROP_NOVAR(Mover, RecommendedTrigger),
+	NATIVE_CLS_PROP_NOVAR(Mover, ReturnGroup),
+	NATIVE_CLS_PROP_NOVAR(Mover, SavedPos),
+	NATIVE_CLS_PROP_NOVAR(Mover, SavedRot),
+	NATIVE_CLS_PROP_NOVAR(Mover, SavedTrigger),
+	NATIVE_CLS_PROP_NOVAR(Mover, SimInterpolate),
+	NATIVE_CLS_PROP_NOVAR(Mover, SimOldPos),
+	NATIVE_CLS_PROP_NOVAR(Mover, SimOldRotPitch),
+	NATIVE_CLS_PROP_NOVAR(Mover, SimOldRotRoll),
+	NATIVE_CLS_PROP_NOVAR(Mover, SimOldRotYaw),
+	NATIVE_CLS_PROP_NOVAR(Mover, StayOpenTime),
+	NATIVE_CLS_PROP_NOVAR(Mover, TriggerActor),
+	NATIVE_CLS_PROP_NOVAR(Mover, TriggerActor2),
+	NATIVE_CLS_PROP_NOVAR(Mover, WaitingPawn),
+	NATIVE_CLS_PROP_NOVAR(Mover, WorldRaytraceKey),
+	NATIVE_CLS_PROP_NOVAR(Mover, bClientPause),
+	NATIVE_CLS_PROP_NOVAR(Mover, bDamageTriggered),
+	NATIVE_CLS_PROP_NOVAR(Mover, bDelaying),
+	NATIVE_CLS_PROP_NOVAR(Mover, bDynamicLightMover),
+	NATIVE_CLS_PROP_NOVAR(Mover, bOpening),
+	NATIVE_CLS_PROP_NOVAR(Mover, bPlayerOnly),
+	NATIVE_CLS_PROP_NOVAR(Mover, bSlave),
+	NATIVE_CLS_PROP_NOVAR(Mover, bTriggerOnceOnly),
+	NATIVE_CLS_PROP_NOVAR(Mover, bUseTriggered),
+	NATIVE_CLS_PROP_NOVAR(Mover, myMarker),
+	NATIVE_CLS_PROP_NOVAR(Mover, numTriggerEvents),
+};
+
+NativeClassProperty NativeProps_HUD[] =
+{
+	NATIVE_CLS_PROP_NOVAR(HUD, Crosshair),
+	NATIVE_CLS_PROP_NOVAR(HUD, HUDConfigWindowType),
+	NATIVE_CLS_PROP_NOVAR(HUD, HUDMutator),
+	NATIVE_CLS_PROP_NOVAR(HUD, HudMode),
+	NATIVE_CLS_PROP_NOVAR(HUD, MainMenu),
+	NATIVE_CLS_PROP_NOVAR(HUD, MainMenuType),
+	NATIVE_CLS_PROP_NOVAR(HUD, PlayerOwner),
+	NATIVE_CLS_PROP_NOVAR(HUD, WhiteColor),
+};
+
+NativeClassProperty NativeProps_Decoration[] =
+{
+	NATIVE_CLS_PROP_NOVAR(Decoration, EffectWhenDestroyed),
+	NATIVE_CLS_PROP_NOVAR(Decoration, EndPushSound),
+	NATIVE_CLS_PROP_NOVAR(Decoration, PushSound),
+	NATIVE_CLS_PROP_NOVAR(Decoration, bBobbing),
+	NATIVE_CLS_PROP_NOVAR(Decoration, bOnlyTriggerable),
+	NATIVE_CLS_PROP_NOVAR(Decoration, bPushSoundPlaying),
+	NATIVE_CLS_PROP_NOVAR(Decoration, bPushable),
+	NATIVE_CLS_PROP_NOVAR(Decoration, bSplash),
+	NATIVE_CLS_PROP_NOVAR(Decoration, bWasCarried),
+	NATIVE_CLS_PROP_NOVAR(Decoration, content2),
+	NATIVE_CLS_PROP_NOVAR(Decoration, content3),
+	NATIVE_CLS_PROP_NOVAR(Decoration, contents),
+	NATIVE_CLS_PROP_NOVAR(Decoration, numLandings),
+};
+
+NativeClassProperty NativeProps_TestInfo[] =
+{
+	NATIVE_CLS_PROP_NOVAR(TestInfo, MyArray),
+	NATIVE_CLS_PROP_NOVAR(TestInfo, ST),
+	NATIVE_CLS_PROP_NOVAR(TestInfo, TestRepStr),
+	NATIVE_CLS_PROP_NOVAR(TestInfo, bBool1),
+	NATIVE_CLS_PROP_NOVAR(TestInfo, bBool2),
+	NATIVE_CLS_PROP_NOVAR(TestInfo, bFalse1),
+	NATIVE_CLS_PROP_NOVAR(TestInfo, bFalse2),
+	NATIVE_CLS_PROP_NOVAR(TestInfo, bTrue1),
+	NATIVE_CLS_PROP_NOVAR(TestInfo, bTrue2),
+	NATIVE_CLS_PROP_NOVAR(TestInfo, ppp),
+	NATIVE_CLS_PROP_NOVAR(TestInfo, sxx),
+	NATIVE_CLS_PROP_NOVAR(TestInfo, v1),
+	NATIVE_CLS_PROP_NOVAR(TestInfo, v2),
+	NATIVE_CLS_PROP_NOVAR(TestInfo, xnum),
+};
+
+NativeClassProperty NativeProps_GameReplicationInfo[] =
+{
+	NATIVE_CLS_PROP_NOVAR(GameReplicationInfo, AdminEmail),
+	NATIVE_CLS_PROP_NOVAR(GameReplicationInfo, AdminName),
+	NATIVE_CLS_PROP_NOVAR(GameReplicationInfo, ElapsedTime),
+	NATIVE_CLS_PROP_NOVAR(GameReplicationInfo, GameClass),
+	NATIVE_CLS_PROP_NOVAR(GameReplicationInfo, GameEndedComments),
+	NATIVE_CLS_PROP_NOVAR(GameReplicationInfo, GameName),
+	NATIVE_CLS_PROP_NOVAR(GameReplicationInfo, MOTDLine1),
+	NATIVE_CLS_PROP_NOVAR(GameReplicationInfo, MOTDLine2),
+	NATIVE_CLS_PROP_NOVAR(GameReplicationInfo, MOTDLine3),
+	NATIVE_CLS_PROP_NOVAR(GameReplicationInfo, MOTDLine4),
+	NATIVE_CLS_PROP_NOVAR(GameReplicationInfo, NumPlayers),
+	NATIVE_CLS_PROP_NOVAR(GameReplicationInfo, PRIArray),
+	NATIVE_CLS_PROP_NOVAR(GameReplicationInfo, Region),
+	NATIVE_CLS_PROP_NOVAR(GameReplicationInfo, RemainingMinute),
+	NATIVE_CLS_PROP_NOVAR(GameReplicationInfo, RemainingTime),
+	NATIVE_CLS_PROP_NOVAR(GameReplicationInfo, SecondCount),
+	NATIVE_CLS_PROP_NOVAR(GameReplicationInfo, ServerName),
+	NATIVE_CLS_PROP_NOVAR(GameReplicationInfo, ShortName),
+	NATIVE_CLS_PROP_NOVAR(GameReplicationInfo, SumFrags),
+	NATIVE_CLS_PROP_NOVAR(GameReplicationInfo, UpdateTimer),
+	NATIVE_CLS_PROP_NOVAR(GameReplicationInfo, bClassicDeathMessages),
+	NATIVE_CLS_PROP_NOVAR(GameReplicationInfo, bStopCountDown),
+	NATIVE_CLS_PROP_NOVAR(GameReplicationInfo, bTeamGame),
+};
+
+NativeClassProperty NativeProps_Menu[] =
+{
+	NATIVE_CLS_PROP_NOVAR(Menu, CenterString),
+	NATIVE_CLS_PROP_NOVAR(Menu, DisabledString),
+	NATIVE_CLS_PROP_NOVAR(Menu, EnabledString),
+	NATIVE_CLS_PROP_NOVAR(Menu, HelpMessage),
+	NATIVE_CLS_PROP_NOVAR(Menu, LeftString),
+	NATIVE_CLS_PROP_NOVAR(Menu, MenuLength),
+	NATIVE_CLS_PROP_NOVAR(Menu, MenuList),
+	NATIVE_CLS_PROP_NOVAR(Menu, MenuTitle),
+	NATIVE_CLS_PROP_NOVAR(Menu, NoString),
+	NATIVE_CLS_PROP_NOVAR(Menu, ParentMenu),
+	NATIVE_CLS_PROP_NOVAR(Menu, PlayerOwner),
+	NATIVE_CLS_PROP_NOVAR(Menu, RightString),
+	NATIVE_CLS_PROP_NOVAR(Menu, Selection),
+	NATIVE_CLS_PROP_NOVAR(Menu, YesString),
+	NATIVE_CLS_PROP_NOVAR(Menu, bConfigChanged),
+	NATIVE_CLS_PROP_NOVAR(Menu, bExitAllMenus),
+};
+
+NativeClassProperty NativeProps_LiftExit[] =
+{
+	NATIVE_CLS_PROP_NOVAR(LiftExit, LastTriggerTime),
+	NATIVE_CLS_PROP_NOVAR(LiftExit, LiftTag),
+	NATIVE_CLS_PROP_NOVAR(LiftExit, LiftTrigger),
+	NATIVE_CLS_PROP_NOVAR(LiftExit, MyLift),
+	NATIVE_CLS_PROP_NOVAR(LiftExit, RecommendedTrigger),
+};
+
+NativeClassProperty NativeProps_Trigger[] =
+{
+	NATIVE_CLS_PROP_NOVAR(Trigger, ClassProximityType),
+	NATIVE_CLS_PROP_NOVAR(Trigger, DamageThreshold),
+	NATIVE_CLS_PROP_NOVAR(Trigger, Message),
+	NATIVE_CLS_PROP_NOVAR(Trigger, ReTriggerDelay),
+	NATIVE_CLS_PROP_NOVAR(Trigger, RepeatTriggerTime),
+	NATIVE_CLS_PROP_NOVAR(Trigger, TriggerActor),
+	NATIVE_CLS_PROP_NOVAR(Trigger, TriggerActor2),
+	NATIVE_CLS_PROP_NOVAR(Trigger, TriggerTime),
+	NATIVE_CLS_PROP_NOVAR(Trigger, TriggerType),
+	NATIVE_CLS_PROP_NOVAR(Trigger, bInitiallyActive),
+	NATIVE_CLS_PROP_NOVAR(Trigger, bTriggerOnceOnly),
+};
+
+NativeClassProperty NativeProps_Player[] =
+{
+	NATIVE_CLS_PROP_NOVAR(Player, Actor),
+	NATIVE_CLS_PROP_NOVAR(Player, ConfiguredInternetSpeed),
+	NATIVE_CLS_PROP_NOVAR(Player, ConfiguredLanSpeed),
+	NATIVE_CLS_PROP_NOVAR(Player, Console),
+	NATIVE_CLS_PROP_NOVAR(Player, CurrentNetSpeed),
+	NATIVE_CLS_PROP_NOVAR(Player, SelectedCursor),
+	NATIVE_CLS_PROP_NOVAR(Player, WindowsMouseX),
+	NATIVE_CLS_PROP_NOVAR(Player, WindowsMouseY),
+	NATIVE_CLS_PROP_NOVAR(Player, bShowWindowsMouse),
+	NATIVE_CLS_PROP_NOVAR(Player, bSuspendPrecaching),
+	NATIVE_CLS_PROP_NOVAR(Player, bWindowsMouseAvailable),
+	NATIVE_CLS_PROP_NOVAR(Player, vfExec),
+	NATIVE_CLS_PROP_NOVAR(Player, vfOut),
+};
+
+NativeClassProperty NativeProps_LocalMessage[] =
+{
+	NATIVE_CLS_PROP_NOVAR(LocalMessage, ChildMessage),
+	NATIVE_CLS_PROP_NOVAR(LocalMessage, DrawColor),
+	NATIVE_CLS_PROP_NOVAR(LocalMessage, Lifetime),
+	NATIVE_CLS_PROP_NOVAR(LocalMessage, XPos),
+	NATIVE_CLS_PROP_NOVAR(LocalMessage, YPos),
+	NATIVE_CLS_PROP_NOVAR(LocalMessage, bBeep),
+	NATIVE_CLS_PROP_NOVAR(LocalMessage, bCenter),
+	NATIVE_CLS_PROP_NOVAR(LocalMessage, bComplexString),
+	NATIVE_CLS_PROP_NOVAR(LocalMessage, bFadeMessage),
+	NATIVE_CLS_PROP_NOVAR(LocalMessage, bFromBottom),
+	NATIVE_CLS_PROP_NOVAR(LocalMessage, bIsConsoleMessage),
+	NATIVE_CLS_PROP_NOVAR(LocalMessage, bIsSpecial),
+	NATIVE_CLS_PROP_NOVAR(LocalMessage, bIsUnique),
+	NATIVE_CLS_PROP_NOVAR(LocalMessage, bOffsetYPos),
+};
+
+NativeClassProperty NativeProps_locationid[] =
+{
+	NATIVE_CLS_PROP_NOVAR(locationid, LocationName),
+	NATIVE_CLS_PROP_NOVAR(locationid, NextLocation),
+	NATIVE_CLS_PROP_NOVAR(locationid, Radius),
+};
+
+NativeClassProperty NativeProps_Carcass[] =
+{
+	NATIVE_CLS_PROP_NOVAR(Carcass, Bugs),
+	NATIVE_CLS_PROP_NOVAR(Carcass, CumulativeDamage),
+	NATIVE_CLS_PROP_NOVAR(Carcass, PlayerOwner),
+	NATIVE_CLS_PROP_NOVAR(Carcass, bDecorative),
+	NATIVE_CLS_PROP_NOVAR(Carcass, bPlayerCarcass),
+	NATIVE_CLS_PROP_NOVAR(Carcass, bReducedHeight),
+	NATIVE_CLS_PROP_NOVAR(Carcass, bSlidingCarcass),
+	NATIVE_CLS_PROP_NOVAR(Carcass, flies),
+	NATIVE_CLS_PROP_NOVAR(Carcass, rats),
+};
+
+NativeClassProperty NativeProps_InterpolationPoint[] =
+{
+	NATIVE_CLS_PROP_NOVAR(InterpolationPoint, FovModifier),
+	NATIVE_CLS_PROP_NOVAR(InterpolationPoint, GameSpeedModifier),
+	NATIVE_CLS_PROP_NOVAR(InterpolationPoint, Next),
+	NATIVE_CLS_PROP_NOVAR(InterpolationPoint, Position),
+	NATIVE_CLS_PROP_NOVAR(InterpolationPoint, Prev),
+	NATIVE_CLS_PROP_NOVAR(InterpolationPoint, RateModifier),
+	NATIVE_CLS_PROP_NOVAR(InterpolationPoint, ScreenFlashFog),
+	NATIVE_CLS_PROP_NOVAR(InterpolationPoint, ScreenFlashScale),
+	NATIVE_CLS_PROP_NOVAR(InterpolationPoint, bEndOfPath),
+	NATIVE_CLS_PROP_NOVAR(InterpolationPoint, bSkipNextPath),
+};
+
+NativeClassProperty NativeProps_Projectile[] =
+{
+	NATIVE_CLS_PROP_NOVAR(Projectile, Damage),
+	NATIVE_CLS_PROP_NOVAR(Projectile, ExploWallOut),
+	NATIVE_CLS_PROP_NOVAR(Projectile, ExplosionDecal),
+	NATIVE_CLS_PROP_NOVAR(Projectile, ImpactSound),
+	NATIVE_CLS_PROP_NOVAR(Projectile, MaxSpeed),
+	NATIVE_CLS_PROP_NOVAR(Projectile, MiscSound),
+	NATIVE_CLS_PROP_NOVAR(Projectile, MomentumTransfer),
+	NATIVE_CLS_PROP_NOVAR(Projectile, MyDamageType),
+	NATIVE_CLS_PROP_NOVAR(Projectile, SpawnSound),
+	NATIVE_CLS_PROP_NOVAR(Projectile, speed),
+};
+
+NativeClassProperty NativeProps_Teleporter[] =
+{
+	NATIVE_CLS_PROP_NOVAR(Teleporter, LastFired),
+	NATIVE_CLS_PROP_NOVAR(Teleporter, ProductRequired),
+	NATIVE_CLS_PROP_NOVAR(Teleporter, TargetVelocity),
+	NATIVE_CLS_PROP_NOVAR(Teleporter, TriggerActor),
+	NATIVE_CLS_PROP_NOVAR(Teleporter, TriggerActor2),
+	NATIVE_CLS_PROP_NOVAR(Teleporter, URL),
+	NATIVE_CLS_PROP_NOVAR(Teleporter, bChangesVelocity),
+	NATIVE_CLS_PROP_NOVAR(Teleporter, bChangesYaw),
+	NATIVE_CLS_PROP_NOVAR(Teleporter, bEnabled),
+	NATIVE_CLS_PROP_NOVAR(Teleporter, bReversesX),
+	NATIVE_CLS_PROP_NOVAR(Teleporter, bReversesY),
+	NATIVE_CLS_PROP_NOVAR(Teleporter, bReversesZ),
+};
+
+NativeClassProperty NativeProps_Palette[] =
+{
+	NATIVE_CLS_PROP_NOVAR(Palette, Colors),
+};
+
+NativeClassProperty NativeProps_SpawnNotify[] =
+{
+	NATIVE_CLS_PROP_NOVAR(SpawnNotify, ActorClass),
+	NATIVE_CLS_PROP_NOVAR(SpawnNotify, Next),
+};
+
+NativeClassProperty NativeProps_Fragment[] =
+{
+	NATIVE_CLS_PROP_NOVAR(Fragment, Fragments),
+	NATIVE_CLS_PROP_NOVAR(Fragment, bFirstHit),
+	NATIVE_CLS_PROP_NOVAR(Fragment, numFragmentTypes),
+};
+
+NativeClassProperty NativeProps_WarpZoneInfo[] =
+{
+	NATIVE_CLS_PROP_NOVAR(WarpZoneInfo, Destinations),
+	NATIVE_CLS_PROP_NOVAR(WarpZoneInfo, OtherSideActor),
+	NATIVE_CLS_PROP_NOVAR(WarpZoneInfo, OtherSideLevel),
+	NATIVE_CLS_PROP_NOVAR(WarpZoneInfo, OtherSideURL),
+	NATIVE_CLS_PROP_NOVAR(WarpZoneInfo, ThisTag),
+	NATIVE_CLS_PROP_NOVAR(WarpZoneInfo, WarpCoords),
+	NATIVE_CLS_PROP_NOVAR(WarpZoneInfo, bNoTeleFrag),
+	NATIVE_CLS_PROP_NOVAR(WarpZoneInfo, iWarpZone),
+	NATIVE_CLS_PROP_NOVAR(WarpZoneInfo, numDestinations),
+};
+
+NativeClassProperty NativeProps_Console[] =
+{
+	NATIVE_CLS_PROP_NOVAR(Console, AvgText),
+	NATIVE_CLS_PROP_NOVAR(Console, Border),
+	NATIVE_CLS_PROP_NOVAR(Console, BorderLines),
+	NATIVE_CLS_PROP_NOVAR(Console, BorderPixels),
+	NATIVE_CLS_PROP_NOVAR(Console, BorderSize),
+	NATIVE_CLS_PROP_NOVAR(Console, ConBackground),
+	NATIVE_CLS_PROP_NOVAR(Console, ConnectingMessage),
+	NATIVE_CLS_PROP_NOVAR(Console, ConsoleDest),
+	NATIVE_CLS_PROP_NOVAR(Console, ConsoleLines),
+	NATIVE_CLS_PROP_NOVAR(Console, ConsolePos),
+	NATIVE_CLS_PROP_NOVAR(Console, ExtraTime),
+	NATIVE_CLS_PROP_NOVAR(Console, FrameCount),
+	NATIVE_CLS_PROP_NOVAR(Console, FrameRateText),
+	NATIVE_CLS_PROP_NOVAR(Console, FrameX),
+	NATIVE_CLS_PROP_NOVAR(Console, FrameY),
+	NATIVE_CLS_PROP_NOVAR(Console, FramesText),
+	NATIVE_CLS_PROP_NOVAR(Console, History),
+	NATIVE_CLS_PROP_NOVAR(Console, HistoryBot),
+	NATIVE_CLS_PROP_NOVAR(Console, HistoryCur),
+	NATIVE_CLS_PROP_NOVAR(Console, HistoryTop),
+	NATIVE_CLS_PROP_NOVAR(Console, LastFrameTime),
+	NATIVE_CLS_PROP_NOVAR(Console, LastSecFPS),
+	NATIVE_CLS_PROP_NOVAR(Console, LastSecText),
+	NATIVE_CLS_PROP_NOVAR(Console, LastSecondFrameCount),
+	NATIVE_CLS_PROP_NOVAR(Console, LastSecondStartTime),
+	NATIVE_CLS_PROP_NOVAR(Console, LoadingMessage),
+	NATIVE_CLS_PROP_NOVAR(Console, MaxFPS),
+	NATIVE_CLS_PROP_NOVAR(Console, MaxText),
+	NATIVE_CLS_PROP_NOVAR(Console, MinFPS),
+	NATIVE_CLS_PROP_NOVAR(Console, MinText),
+	NATIVE_CLS_PROP_NOVAR(Console, MsgPlayer),
+	NATIVE_CLS_PROP_NOVAR(Console, MsgText),
+	NATIVE_CLS_PROP_NOVAR(Console, MsgTick),
+	NATIVE_CLS_PROP_NOVAR(Console, MsgTickTime),
+	NATIVE_CLS_PROP_NOVAR(Console, MsgTime),
+	NATIVE_CLS_PROP_NOVAR(Console, MsgType),
+	NATIVE_CLS_PROP_NOVAR(Console, PausedMessage),
+	NATIVE_CLS_PROP_NOVAR(Console, PrecachingMessage),
+	NATIVE_CLS_PROP_NOVAR(Console, SavingMessage),
+	NATIVE_CLS_PROP_NOVAR(Console, Scrollback),
+	NATIVE_CLS_PROP_NOVAR(Console, SecondsText),
+	NATIVE_CLS_PROP_NOVAR(Console, StartTime),
+	NATIVE_CLS_PROP_NOVAR(Console, TextLines),
+	NATIVE_CLS_PROP_NOVAR(Console, TimeDemoFont),
+	NATIVE_CLS_PROP_NOVAR(Console, TopLine),
+	NATIVE_CLS_PROP_NOVAR(Console, TypedStr),
+	NATIVE_CLS_PROP_NOVAR(Console, Viewport),
+	NATIVE_CLS_PROP_NOVAR(Console, bNoDrawWorld),
+	NATIVE_CLS_PROP_NOVAR(Console, bNoStuff),
+	NATIVE_CLS_PROP_NOVAR(Console, bRestartTimeDemo),
+	NATIVE_CLS_PROP_NOVAR(Console, bSaveTimeDemoToFile),
+	NATIVE_CLS_PROP_NOVAR(Console, bStartTimeDemo),
+	NATIVE_CLS_PROP_NOVAR(Console, bTimeDemo),
+	NATIVE_CLS_PROP_NOVAR(Console, bTyping),
+	NATIVE_CLS_PROP_NOVAR(Console, fpsText),
+	NATIVE_CLS_PROP_NOVAR(Console, numLines),
+	NATIVE_CLS_PROP_NOVAR(Console, vtblOut),
+};
+
+NativeClassProperty NativeProps_PlayerStart[] =
+{
+	NATIVE_CLS_PROP_NOVAR(PlayerStart, TeamNumber),
+	NATIVE_CLS_PROP_NOVAR(PlayerStart, bCoopStart),
+	NATIVE_CLS_PROP_NOVAR(PlayerStart, bEnabled),
+	NATIVE_CLS_PROP_NOVAR(PlayerStart, bSinglePlayerStart),
+};
+
+NativeClassProperty NativeProps_Pickup[] =
+{
+	NATIVE_CLS_PROP_NOVAR(Pickup, ExpireMessage),
+	NATIVE_CLS_PROP_NOVAR(Pickup, Inv),
+	NATIVE_CLS_PROP_NOVAR(Pickup, NumCopies),
+	NATIVE_CLS_PROP_NOVAR(Pickup, bAutoActivate),
+	NATIVE_CLS_PROP_NOVAR(Pickup, bCanActivate),
+	NATIVE_CLS_PROP_NOVAR(Pickup, bCanHaveMultipleCopies),
+};
+
+NativeClassProperty NativeProps_Brush[] =
+{
+	NATIVE_CLS_PROP_NOVAR(Brush, BrushColor),
+	NATIVE_CLS_PROP_NOVAR(Brush, CsgOper),
+	NATIVE_CLS_PROP_NOVAR(Brush, MainScale),
+	NATIVE_CLS_PROP_NOVAR(Brush, PolyFlags),
+	NATIVE_CLS_PROP_NOVAR(Brush, PostPivot),
+	NATIVE_CLS_PROP_NOVAR(Brush, PostScale),
+	NATIVE_CLS_PROP_NOVAR(Brush, TempScale),
+	NATIVE_CLS_PROP_NOVAR(Brush, UnusedLightMesh),
+	NATIVE_CLS_PROP_NOVAR(Brush, bColored),
+};
+
+NativeClassProperty NativeProps_ScoreBoard[] =
+{
+	NATIVE_CLS_PROP_NOVAR(ScoreBoard, OwnerHUD),
+	NATIVE_CLS_PROP_NOVAR(ScoreBoard, RegFont),
+};
+
+NativeClassProperty NativeProps_Spectator[] =
+{
+	NATIVE_CLS_PROP_NOVAR(Spectator, bChaseCam),
+};
+
+NativeClassProperty NativeProps_InventorySpot[] =
+{
+	NATIVE_CLS_PROP_NOVAR(InventorySpot, markedItem),
+};
+
+NativeClassProperty NativeProps_Decal[] =
+{
+	NATIVE_CLS_PROP_NOVAR(Decal, LastRenderedTime),
+	NATIVE_CLS_PROP_NOVAR(Decal, MultiDecalLevel),
+	NATIVE_CLS_PROP_NOVAR(Decal, SurfList),
+};
+
+NativeClassProperty NativeProps_PatrolPoint[] =
+{
+	NATIVE_CLS_PROP_NOVAR(PatrolPoint, AnimCount),
+	NATIVE_CLS_PROP_NOVAR(PatrolPoint, NextPatrolPoint),
+	NATIVE_CLS_PROP_NOVAR(PatrolPoint, Nextpatrol),
+	NATIVE_CLS_PROP_NOVAR(PatrolPoint, PatrolAnim),
+	NATIVE_CLS_PROP_NOVAR(PatrolPoint, PatrolSound),
+	NATIVE_CLS_PROP_NOVAR(PatrolPoint, lookDir),
+	NATIVE_CLS_PROP_NOVAR(PatrolPoint, numAnims),
+	NATIVE_CLS_PROP_NOVAR(PatrolPoint, pausetime),
+};
+
+NativeClassProperty NativeProps_Counter[] =
+{
+	NATIVE_CLS_PROP_NOVAR(Counter, CompleteMessage),
+	NATIVE_CLS_PROP_NOVAR(Counter, CountMessage),
+	NATIVE_CLS_PROP_NOVAR(Counter, NumToCount),
+	NATIVE_CLS_PROP_NOVAR(Counter, OriginalNum),
+	NATIVE_CLS_PROP_NOVAR(Counter, bShowMessage),
+};
+
+NativeClassProperty NativeProps_Bitmap[] =
+{
+	NATIVE_CLS_PROP_NOVAR(Bitmap, Format),
+	NATIVE_CLS_PROP_NOVAR(Bitmap, InternalTime),
+	NATIVE_CLS_PROP_NOVAR(Bitmap, MaxColor),
+	NATIVE_CLS_PROP_NOVAR(Bitmap, MipZero),
+	NATIVE_CLS_PROP_NOVAR(Bitmap, Palette),
+	NATIVE_CLS_PROP_NOVAR(Bitmap, UBits),
+	NATIVE_CLS_PROP_NOVAR(Bitmap, UClamp),
+	NATIVE_CLS_PROP_NOVAR(Bitmap, USize),
+	NATIVE_CLS_PROP_NOVAR(Bitmap, VBits),
+	NATIVE_CLS_PROP_NOVAR(Bitmap, VClamp),
+	NATIVE_CLS_PROP_NOVAR(Bitmap, VSize),
+};
+
+NativeClassProperty NativeProps_MapList[] =
+{
+	NATIVE_CLS_PROP_NOVAR(MapList, MapNum),
+	NATIVE_CLS_PROP_NOVAR(MapList, Maps),
+};
+
+NativeClassProperty NativeProps_Effects[] =
+{
+	NATIVE_CLS_PROP_NOVAR(Effects, EffectSound1),
+	NATIVE_CLS_PROP_NOVAR(Effects, EffectSound2),
+	NATIVE_CLS_PROP_NOVAR(Effects, bOnlyTriggerable),
+};
+
+NativeClassProperty NativeProps_StatLogFile[] =
+{
+	NATIVE_CLS_PROP_NOVAR(StatLogFile, LogAr),
+	NATIVE_CLS_PROP_NOVAR(StatLogFile, StatLogFile),
+	NATIVE_CLS_PROP_NOVAR(StatLogFile, StatLogFinal),
+	NATIVE_CLS_PROP_NOVAR(StatLogFile, bWatermark),
+};
+
+NativeClassProperty NativeProps_LevelSummary[] =
+{
+	NATIVE_CLS_PROP_NOVAR(LevelSummary, Author),
+	NATIVE_CLS_PROP_NOVAR(LevelSummary, IdealPlayerCount),
+	NATIVE_CLS_PROP_NOVAR(LevelSummary, LevelEnterText),
+	NATIVE_CLS_PROP_NOVAR(LevelSummary, RecommendedEnemies),
+	NATIVE_CLS_PROP_NOVAR(LevelSummary, RecommendedTeammates),
+	NATIVE_CLS_PROP_NOVAR(LevelSummary, Title),
+};
+
+NativeClassProperty NativeProps_ScriptedTexture[] =
+{
+	NATIVE_CLS_PROP_NOVAR(ScriptedTexture, Junk1),
+	NATIVE_CLS_PROP_NOVAR(ScriptedTexture, Junk2),
+	NATIVE_CLS_PROP_NOVAR(ScriptedTexture, Junk3),
+	NATIVE_CLS_PROP_NOVAR(ScriptedTexture, LocalTime),
+	NATIVE_CLS_PROP_NOVAR(ScriptedTexture, NotifyActor),
+	NATIVE_CLS_PROP_NOVAR(ScriptedTexture, SourceTexture),
+};
+
+NativeClassProperty NativeProps_Engine[] =
+{
+	NATIVE_CLS_PROP_NOVAR(Engine, Audio),
+	NATIVE_CLS_PROP_NOVAR(Engine, AudioDevice),
+	NATIVE_CLS_PROP_NOVAR(Engine, CacheSizeMegs),
+	NATIVE_CLS_PROP_NOVAR(Engine, Client),
+	NATIVE_CLS_PROP_NOVAR(Engine, ClientCycles),
+	NATIVE_CLS_PROP_NOVAR(Engine, Console),
+	NATIVE_CLS_PROP_NOVAR(Engine, CurrentTickRate),
+	NATIVE_CLS_PROP_NOVAR(Engine, Cylinder),
+	NATIVE_CLS_PROP_NOVAR(Engine, GameCycles),
+	NATIVE_CLS_PROP_NOVAR(Engine, GameRenderDevice),
+	NATIVE_CLS_PROP_NOVAR(Engine, Language),
+	NATIVE_CLS_PROP_NOVAR(Engine, NetworkDevice),
+	NATIVE_CLS_PROP_NOVAR(Engine, Render),
+	NATIVE_CLS_PROP_NOVAR(Engine, TickCycles),
+	NATIVE_CLS_PROP_NOVAR(Engine, UseSound),
+};
+
+NativeClassProperty NativeProps_TriggerLight[] =
+{
+	NATIVE_CLS_PROP_NOVAR(TriggerLight, Alpha),
+	NATIVE_CLS_PROP_NOVAR(TriggerLight, ChangeTime),
+	NATIVE_CLS_PROP_NOVAR(TriggerLight, Direction),
+	NATIVE_CLS_PROP_NOVAR(TriggerLight, InitialBrightness),
+	NATIVE_CLS_PROP_NOVAR(TriggerLight, RemainOnTime),
+	NATIVE_CLS_PROP_NOVAR(TriggerLight, SavedTrigger),
+	NATIVE_CLS_PROP_NOVAR(TriggerLight, bDelayFullOn),
+	NATIVE_CLS_PROP_NOVAR(TriggerLight, bInitiallyOn),
+	NATIVE_CLS_PROP_NOVAR(TriggerLight, poundTime),
+};
+
+NativeClassProperty NativeProps_SpecialEvent[] =
+{
+	NATIVE_CLS_PROP_NOVAR(SpecialEvent, Damage),
+	NATIVE_CLS_PROP_NOVAR(SpecialEvent, DamageString),
+	NATIVE_CLS_PROP_NOVAR(SpecialEvent, DamageType),
+	NATIVE_CLS_PROP_NOVAR(SpecialEvent, Message),
+	NATIVE_CLS_PROP_NOVAR(SpecialEvent, Sound),
+	NATIVE_CLS_PROP_NOVAR(SpecialEvent, bBroadcast),
+	NATIVE_CLS_PROP_NOVAR(SpecialEvent, bPlayerViewRot),
+};
+
+NativeClassProperty NativeProps_RoundRobin[] =
+{
+	NATIVE_CLS_PROP_NOVAR(RoundRobin, OutEvents),
+	NATIVE_CLS_PROP_NOVAR(RoundRobin, bLoop),
+	NATIVE_CLS_PROP_NOVAR(RoundRobin, i),
+};
+
+NativeClassProperty NativeProps_MusicEvent[] =
+{
+	NATIVE_CLS_PROP_NOVAR(MusicEvent, CdTrack),
+	NATIVE_CLS_PROP_NOVAR(MusicEvent, Song),
+	NATIVE_CLS_PROP_NOVAR(MusicEvent, SongSection),
+	NATIVE_CLS_PROP_NOVAR(MusicEvent, Transition),
+	NATIVE_CLS_PROP_NOVAR(MusicEvent, bAffectAllPlayers),
+	NATIVE_CLS_PROP_NOVAR(MusicEvent, bOnceOnly),
+	NATIVE_CLS_PROP_NOVAR(MusicEvent, bSilence),
+};
+
+NativeClassProperty NativeProps_HomeBase[] =
+{
+	NATIVE_CLS_PROP_NOVAR(HomeBase, Extent),
+	NATIVE_CLS_PROP_NOVAR(HomeBase, lookDir),
+};
+
+NativeClassProperty NativeProps_Dispatcher[] =
+{
+	NATIVE_CLS_PROP_NOVAR(Dispatcher, OutDelays),
+	NATIVE_CLS_PROP_NOVAR(Dispatcher, OutEvents),
+	NATIVE_CLS_PROP_NOVAR(Dispatcher, i),
+};
+
+NativeClassProperty NativeProps_DemoRecSpectator[] =
+{
+	NATIVE_CLS_PROP_NOVAR(DemoRecSpectator, PlaybackActor),
+	NATIVE_CLS_PROP_NOVAR(DemoRecSpectator, PlaybackGRI),
+};
+
+NativeClassProperty NativeProps_DamageType[] =
+{
+	NATIVE_CLS_PROP_NOVAR(DamageType, AltName),
+	NATIVE_CLS_PROP_NOVAR(DamageType, DamageEffect),
+	NATIVE_CLS_PROP_NOVAR(DamageType, Name),
+	NATIVE_CLS_PROP_NOVAR(DamageType, ViewFlash),
+	NATIVE_CLS_PROP_NOVAR(DamageType, ViewFog),
+};
+
+NativeClassProperty NativeProps_Ambushpoint[] =
+{
+	NATIVE_CLS_PROP_NOVAR(Ambushpoint, SightRadius),
+	NATIVE_CLS_PROP_NOVAR(Ambushpoint, bSniping),
+	NATIVE_CLS_PROP_NOVAR(Ambushpoint, lookDir),
+	NATIVE_CLS_PROP_NOVAR(Ambushpoint, survivecount),
+};
+
+NativeClassProperty NativeProps_WarpZoneMarker[] =
+{
+	NATIVE_CLS_PROP_NOVAR(WarpZoneMarker, TriggerActor),
+	NATIVE_CLS_PROP_NOVAR(WarpZoneMarker, TriggerActor2),
+	NATIVE_CLS_PROP_NOVAR(WarpZoneMarker, markedWarpZone),
+};
+
+NativeClassProperty NativeProps_LiftCenter[] =
+{
+	NATIVE_CLS_PROP_NOVAR(LiftCenter, LastTriggerTime),
+	NATIVE_CLS_PROP_NOVAR(LiftCenter, LiftOffset),
+	NATIVE_CLS_PROP_NOVAR(LiftCenter, LiftTag),
+	NATIVE_CLS_PROP_NOVAR(LiftCenter, LiftTrigger),
+	NATIVE_CLS_PROP_NOVAR(LiftCenter, MaxDist2D),
+	NATIVE_CLS_PROP_NOVAR(LiftCenter, MaxZDiffAdd),
+	NATIVE_CLS_PROP_NOVAR(LiftCenter, MyLift),
+	NATIVE_CLS_PROP_NOVAR(LiftCenter, RecommendedTrigger),
+};
+
+NativeClassProperty NativeProps_RenderIterator[] =
+{
+	NATIVE_CLS_PROP_NOVAR(RenderIterator, Frame),
+	NATIVE_CLS_PROP_NOVAR(RenderIterator, Index),
+	NATIVE_CLS_PROP_NOVAR(RenderIterator, MaxItems),
+	NATIVE_CLS_PROP_NOVAR(RenderIterator, Observer),
+};
+
+NativeClassProperty NativeProps_FractalTexture[] =
+{
+	NATIVE_CLS_PROP_NOVAR(FractalTexture, AuxPhase),
+	NATIVE_CLS_PROP_NOVAR(FractalTexture, DrawPhase),
+	NATIVE_CLS_PROP_NOVAR(FractalTexture, GlobalPhase),
+	NATIVE_CLS_PROP_NOVAR(FractalTexture, LightOutput),
+	NATIVE_CLS_PROP_NOVAR(FractalTexture, SoundOutput),
+	NATIVE_CLS_PROP_NOVAR(FractalTexture, UMask),
+	NATIVE_CLS_PROP_NOVAR(FractalTexture, VMask),
+};
+
+NativeClassProperty NativeProps_WaterTexture[] =
+{
+	NATIVE_CLS_PROP_NOVAR(WaterTexture, DropType),
+	NATIVE_CLS_PROP_NOVAR(WaterTexture, Drops),
+	NATIVE_CLS_PROP_NOVAR(WaterTexture, FX_Amplitude),
+	NATIVE_CLS_PROP_NOVAR(WaterTexture, FX_Depth),
+	NATIVE_CLS_PROP_NOVAR(WaterTexture, FX_Frequency),
+	NATIVE_CLS_PROP_NOVAR(WaterTexture, FX_Phase),
+	NATIVE_CLS_PROP_NOVAR(WaterTexture, FX_Radius),
+	NATIVE_CLS_PROP_NOVAR(WaterTexture, FX_Size),
+	NATIVE_CLS_PROP_NOVAR(WaterTexture, FX_Speed),
+	NATIVE_CLS_PROP_NOVAR(WaterTexture, FX_Time),
+	NATIVE_CLS_PROP_NOVAR(WaterTexture, NumDrops),
+	NATIVE_CLS_PROP_NOVAR(WaterTexture, OldWaveAmp),
+	NATIVE_CLS_PROP_NOVAR(WaterTexture, RenderTable),
+	NATIVE_CLS_PROP_NOVAR(WaterTexture, SourceFields),
+	NATIVE_CLS_PROP_NOVAR(WaterTexture, WaterParity),
+	NATIVE_CLS_PROP_NOVAR(WaterTexture, WaterTable),
+	NATIVE_CLS_PROP_NOVAR(WaterTexture, WaveAmp),
+};
+
+NativeClassProperty NativeProps_WaveTexture[] =
+{
+	NATIVE_CLS_PROP_NOVAR(WaveTexture, BumpMapAngle),
+	NATIVE_CLS_PROP_NOVAR(WaveTexture, BumpMapLight),
+	NATIVE_CLS_PROP_NOVAR(WaveTexture, PhongRange),
+	NATIVE_CLS_PROP_NOVAR(WaveTexture, PhongSize),
+};
+
+NativeClassProperty NativeProps_FireTexture[] =
+{
+	NATIVE_CLS_PROP_NOVAR(FireTexture, DrawMode),
+	NATIVE_CLS_PROP_NOVAR(FireTexture, FX_Area),
+	NATIVE_CLS_PROP_NOVAR(FireTexture, FX_AuxSize),
+	NATIVE_CLS_PROP_NOVAR(FireTexture, FX_Frequency),
+	NATIVE_CLS_PROP_NOVAR(FireTexture, FX_Heat),
+	NATIVE_CLS_PROP_NOVAR(FireTexture, FX_HorizSpeed),
+	NATIVE_CLS_PROP_NOVAR(FireTexture, FX_Phase),
+	NATIVE_CLS_PROP_NOVAR(FireTexture, FX_Size),
+	NATIVE_CLS_PROP_NOVAR(FireTexture, FX_VertSpeed),
+	NATIVE_CLS_PROP_NOVAR(FireTexture, NumSparks),
+	NATIVE_CLS_PROP_NOVAR(FireTexture, OldRenderHeat),
+	NATIVE_CLS_PROP_NOVAR(FireTexture, PenDownX),
+	NATIVE_CLS_PROP_NOVAR(FireTexture, PenDownY),
+	NATIVE_CLS_PROP_NOVAR(FireTexture, RenderHeat),
+	NATIVE_CLS_PROP_NOVAR(FireTexture, RenderTable),
+	NATIVE_CLS_PROP_NOVAR(FireTexture, SparkType),
+	NATIVE_CLS_PROP_NOVAR(FireTexture, Sparks),
+	NATIVE_CLS_PROP_NOVAR(FireTexture, SparksLimit),
+	NATIVE_CLS_PROP_NOVAR(FireTexture, StarStatus),
+	NATIVE_CLS_PROP_NOVAR(FireTexture, bRising),
+};
+
+NativeClassProperty NativeProps_WetTexture[] =
+{
+	NATIVE_CLS_PROP_NOVAR(WetTexture, LocalSourceBitmap),
+	NATIVE_CLS_PROP_NOVAR(WetTexture, OldSourceTex),
+	NATIVE_CLS_PROP_NOVAR(WetTexture, SourceTexture),
+};
+
+NativeClassProperty NativeProps_IceTexture[] =
+{
+	NATIVE_CLS_PROP_NOVAR(IceTexture, Amplitude),
+	NATIVE_CLS_PROP_NOVAR(IceTexture, ForceRefresh),
+	NATIVE_CLS_PROP_NOVAR(IceTexture, Frequency),
+	NATIVE_CLS_PROP_NOVAR(IceTexture, GlassTexture),
+	NATIVE_CLS_PROP_NOVAR(IceTexture, HorizPanSpeed),
+	NATIVE_CLS_PROP_NOVAR(IceTexture, LocalSource),
+	NATIVE_CLS_PROP_NOVAR(IceTexture, MasterCount),
+	NATIVE_CLS_PROP_NOVAR(IceTexture, MoveIce),
+	NATIVE_CLS_PROP_NOVAR(IceTexture, OldGlassTex),
+	NATIVE_CLS_PROP_NOVAR(IceTexture, OldSourceTex),
+	NATIVE_CLS_PROP_NOVAR(IceTexture, OldUDisplace),
+	NATIVE_CLS_PROP_NOVAR(IceTexture, OldVDisplace),
+	NATIVE_CLS_PROP_NOVAR(IceTexture, PanningStyle),
+	NATIVE_CLS_PROP_NOVAR(IceTexture, SourceTexture),
+	NATIVE_CLS_PROP_NOVAR(IceTexture, TickAccu),
+	NATIVE_CLS_PROP_NOVAR(IceTexture, TimeMethod),
+	NATIVE_CLS_PROP_NOVAR(IceTexture, UDisplace),
+	NATIVE_CLS_PROP_NOVAR(IceTexture, UPosition),
+	NATIVE_CLS_PROP_NOVAR(IceTexture, VDisplace),
+	NATIVE_CLS_PROP_NOVAR(IceTexture, VPosition),
+	NATIVE_CLS_PROP_NOVAR(IceTexture, VertPanSpeed),
+};
+
+NativeClassProperty NativeProps_InternetLink[] =
+{
+	NATIVE_CLS_PROP_NOVAR(InternetLink, DataPending),
+	NATIVE_CLS_PROP_NOVAR(InternetLink, LinkMode),
+	NATIVE_CLS_PROP_NOVAR(InternetLink, Port),
+	NATIVE_CLS_PROP_NOVAR(InternetLink, PrivateResolveInfo),
+	NATIVE_CLS_PROP_NOVAR(InternetLink, ReceiveMode),
+	NATIVE_CLS_PROP_NOVAR(InternetLink, RemoteSocket),
+	NATIVE_CLS_PROP_NOVAR(InternetLink, Socket),
+};
+
+NativeClassProperty NativeProps_UdpLink[] =
+{
+	NATIVE_CLS_PROP_NOVAR(UdpLink, BroadcastAddr),
+};
+
+NativeClassProperty NativeProps_TcpLink[] =
+{
+	NATIVE_CLS_PROP_NOVAR(TcpLink, AcceptClass),
+	NATIVE_CLS_PROP_NOVAR(TcpLink, LinkState),
+	NATIVE_CLS_PROP_NOVAR(TcpLink, RemoteAddr),
+	NATIVE_CLS_PROP_NOVAR(TcpLink, SendFIFO),
+};
+
+NativeClassProperty NativeProps_PathNodeIterator[] =
+{
+	NATIVE_CLS_PROP_NOVAR(PathNodeIterator, NodePath),
+	NATIVE_CLS_PROP_NOVAR(PathNodeIterator, NodeCount),
+	NATIVE_CLS_PROP_NOVAR(PathNodeIterator, NodeIndex),
+	NATIVE_CLS_PROP_NOVAR(PathNodeIterator, NodeCost),
+	NATIVE_CLS_PROP_NOVAR(PathNodeIterator, NodeStart),
+};
+
+NativeClassProperty NativeProps_PawnPathNodeIterator[] =
+{
+	NATIVE_CLS_PROP_NOVAR(PawnPathNodeIterator, Pawn),
+};
+
+NativeClassProperty NativeProps_ConEvent[] =
+{
+	NATIVE_CLS_PROP_NOVAR(ConEvent, Conversation),
+	NATIVE_CLS_PROP_NOVAR(ConEvent, Label),
+	NATIVE_CLS_PROP_NOVAR(ConEvent, eventType),
+	NATIVE_CLS_PROP_NOVAR(ConEvent, nextEvent),
+};
+
+NativeClassProperty NativeProps_ConEventRandomLabel[] =
+{
+	NATIVE_CLS_PROP_NOVAR(ConEventRandomLabel, bCycleEvents),
+	NATIVE_CLS_PROP_NOVAR(ConEventRandomLabel, bCycleOnce),
+	NATIVE_CLS_PROP_NOVAR(ConEventRandomLabel, bCycleRandom),
+	NATIVE_CLS_PROP_NOVAR(ConEventRandomLabel, bLabelsCycled),
+	NATIVE_CLS_PROP_NOVAR(ConEventRandomLabel, cycleIndex),
+	NATIVE_CLS_PROP_NOVAR(ConEventRandomLabel, labels),
+};
+
+NativeClassProperty NativeProps_Conversation[] =
+{
+	NATIVE_CLS_PROP_NOVAR(Conversation, CreatedBy),
+	NATIVE_CLS_PROP_NOVAR(Conversation, Description),
+	NATIVE_CLS_PROP_NOVAR(Conversation, audioPackageName),
+	NATIVE_CLS_PROP_NOVAR(Conversation, bCanBeInterrupted),
+	NATIVE_CLS_PROP_NOVAR(Conversation, bCannotBeInterrupted),
+	NATIVE_CLS_PROP_NOVAR(Conversation, bDataLinkCon),
+	NATIVE_CLS_PROP_NOVAR(Conversation, bDisplayOnce),
+	NATIVE_CLS_PROP_NOVAR(Conversation, bFirstPerson),
+	NATIVE_CLS_PROP_NOVAR(Conversation, bGenerateAudioNames),
+	NATIVE_CLS_PROP_NOVAR(Conversation, bInvokeBump),
+	NATIVE_CLS_PROP_NOVAR(Conversation, bInvokeFrob),
+	NATIVE_CLS_PROP_NOVAR(Conversation, bInvokeRadius),
+	NATIVE_CLS_PROP_NOVAR(Conversation, bInvokeSight),
+	NATIVE_CLS_PROP_NOVAR(Conversation, bNonInteractive),
+	NATIVE_CLS_PROP_NOVAR(Conversation, bRandomCamera),
+	NATIVE_CLS_PROP_NOVAR(Conversation, conName),
+	NATIVE_CLS_PROP_NOVAR(Conversation, conOwnerName),
+	NATIVE_CLS_PROP_NOVAR(Conversation, conversationID),
+	NATIVE_CLS_PROP_NOVAR(Conversation, eventList),
+	NATIVE_CLS_PROP_NOVAR(Conversation, flagRefList),
+	NATIVE_CLS_PROP_NOVAR(Conversation, lastPlayedTime),
+	NATIVE_CLS_PROP_NOVAR(Conversation, ownerRefCount),
+	NATIVE_CLS_PROP_NOVAR(Conversation, radiusDistance),
+};
+
+NativeClassProperty NativeProps_DeusExDecoration[] =
+{
+	NATIVE_CLS_PROP_NOVAR(DeusExDecoration, Flammability),
+	NATIVE_CLS_PROP_NOVAR(DeusExDecoration, FragType),
+	NATIVE_CLS_PROP_NOVAR(DeusExDecoration, HitPoints),
+	NATIVE_CLS_PROP_NOVAR(DeusExDecoration, ItemArticle),
+	NATIVE_CLS_PROP_NOVAR(DeusExDecoration, ItemName),
+	NATIVE_CLS_PROP_NOVAR(DeusExDecoration, NextLabel),
+	NATIVE_CLS_PROP_NOVAR(DeusExDecoration, NextState),
+	NATIVE_CLS_PROP_NOVAR(DeusExDecoration, bCanBeBase),
+	NATIVE_CLS_PROP_NOVAR(DeusExDecoration, bExplosive),
+	NATIVE_CLS_PROP_NOVAR(DeusExDecoration, bFlammable),
+	NATIVE_CLS_PROP_NOVAR(DeusExDecoration, bFloating),
+	NATIVE_CLS_PROP_NOVAR(DeusExDecoration, bGenerateFlies),
+	NATIVE_CLS_PROP_NOVAR(DeusExDecoration, bHighlight),
+	NATIVE_CLS_PROP_NOVAR(DeusExDecoration, bInvincible),
+	NATIVE_CLS_PROP_NOVAR(DeusExDecoration, explosionDamage),
+	NATIVE_CLS_PROP_NOVAR(DeusExDecoration, explosionRadius),
+	NATIVE_CLS_PROP_NOVAR(DeusExDecoration, flyGen),
+	NATIVE_CLS_PROP_NOVAR(DeusExDecoration, gradualHurtCounter),
+	NATIVE_CLS_PROP_NOVAR(DeusExDecoration, gradualHurtSteps),
+	NATIVE_CLS_PROP_NOVAR(DeusExDecoration, minDamageThreshold),
+	NATIVE_CLS_PROP_NOVAR(DeusExDecoration, moverTag),
+	NATIVE_CLS_PROP_NOVAR(DeusExDecoration, origRot),
+	NATIVE_CLS_PROP_NOVAR(DeusExDecoration, pushSoundId),
+};
+
+NativeClassProperty NativeProps_DeusExPlayer[] =
+{
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, ActiveComputer),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, AddedNanoKey),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, AugPrefs),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, AugmentationSystem),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, BarkManager),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, BleedRate),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, BurnString),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, CanCarryOnlyOne),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, CannotDropHere),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, CannotLift),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, ClientinHandPending),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, ClotPeriod),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, CombatDifficulty),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, ConHistory),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, ConPlay),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, ConversationActor),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, Credits),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, DXGame),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, DamageShield),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, DataLinkPlay),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, DropCounter),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, Energy),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, EnergyDepleted),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, EnergyDrain),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, EnergyDrainTotal),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, EnergyMax),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, FirstGoal),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, FirstImage),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, FirstLog),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, FirstNote),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, FlashTimer),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, FloorMaterial),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, FrobTarget),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, FrobTime),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, GlobalDebugObj),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, GoalAdded),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, HUDThemeName),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, HandsFull),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, HeadString),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, HealedPointLabel),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, HealedPointsLabel),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, InventoryFull),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, JoltMagnitude),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, KeyList),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, KeyRing),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, LastGoal),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, LastLog),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, LastNote),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, LastRefreshTime),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, LastinHand),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, LegsString),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, MPDamageMult),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, MaxFrobDistance),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, MaxRegenPoint),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, MenuThemeName),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, NextMap),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, NintendoImmunityTime),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, NintendoImmunityTimeLeft),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, NoRoomToLift),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, NoneString),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, NoteAdded),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, PlayerSkin),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, PoisonString),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, PrimaryGoalCompleted),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, QuickSaveGameTitle),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, RegenRate),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, RunSilentValue),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, SecondaryGoalCompleted),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, ServerTimeDiff),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, ServerTimeLastRefresh),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, ShieldStatus),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, ShieldTimer),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, SkillPointsAvail),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, SkillPointsAward),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, SkillPointsTotal),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, SkillSystem),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, TakenOverString),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, ThemeManager),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, TooHeavyToLift),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, TooMuchAmmo),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, TorsoString),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, TruePlayerName),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, UIBackground),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, ViewModelActor),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, WallMaterial),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, WallNormal),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, WarrenSlot),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, WarrenTimer),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, WeaponUnCloak),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, WithString),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, WithTheString),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, aDrone),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, bAlwaysRun),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, bAmmoDisplayVisible),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, bAskedToTrain),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, bAugDisplayVisible),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, bAutoReload),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, bBeltIsMPInventory),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, bBuySkills),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, bCanLean),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, bCompassVisible),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, bConfirmNoteDeletes),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, bConfirmSaveDeletes),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, bCrosshairVisible),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, bCrouchOn),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, bDisplayAllGoals),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, bDisplayAmmoByClip),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, bDisplayCompletedGoals),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, bFirstOptionsSynced),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, bForceDuck),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, bHUDBackgroundTranslucent),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, bHUDBordersTranslucent),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, bHUDBordersVisible),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, bHUDShowAllAugs),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, bHelpMessages),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, bHitDisplayVisible),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, bIgnoreNextShowMenu),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, bInHandTransition),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, bKillerProfile),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, bMenusTranslucent),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, bNPCHighlighting),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, bNintendoImmunity),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, bObjectBeltVisible),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, bObjectNames),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, bQuotesEnabled),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, bSavingSkillsAugs),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, bSecondOptionsSynced),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, bShowAmmoDescriptions),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, bSpyDroneActive),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, bStartNewGameAfterIntro),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, bStartingNewGame),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, bSubtitles),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, bToggleCrouch),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, bToggleWalk),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, bWarrenEMPField),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, bWasCrouchOn),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, curLeanDist),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, drugEffectTimer),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, inHand),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, inHandPending),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, invSlots),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, invulnSph),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, killProfile),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, lastFirstPersonConvoActor),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, lastFirstPersonConvoTime),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, lastThirdPersonConvoActor),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, lastThirdPersonConvoTime),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, lastbDuck),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, logTimeout),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, maxInvCols),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, maxInvRows),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, maxLogLines),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, mpMsgCode),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, mpMsgFlags),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, mpMsgOptionalParam),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, mpMsgOptionalString),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, mpMsgServerFlags),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, mpMsgTime),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, musicChangeTimer),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, musicCheckTimer),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, musicMode),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, myBurner),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, myKiller),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, myPoisoner),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, myProjKiller),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, myTurretKiller),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, poisonCounter),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, poisonDamage),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, poisonTimer),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, prevLeanDist),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, saveCount),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, saveTime),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, savedSection),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, spyDroneLevel),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, spyDroneLevelValue),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, strStartMap),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, swimBubbleTimer),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, swimDuration),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, swimTimer),
+	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, translucencyLevel),
+};
+
+NativeClassProperty NativeProps_DeusExSaveInfo[] =
+{
+	NATIVE_CLS_PROP_NOVAR(DeusExSaveInfo, Day),
+	NATIVE_CLS_PROP_NOVAR(DeusExSaveInfo, Description),
+	NATIVE_CLS_PROP_NOVAR(DeusExSaveInfo, DirectoryIndex),
+	NATIVE_CLS_PROP_NOVAR(DeusExSaveInfo, Hour),
+	NATIVE_CLS_PROP_NOVAR(DeusExSaveInfo, MapName),
+	NATIVE_CLS_PROP_NOVAR(DeusExSaveInfo, Minute),
+	NATIVE_CLS_PROP_NOVAR(DeusExSaveInfo, MissionLocation),
+	NATIVE_CLS_PROP_NOVAR(DeusExSaveInfo, Month),
+	NATIVE_CLS_PROP_NOVAR(DeusExSaveInfo, Second),
+	NATIVE_CLS_PROP_NOVAR(DeusExSaveInfo, Snapshot),
+	NATIVE_CLS_PROP_NOVAR(DeusExSaveInfo, Year),
+	NATIVE_CLS_PROP_NOVAR(DeusExSaveInfo, bCheatsEnabled),
+	NATIVE_CLS_PROP_NOVAR(DeusExSaveInfo, saveCount),
+	NATIVE_CLS_PROP_NOVAR(DeusExSaveInfo, saveTime),
+};
+
+NativeClassProperty NativeProps_DumpLocation[] =
+{
+	NATIVE_CLS_PROP_NOVAR(DumpLocation, Player),
+	NATIVE_CLS_PROP_NOVAR(DumpLocation, currentDumpFileIndex),
+	NATIVE_CLS_PROP_NOVAR(DumpLocation, currentDumpFileLocation),
+	NATIVE_CLS_PROP_NOVAR(DumpLocation, currentDumpLocation),
+	NATIVE_CLS_PROP_NOVAR(DumpLocation, currentDumpLocationIndex),
+	NATIVE_CLS_PROP_NOVAR(DumpLocation, currentUser),
+	NATIVE_CLS_PROP_NOVAR(DumpLocation, dumpFile),
+	NATIVE_CLS_PROP_NOVAR(DumpLocation, dumpFileDirectory),
+	NATIVE_CLS_PROP_NOVAR(DumpLocation, dumpLocationCount),
+};
+
+NativeClassProperty NativeProps_GameDirectory[] =
+{
+	NATIVE_CLS_PROP_NOVAR(GameDirectory, currentFilter),
+	NATIVE_CLS_PROP_NOVAR(GameDirectory, directoryList),
+	NATIVE_CLS_PROP_NOVAR(GameDirectory, gameDirectoryType),
+	NATIVE_CLS_PROP_NOVAR(GameDirectory, loadedSaveInfoPointers),
+	NATIVE_CLS_PROP_NOVAR(GameDirectory, tempSaveInfo),
+};
+
+NativeClassProperty NativeProps_ParticleIterator[] =
+{
+	NATIVE_CLS_PROP_NOVAR(ParticleIterator, OwnerDrawScale),
+	NATIVE_CLS_PROP_NOVAR(ParticleIterator, OwnerLifeSpan),
+	NATIVE_CLS_PROP_NOVAR(ParticleIterator, OwnerRiseRate),
+	NATIVE_CLS_PROP_NOVAR(ParticleIterator, OwnerZoneGravity),
+	NATIVE_CLS_PROP_NOVAR(ParticleIterator, Particles),
+	NATIVE_CLS_PROP_NOVAR(ParticleIterator, bOwnerFades),
+	NATIVE_CLS_PROP_NOVAR(ParticleIterator, bOwnerScales),
+	NATIVE_CLS_PROP_NOVAR(ParticleIterator, bOwnerUsesGravity),
+	NATIVE_CLS_PROP_NOVAR(ParticleIterator, nextFreeParticle),
+	NATIVE_CLS_PROP_NOVAR(ParticleIterator, proxy),
+};
+
+NativeClassProperty NativeProps_ScriptedPawn[] =
+{
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, ActorAvoiding),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, AgitationCheckTimer),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, AgitationDecayRate),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, AgitationSustainTime),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, AgitationTimer),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, AlarmActor),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, AlarmTimer),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, AlliancesEx),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, AvoidAccuracy),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, AvoidBumpTimer),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, AvoidWallTimer),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, BackpedalTimer),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, BaseAccuracy),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, BaseAssHeight),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, BeamCheckTimer),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, BleedRate),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, BodyIndex),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, BurnPeriod),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, CarcassCheckTimer),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, CarcassHateTimer),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, CarcassTimer),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, CarcassType),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, Carcasses),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, CheckPeriod),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, CloakEMPTimer),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, CloakThreshold),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, CloseCombatMult),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, ClotPeriod),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, ConvOrderTag),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, ConvOrders),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, ConversationActor),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, Cowardice),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, CrouchRate),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, CrouchTimer),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, CycleCandidate),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, CycleCumulative),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, CycleDistance),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, CyclePeriod),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, CycleTimer),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, DeathTimer),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, DesiredPrePivot),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, DestAttempts),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, DistressTimer),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, DropCounter),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, EnemyLastSeen),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, EnemyReadiness),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, EnemyTimeout),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, EnemyTimer),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, FearDecayRate),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, FearLevel),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, FearSustainTime),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, FearTimer),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, FireAngle),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, FireElevation),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, FireTimer),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, FutzTimer),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, HarmAccuracy),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, HomeActor),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, HomeExtent),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, HomeLoc),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, HomeRot),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, HomeTag),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, InitialAlliances),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, InitialInventory),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, LastDestLoc),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, LastDestPoint),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, LastPainAnim),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, LastPainTime),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, MaxProvocations),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, MinHealth),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, MinRange),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, NextAnim),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, NextDirection),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, NumCarcasses),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, ObstacleTimer),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, OrderActor),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, OrderTag),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, Orders),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, PlayerAgitationTimer),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, PotentialEnemyAlliance),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, PotentialEnemyTimer),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, PrePivotOffset),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, PrePivotTime),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, ProjectileSpeed),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, RaiseAlarm),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, RandomWandering),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, ReactionLevel),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, ReloadTimer),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, Restlessness),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, SeatActor),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, SeatHack),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, SeatLocation),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, SeatSlot),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, SeekLevel),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, SeekPawn),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, SeekType),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, ShadowScale),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, SightPercentage),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, SpecialTimer),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, SprintRate),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, StandRate),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, SurprisePeriod),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, TakeHitTimer),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, TurnDirection),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, WalkSound),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, WalkingSpeed),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, Wanderlust),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, WeaponTimer),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, WorldPosition),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bAcceptBump),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bAimForHead),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bAlliancesChanged),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bAlwaysPatrol),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bAttacking),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bAvoidAim),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bAvoidHarm),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bBurnedToDeath),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bCanBleed),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bCanConverse),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bCanCrouch),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bCanFire),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bCanSit),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bCanTurnHead),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bClearedObstacle),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bCloakOn),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bConvEndState),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bConversationEndedNormally),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bCower),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bCrouching),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bDancing),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bDefendHome),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bDisappear),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bDistressed),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bEmitDistress),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bEnableCheckDest),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bFacingTarget),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bFearAlarm),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bFearCarcass),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bFearDistress),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bFearHacking),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bFearIndirectInjury),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bFearInjury),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bFearProjectiles),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bFearShot),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bFearWeapon),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bHasCloak),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bHasShadow),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bHateCarcass),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bHateDistress),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bHateHacking),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bHateIndirectInjury),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bHateInjury),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bHateShot),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bHateWeapon),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bHighlight),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bHokeyPokey),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bImportant),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bInConversation),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bInTransientState),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bInWorld),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bInitialized),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bInterruptSeek),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bInterruptState),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bInvincible),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bKeepWeaponDrawn),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bLeaveAfterFleeing),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bLikesNeutral),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bLookingForAlarm),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bLookingForCarcass),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bLookingForDistress),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bLookingForEnemy),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bLookingForFutz),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bLookingForHacking),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bLookingForIndirectInjury),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bLookingForInjury),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bLookingForLoudNoise),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bLookingForProjectiles),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bLookingForShot),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bLookingForWeapon),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bMustFaceTarget),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bNoNegativeAlliances),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bPausing),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bPlayIdle),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bReactAlarm),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bReactCarcass),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bReactDistress),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bReactFutz),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bReactLoudNoise),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bReactPresence),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bReactProjectiles),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bReactShot),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bReadyToReload),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bReverseAlliances),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bRunningStealthy),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bSeatHackUsed),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bSeatLocationValid),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bSeekCover),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bSeekLocation),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bSeekPostCombat),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bShowPain),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bSitAnywhere),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bSitInterpolation),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bSitting),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bSpawnBubbles),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bSprint),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bStandInterpolation),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bStaring),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bStunned),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bTickVisibleOnly),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bUseFallbackWeapons),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bUseFirstSeatOnly),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bUseHome),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bUseSecondaryAttack),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bWalkAround),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bWorldBlockActors),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bWorldBlockPlayers),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, bWorldCollideActors),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, cycleIndex),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, destLoc),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, destPoint),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, lastPoints),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, maxRange),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, poisonCounter),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, poisonDamage),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, poisonTimer),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, poisoner),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, remainingSitTime),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, remainingStandTime),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, runAnimMult),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, seekDistance),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, sleepTime),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, swimBubbleTimer),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, useLoc),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, useRot),
+	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, walkAnimMult),
+};
+
+NativeClassProperty NativeProps_DeusExTextParser[] =
+{
+	NATIVE_CLS_PROP_NOVAR(DeusExTextParser, DefaultColor),
+	NATIVE_CLS_PROP_NOVAR(DeusExTextParser, PlayerName),
+	NATIVE_CLS_PROP_NOVAR(DeusExTextParser, Text),
+	NATIVE_CLS_PROP_NOVAR(DeusExTextParser, bParagraphStarted),
+	NATIVE_CLS_PROP_NOVAR(DeusExTextParser, lastColor),
+	NATIVE_CLS_PROP_NOVAR(DeusExTextParser, lastEmailCC),
+	NATIVE_CLS_PROP_NOVAR(DeusExTextParser, lastEmailFrom),
+	NATIVE_CLS_PROP_NOVAR(DeusExTextParser, lastEmailName),
+	NATIVE_CLS_PROP_NOVAR(DeusExTextParser, lastEmailSubject),
+	NATIVE_CLS_PROP_NOVAR(DeusExTextParser, lastEmailTo),
+	NATIVE_CLS_PROP_NOVAR(DeusExTextParser, lastFileDescription),
+	NATIVE_CLS_PROP_NOVAR(DeusExTextParser, lastFileName),
+	NATIVE_CLS_PROP_NOVAR(DeusExTextParser, lastName),
+	NATIVE_CLS_PROP_NOVAR(DeusExTextParser, lastTag),
+	NATIVE_CLS_PROP_NOVAR(DeusExTextParser, lastText),
+	NATIVE_CLS_PROP_NOVAR(DeusExTextParser, playerFirstName),
+	NATIVE_CLS_PROP_NOVAR(DeusExTextParser, tagEndPos),
+	NATIVE_CLS_PROP_NOVAR(DeusExTextParser, textPos),
+};
+
+NativeClassProperty NativeProps_BorderWindow[] =
+{
+	NATIVE_CLS_PROP_NOVAR(BorderWindow, BottomMargin),
+	NATIVE_CLS_PROP_NOVAR(BorderWindow, DragX),
+	NATIVE_CLS_PROP_NOVAR(BorderWindow, DragY),
+	NATIVE_CLS_PROP_NOVAR(BorderWindow, MoveCursor),
+	NATIVE_CLS_PROP_NOVAR(BorderWindow, TopMargin),
+	NATIVE_CLS_PROP_NOVAR(BorderWindow, bDownDrag),
+	NATIVE_CLS_PROP_NOVAR(BorderWindow, bLeftDrag),
+	NATIVE_CLS_PROP_NOVAR(BorderWindow, bMarginsFromBorder),
+	NATIVE_CLS_PROP_NOVAR(BorderWindow, bResizeable),
+	NATIVE_CLS_PROP_NOVAR(BorderWindow, bRightDrag),
+	NATIVE_CLS_PROP_NOVAR(BorderWindow, bSmoothBorder),
+	NATIVE_CLS_PROP_NOVAR(BorderWindow, bStretchBorder),
+	NATIVE_CLS_PROP_NOVAR(BorderWindow, bUpDrag),
+	NATIVE_CLS_PROP_NOVAR(BorderWindow, borderBottom),
+	NATIVE_CLS_PROP_NOVAR(BorderWindow, borderBottomLeft),
+	NATIVE_CLS_PROP_NOVAR(BorderWindow, borderBottomRight),
+	NATIVE_CLS_PROP_NOVAR(BorderWindow, borderLeft),
+	NATIVE_CLS_PROP_NOVAR(BorderWindow, borderRight),
+	NATIVE_CLS_PROP_NOVAR(BorderWindow, borderStyle),
+	NATIVE_CLS_PROP_NOVAR(BorderWindow, borderTop),
+	NATIVE_CLS_PROP_NOVAR(BorderWindow, borderTopLeft),
+	NATIVE_CLS_PROP_NOVAR(BorderWindow, borderTopRight),
+	NATIVE_CLS_PROP_NOVAR(BorderWindow, center),
+	NATIVE_CLS_PROP_NOVAR(BorderWindow, childBottomMargin),
+	NATIVE_CLS_PROP_NOVAR(BorderWindow, childLeftMargin),
+	NATIVE_CLS_PROP_NOVAR(BorderWindow, childRightMargin),
+	NATIVE_CLS_PROP_NOVAR(BorderWindow, childTopMargin),
+	NATIVE_CLS_PROP_NOVAR(BorderWindow, dragHeight),
+	NATIVE_CLS_PROP_NOVAR(BorderWindow, dragWidth),
+	NATIVE_CLS_PROP_NOVAR(BorderWindow, hMoveCursor),
+	NATIVE_CLS_PROP_NOVAR(BorderWindow, lastMouseX),
+	NATIVE_CLS_PROP_NOVAR(BorderWindow, lastMouseY),
+	NATIVE_CLS_PROP_NOVAR(BorderWindow, leftMargin),
+	NATIVE_CLS_PROP_NOVAR(BorderWindow, rightMargin),
+	NATIVE_CLS_PROP_NOVAR(BorderWindow, tlMoveCursor),
+	NATIVE_CLS_PROP_NOVAR(BorderWindow, trMoveCursor),
+	NATIVE_CLS_PROP_NOVAR(BorderWindow, vMoveCursor),
+};
+
+NativeClassProperty NativeProps_ButtonWindow[] =
+{
+	NATIVE_CLS_PROP_NOVAR(ButtonWindow, Info),
+	NATIVE_CLS_PROP_NOVAR(ButtonWindow, activateDelay),
+	NATIVE_CLS_PROP_NOVAR(ButtonWindow, activateTimer),
+	NATIVE_CLS_PROP_NOVAR(ButtonWindow, bAutoRepeat),
+	NATIVE_CLS_PROP_NOVAR(ButtonWindow, bButtonPressed),
+	NATIVE_CLS_PROP_NOVAR(ButtonWindow, bEnableRightMouseClick),
+	NATIVE_CLS_PROP_NOVAR(ButtonWindow, bMousePressed),
+	NATIVE_CLS_PROP_NOVAR(ButtonWindow, clickSound),
+	NATIVE_CLS_PROP_NOVAR(ButtonWindow, curTextColor),
+	NATIVE_CLS_PROP_NOVAR(ButtonWindow, curTexture),
+	NATIVE_CLS_PROP_NOVAR(ButtonWindow, curTileColor),
+	NATIVE_CLS_PROP_NOVAR(ButtonWindow, initialDelay),
+	NATIVE_CLS_PROP_NOVAR(ButtonWindow, lastInputKey),
+	NATIVE_CLS_PROP_NOVAR(ButtonWindow, pressSound),
+	NATIVE_CLS_PROP_NOVAR(ButtonWindow, repeatRate),
+	NATIVE_CLS_PROP_NOVAR(ButtonWindow, repeatTime),
+};
+
+NativeClassProperty NativeProps_CheckboxWindow[] =
+{
+	NATIVE_CLS_PROP_NOVAR(CheckboxWindow, bRightSide),
+	NATIVE_CLS_PROP_NOVAR(CheckboxWindow, checkboxColor),
+	NATIVE_CLS_PROP_NOVAR(CheckboxWindow, checkboxSpacing),
+	NATIVE_CLS_PROP_NOVAR(CheckboxWindow, checkboxStyle),
+	NATIVE_CLS_PROP_NOVAR(CheckboxWindow, textureHeight),
+	NATIVE_CLS_PROP_NOVAR(CheckboxWindow, textureWidth),
+	NATIVE_CLS_PROP_NOVAR(CheckboxWindow, toggleOff),
+	NATIVE_CLS_PROP_NOVAR(CheckboxWindow, toggleOn),
+};
+
+NativeClassProperty NativeProps_ClipWindow[] =
+{
+	NATIVE_CLS_PROP_NOVAR(ClipWindow, areaHSize),
+	NATIVE_CLS_PROP_NOVAR(ClipWindow, areaVSize),
+	NATIVE_CLS_PROP_NOVAR(ClipWindow, bFillWindow),
+	NATIVE_CLS_PROP_NOVAR(ClipWindow, bForceChildHeight),
+	NATIVE_CLS_PROP_NOVAR(ClipWindow, bForceChildWidth),
+	NATIVE_CLS_PROP_NOVAR(ClipWindow, bSnapToUnits),
+	NATIVE_CLS_PROP_NOVAR(ClipWindow, childH),
+	NATIVE_CLS_PROP_NOVAR(ClipWindow, childHSize),
+	NATIVE_CLS_PROP_NOVAR(ClipWindow, childV),
+	NATIVE_CLS_PROP_NOVAR(ClipWindow, childVSize),
+	NATIVE_CLS_PROP_NOVAR(ClipWindow, hMult),
+	NATIVE_CLS_PROP_NOVAR(ClipWindow, prefHUnits),
+	NATIVE_CLS_PROP_NOVAR(ClipWindow, prefVUnits),
+	NATIVE_CLS_PROP_NOVAR(ClipWindow, vMult),
+};
+
+NativeClassProperty NativeProps_ComputerWindow[] =
+{
+	NATIVE_CLS_PROP_NOVAR(ComputerWindow, FontColor),
+	NATIVE_CLS_PROP_NOVAR(ComputerWindow, Player),
+	NATIVE_CLS_PROP_NOVAR(ComputerWindow, TextWindow),
+	NATIVE_CLS_PROP_NOVAR(ComputerWindow, TextX),
+	NATIVE_CLS_PROP_NOVAR(ComputerWindow, TextY),
+	NATIVE_CLS_PROP_NOVAR(ComputerWindow, bComputerStartInvoked),
+	NATIVE_CLS_PROP_NOVAR(ComputerWindow, bCursorVisible),
+	NATIVE_CLS_PROP_NOVAR(ComputerWindow, bEchoKey),
+	NATIVE_CLS_PROP_NOVAR(ComputerWindow, bFirstTick),
+	NATIVE_CLS_PROP_NOVAR(ComputerWindow, bGamePaused),
+	NATIVE_CLS_PROP_NOVAR(ComputerWindow, bIgnoreGamePaused),
+	NATIVE_CLS_PROP_NOVAR(ComputerWindow, bIgnoreTick),
+	NATIVE_CLS_PROP_NOVAR(ComputerWindow, bInvokeComputerStart),
+	NATIVE_CLS_PROP_NOVAR(ComputerWindow, bLastLineWrapped),
+	NATIVE_CLS_PROP_NOVAR(ComputerWindow, bPauseProcessing),
+	NATIVE_CLS_PROP_NOVAR(ComputerWindow, bShowCursor),
+	NATIVE_CLS_PROP_NOVAR(ComputerWindow, bWaitingForKey),
+	NATIVE_CLS_PROP_NOVAR(ComputerWindow, bWordWrap),
+	NATIVE_CLS_PROP_NOVAR(ComputerWindow, backgroundTextures),
+	NATIVE_CLS_PROP_NOVAR(ComputerWindow, colGraphicTile),
+	NATIVE_CLS_PROP_NOVAR(ComputerWindow, computerSoundVolume),
+	NATIVE_CLS_PROP_NOVAR(ComputerWindow, cursorBlinkSpeed),
+	NATIVE_CLS_PROP_NOVAR(ComputerWindow, cursorColor),
+	NATIVE_CLS_PROP_NOVAR(ComputerWindow, cursorHeight),
+	NATIVE_CLS_PROP_NOVAR(ComputerWindow, cursorNextEvent),
+	NATIVE_CLS_PROP_NOVAR(ComputerWindow, cursorTexture),
+	NATIVE_CLS_PROP_NOVAR(ComputerWindow, cursorWidth),
+	NATIVE_CLS_PROP_NOVAR(ComputerWindow, displayBuffer),
+	NATIVE_CLS_PROP_NOVAR(ComputerWindow, eventTimeInterval),
+	NATIVE_CLS_PROP_NOVAR(ComputerWindow, fadeOutStart),
+	NATIVE_CLS_PROP_NOVAR(ComputerWindow, fadeOutTimer),
+	NATIVE_CLS_PROP_NOVAR(ComputerWindow, fadeSpeed),
+	NATIVE_CLS_PROP_NOVAR(ComputerWindow, fontHeight),
+	NATIVE_CLS_PROP_NOVAR(ComputerWindow, fontWidth),
+	NATIVE_CLS_PROP_NOVAR(ComputerWindow, inputKey),
+	NATIVE_CLS_PROP_NOVAR(ComputerWindow, inputMask),
+	NATIVE_CLS_PROP_NOVAR(ComputerWindow, inputWindow),
+	NATIVE_CLS_PROP_NOVAR(ComputerWindow, queuedBuffer),
+	NATIVE_CLS_PROP_NOVAR(ComputerWindow, queuedBufferStart),
+	NATIVE_CLS_PROP_NOVAR(ComputerWindow, textCols),
+	NATIVE_CLS_PROP_NOVAR(ComputerWindow, textFont),
+	NATIVE_CLS_PROP_NOVAR(ComputerWindow, textRows),
+	NATIVE_CLS_PROP_NOVAR(ComputerWindow, textSound),
+	NATIVE_CLS_PROP_NOVAR(ComputerWindow, throttle),
+	NATIVE_CLS_PROP_NOVAR(ComputerWindow, timeCurrent),
+	NATIVE_CLS_PROP_NOVAR(ComputerWindow, timeLastEvent),
+	NATIVE_CLS_PROP_NOVAR(ComputerWindow, timeNextEvent),
+	NATIVE_CLS_PROP_NOVAR(ComputerWindow, typingSound),
+};
+
+NativeClassProperty NativeProps_EditWindow[] =
+{
+	NATIVE_CLS_PROP_NOVAR(EditWindow, bCursorShowing),
+	NATIVE_CLS_PROP_NOVAR(EditWindow, bDragging),
+	NATIVE_CLS_PROP_NOVAR(EditWindow, bEditable),
+	NATIVE_CLS_PROP_NOVAR(EditWindow, bSelectWords),
+	NATIVE_CLS_PROP_NOVAR(EditWindow, bSingleLine),
+	NATIVE_CLS_PROP_NOVAR(EditWindow, bUppercaseOnly),
+	NATIVE_CLS_PROP_NOVAR(EditWindow, blinkDelay),
+	NATIVE_CLS_PROP_NOVAR(EditWindow, blinkPeriod),
+	NATIVE_CLS_PROP_NOVAR(EditWindow, blinkStart),
+	NATIVE_CLS_PROP_NOVAR(EditWindow, bufferList),
+	NATIVE_CLS_PROP_NOVAR(EditWindow, currentUndo),
+	NATIVE_CLS_PROP_NOVAR(EditWindow, deleteSound),
+	NATIVE_CLS_PROP_NOVAR(EditWindow, dragDelay),
+	NATIVE_CLS_PROP_NOVAR(EditWindow, editCursor),
+	NATIVE_CLS_PROP_NOVAR(EditWindow, editCursorColor),
+	NATIVE_CLS_PROP_NOVAR(EditWindow, editCursorShadow),
+	NATIVE_CLS_PROP_NOVAR(EditWindow, enterSound),
+	NATIVE_CLS_PROP_NOVAR(EditWindow, insertColor),
+	NATIVE_CLS_PROP_NOVAR(EditWindow, insertHeight),
+	NATIVE_CLS_PROP_NOVAR(EditWindow, insertHookPos),
+	NATIVE_CLS_PROP_NOVAR(EditWindow, insertPos),
+	NATIVE_CLS_PROP_NOVAR(EditWindow, insertPrefHeight),
+	NATIVE_CLS_PROP_NOVAR(EditWindow, insertPrefWidth),
+	NATIVE_CLS_PROP_NOVAR(EditWindow, insertPreferredCol),
+	NATIVE_CLS_PROP_NOVAR(EditWindow, insertTexture),
+	NATIVE_CLS_PROP_NOVAR(EditWindow, insertType),
+	NATIVE_CLS_PROP_NOVAR(EditWindow, insertWidth),
+	NATIVE_CLS_PROP_NOVAR(EditWindow, insertX),
+	NATIVE_CLS_PROP_NOVAR(EditWindow, insertY),
+	NATIVE_CLS_PROP_NOVAR(EditWindow, inverseColor),
+	NATIVE_CLS_PROP_NOVAR(EditWindow, lastConfigHeight),
+	NATIVE_CLS_PROP_NOVAR(EditWindow, lastConfigWidth),
+	NATIVE_CLS_PROP_NOVAR(EditWindow, maxSize),
+	NATIVE_CLS_PROP_NOVAR(EditWindow, maxUndos),
+	NATIVE_CLS_PROP_NOVAR(EditWindow, moveSound),
+	NATIVE_CLS_PROP_NOVAR(EditWindow, selectColor),
+	NATIVE_CLS_PROP_NOVAR(EditWindow, selectEnd),
+	NATIVE_CLS_PROP_NOVAR(EditWindow, selectEndRow),
+	NATIVE_CLS_PROP_NOVAR(EditWindow, selectEndX),
+	NATIVE_CLS_PROP_NOVAR(EditWindow, selectStart),
+	NATIVE_CLS_PROP_NOVAR(EditWindow, selectStartRow),
+	NATIVE_CLS_PROP_NOVAR(EditWindow, selectStartX),
+	NATIVE_CLS_PROP_NOVAR(EditWindow, selectTexture),
+	NATIVE_CLS_PROP_NOVAR(EditWindow, showAreaHeight),
+	NATIVE_CLS_PROP_NOVAR(EditWindow, showAreaWidth),
+	NATIVE_CLS_PROP_NOVAR(EditWindow, showAreaX),
+	NATIVE_CLS_PROP_NOVAR(EditWindow, showAreaY),
+	NATIVE_CLS_PROP_NOVAR(EditWindow, typeSound),
+	NATIVE_CLS_PROP_NOVAR(EditWindow, unchangedUndo),
+};
+
+NativeClassProperty NativeProps_ExtString[] =
+{
+	NATIVE_CLS_PROP_NOVAR(ExtString, Text),
+	NATIVE_CLS_PROP_NOVAR(ExtString, speechPage),
+};
+
+NativeClassProperty NativeProps_FlagBase[] =
+{
+	NATIVE_CLS_PROP_NOVAR(FlagBase, defaultFlagExpiration),
+	NATIVE_CLS_PROP_NOVAR(FlagBase, hashTable),
+};
+
+NativeClassProperty NativeProps_GC[] =
+{
+	NATIVE_CLS_PROP_NOVAR(GC, Canvas),
+	NATIVE_CLS_PROP_NOVAR(GC, HAlign),
+	NATIVE_CLS_PROP_NOVAR(GC, PolyFlags),
+	NATIVE_CLS_PROP_NOVAR(GC, Style),
+	NATIVE_CLS_PROP_NOVAR(GC, TextColor),
+	NATIVE_CLS_PROP_NOVAR(GC, VAlign),
+	NATIVE_CLS_PROP_NOVAR(GC, bDrawEnabled),
+	NATIVE_CLS_PROP_NOVAR(GC, bFree),
+	NATIVE_CLS_PROP_NOVAR(GC, bMasked),
+	NATIVE_CLS_PROP_NOVAR(GC, bModulated),
+	NATIVE_CLS_PROP_NOVAR(GC, bParseMetachars),
+	NATIVE_CLS_PROP_NOVAR(GC, bSmoothed),
+	NATIVE_CLS_PROP_NOVAR(GC, bTextTranslucent),
+	NATIVE_CLS_PROP_NOVAR(GC, bTranslucent),
+	NATIVE_CLS_PROP_NOVAR(GC, bWordWrap),
+	NATIVE_CLS_PROP_NOVAR(GC, baselineOffset),
+	NATIVE_CLS_PROP_NOVAR(GC, boldFont),
+	NATIVE_CLS_PROP_NOVAR(GC, gcClipRect),
+	NATIVE_CLS_PROP_NOVAR(GC, gcCount),
+	NATIVE_CLS_PROP_NOVAR(GC, gcFree),
+	NATIVE_CLS_PROP_NOVAR(GC, gcOwner),
+	NATIVE_CLS_PROP_NOVAR(GC, gcStack),
+	NATIVE_CLS_PROP_NOVAR(GC, hMultiplier),
+	NATIVE_CLS_PROP_NOVAR(GC, normalFont),
+	NATIVE_CLS_PROP_NOVAR(GC, textPlane),
+	NATIVE_CLS_PROP_NOVAR(GC, textPolyFlags),
+	NATIVE_CLS_PROP_NOVAR(GC, textVSpacing),
+	NATIVE_CLS_PROP_NOVAR(GC, tileColor),
+	NATIVE_CLS_PROP_NOVAR(GC, tilePlane),
+	NATIVE_CLS_PROP_NOVAR(GC, underlineHeight),
+	NATIVE_CLS_PROP_NOVAR(GC, underlineTexture),
+	NATIVE_CLS_PROP_NOVAR(GC, vMultiplier),
+};
+
+NativeClassProperty NativeProps_LargeTextWindow[] =
+{
+	NATIVE_CLS_PROP_NOVAR(LargeTextWindow, lineHeight),
+	NATIVE_CLS_PROP_NOVAR(LargeTextWindow, queryRowData),
+	NATIVE_CLS_PROP_NOVAR(LargeTextWindow, queryTextParams),
+	NATIVE_CLS_PROP_NOVAR(LargeTextWindow, rowData),
+	NATIVE_CLS_PROP_NOVAR(LargeTextWindow, tempRowData),
+	NATIVE_CLS_PROP_NOVAR(LargeTextWindow, textParams),
+	NATIVE_CLS_PROP_NOVAR(LargeTextWindow, vSpace),
+};
+
+NativeClassProperty NativeProps_ListWindow[] =
+{
+	NATIVE_CLS_PROP_NOVAR(ListWindow, ActivateSound),
+	NATIVE_CLS_PROP_NOVAR(ListWindow, Delimiter),
+	NATIVE_CLS_PROP_NOVAR(ListWindow, anchorLine),
+	NATIVE_CLS_PROP_NOVAR(ListWindow, bAutoExpandColumns),
+	NATIVE_CLS_PROP_NOVAR(ListWindow, bAutoSort),
+	NATIVE_CLS_PROP_NOVAR(ListWindow, bDragging),
+	NATIVE_CLS_PROP_NOVAR(ListWindow, bHotKeys),
+	NATIVE_CLS_PROP_NOVAR(ListWindow, bMultiSelect),
+	NATIVE_CLS_PROP_NOVAR(ListWindow, colMargin),
+	NATIVE_CLS_PROP_NOVAR(ListWindow, cols),
+	NATIVE_CLS_PROP_NOVAR(ListWindow, focusColor),
+	NATIVE_CLS_PROP_NOVAR(ListWindow, focusLine),
+	NATIVE_CLS_PROP_NOVAR(ListWindow, focusTexture),
+	NATIVE_CLS_PROP_NOVAR(ListWindow, focusThickness),
+	NATIVE_CLS_PROP_NOVAR(ListWindow, highlightColor),
+	NATIVE_CLS_PROP_NOVAR(ListWindow, highlightTexture),
+	NATIVE_CLS_PROP_NOVAR(ListWindow, hotKeyCol),
+	NATIVE_CLS_PROP_NOVAR(ListWindow, hotKeyString),
+	NATIVE_CLS_PROP_NOVAR(ListWindow, hotKeyTimer),
+	NATIVE_CLS_PROP_NOVAR(ListWindow, inverseColor),
+	NATIVE_CLS_PROP_NOVAR(ListWindow, lastIndex),
+	NATIVE_CLS_PROP_NOVAR(ListWindow, lineSize),
+	NATIVE_CLS_PROP_NOVAR(ListWindow, moveSound),
+	NATIVE_CLS_PROP_NOVAR(ListWindow, numSelected),
+	NATIVE_CLS_PROP_NOVAR(ListWindow, remainingDelay),
+	NATIVE_CLS_PROP_NOVAR(ListWindow, rowMargin),
+	NATIVE_CLS_PROP_NOVAR(ListWindow, rows),
+};
+
+NativeClassProperty NativeProps_ModalWindow[] =
+{
+	NATIVE_CLS_PROP_NOVAR(ModalWindow, acceleratorTable),
+	NATIVE_CLS_PROP_NOVAR(ModalWindow, bDirtyAccelerators),
+	NATIVE_CLS_PROP_NOVAR(ModalWindow, focusMode),
+	NATIVE_CLS_PROP_NOVAR(ModalWindow, preferredFocus),
+	NATIVE_CLS_PROP_NOVAR(ModalWindow, tabGroupWindowList),
+};
+
+NativeClassProperty NativeProps_PlayerPawnExt[] =
+{
+	NATIVE_CLS_PROP_NOVAR(PlayerPawnExt, FlagBase),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawnExt, RootWindow),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawnExt, actorCount),
+	NATIVE_CLS_PROP_NOVAR(PlayerPawnExt, actorList),
+};
+
+NativeClassProperty NativeProps_RadioBoxWindow[] =
+{
+	NATIVE_CLS_PROP_NOVAR(RadioBoxWindow, bOneCheck),
+	NATIVE_CLS_PROP_NOVAR(RadioBoxWindow, currentSelection),
+	NATIVE_CLS_PROP_NOVAR(RadioBoxWindow, toggleButtons),
+};
+
+NativeClassProperty NativeProps_RootWindow[] =
+{
+	NATIVE_CLS_PROP_NOVAR(RootWindow, DefaultMoveCursor),
+	NATIVE_CLS_PROP_NOVAR(RootWindow, FocusWindow),
+	NATIVE_CLS_PROP_NOVAR(RootWindow, MouseX),
+	NATIVE_CLS_PROP_NOVAR(RootWindow, MouseY),
+	NATIVE_CLS_PROP_NOVAR(RootWindow, TickCycles),
+	NATIVE_CLS_PROP_NOVAR(RootWindow, bClipRender),
+	NATIVE_CLS_PROP_NOVAR(RootWindow, bCursorVisible),
+	NATIVE_CLS_PROP_NOVAR(RootWindow, bMouseButtonLocked),
+	NATIVE_CLS_PROP_NOVAR(RootWindow, bMouseMoveLocked),
+	NATIVE_CLS_PROP_NOVAR(RootWindow, bMouseMoved),
+	NATIVE_CLS_PROP_NOVAR(RootWindow, bPositionalSound),
+	NATIVE_CLS_PROP_NOVAR(RootWindow, bRender),
+	NATIVE_CLS_PROP_NOVAR(RootWindow, bShowFrames),
+	NATIVE_CLS_PROP_NOVAR(RootWindow, bShowStats),
+	NATIVE_CLS_PROP_NOVAR(RootWindow, bStretchRawBackground),
+	NATIVE_CLS_PROP_NOVAR(RootWindow, clickCount),
+	NATIVE_CLS_PROP_NOVAR(RootWindow, debugTexture),
+	NATIVE_CLS_PROP_NOVAR(RootWindow, defaultEditCursor),
+	NATIVE_CLS_PROP_NOVAR(RootWindow, defaultHorizontalMoveCursor),
+	NATIVE_CLS_PROP_NOVAR(RootWindow, defaultTopLeftMoveCursor),
+	NATIVE_CLS_PROP_NOVAR(RootWindow, defaultTopRightMoveCursor),
+	NATIVE_CLS_PROP_NOVAR(RootWindow, defaultVerticalMoveCursor),
+	NATIVE_CLS_PROP_NOVAR(RootWindow, firstButtonMouseX),
+	NATIVE_CLS_PROP_NOVAR(RootWindow, firstButtonMouseY),
+	NATIVE_CLS_PROP_NOVAR(RootWindow, frameTimer),
+	NATIVE_CLS_PROP_NOVAR(RootWindow, grabbedWindow),
+	NATIVE_CLS_PROP_NOVAR(RootWindow, hMultiplier),
+	NATIVE_CLS_PROP_NOVAR(RootWindow, handleKeyboardRef),
+	NATIVE_CLS_PROP_NOVAR(RootWindow, handleMouseRef),
+	NATIVE_CLS_PROP_NOVAR(RootWindow, initCount),
+	NATIVE_CLS_PROP_NOVAR(RootWindow, keyDownMap),
+	NATIVE_CLS_PROP_NOVAR(RootWindow, lastButtonPress),
+	NATIVE_CLS_PROP_NOVAR(RootWindow, lastButtonType),
+	NATIVE_CLS_PROP_NOVAR(RootWindow, lastButtonWindow),
+	NATIVE_CLS_PROP_NOVAR(RootWindow, lastMouseWindow),
+	NATIVE_CLS_PROP_NOVAR(RootWindow, maxMouseDist),
+	NATIVE_CLS_PROP_NOVAR(RootWindow, multiClickTimeout),
+	NATIVE_CLS_PROP_NOVAR(RootWindow, nextRootWindow),
+	NATIVE_CLS_PROP_NOVAR(RootWindow, paintCycles),
+	NATIVE_CLS_PROP_NOVAR(RootWindow, parentPawn),
+	NATIVE_CLS_PROP_NOVAR(RootWindow, prevMouseX),
+	NATIVE_CLS_PROP_NOVAR(RootWindow, prevMouseY),
+	NATIVE_CLS_PROP_NOVAR(RootWindow, rawBackground),
+	NATIVE_CLS_PROP_NOVAR(RootWindow, rawBackgroundHeight),
+	NATIVE_CLS_PROP_NOVAR(RootWindow, rawBackgroundWidth),
+	NATIVE_CLS_PROP_NOVAR(RootWindow, rawColor),
+	NATIVE_CLS_PROP_NOVAR(RootWindow, renderHeight),
+	NATIVE_CLS_PROP_NOVAR(RootWindow, renderWidth),
+	NATIVE_CLS_PROP_NOVAR(RootWindow, renderX),
+	NATIVE_CLS_PROP_NOVAR(RootWindow, renderY),
+	NATIVE_CLS_PROP_NOVAR(RootWindow, rootFrame),
+	NATIVE_CLS_PROP_NOVAR(RootWindow, snapshotHeight),
+	NATIVE_CLS_PROP_NOVAR(RootWindow, snapshotWidth),
+	NATIVE_CLS_PROP_NOVAR(RootWindow, vMultiplier),
+};
+
+NativeClassProperty NativeProps_ScaleManagerWindow[] =
+{
+	NATIVE_CLS_PROP_NOVAR(ScaleManagerWindow, Scale),
+	NATIVE_CLS_PROP_NOVAR(ScaleManagerWindow, Spacing),
+	NATIVE_CLS_PROP_NOVAR(ScaleManagerWindow, bStretchScaleField),
+	NATIVE_CLS_PROP_NOVAR(ScaleManagerWindow, bStretchValueField),
+	NATIVE_CLS_PROP_NOVAR(ScaleManagerWindow, childHAlign),
+	NATIVE_CLS_PROP_NOVAR(ScaleManagerWindow, childVAlign),
+	NATIVE_CLS_PROP_NOVAR(ScaleManagerWindow, decButton),
+	NATIVE_CLS_PROP_NOVAR(ScaleManagerWindow, incButton),
+	NATIVE_CLS_PROP_NOVAR(ScaleManagerWindow, marginHeight),
+	NATIVE_CLS_PROP_NOVAR(ScaleManagerWindow, marginWidth),
+	NATIVE_CLS_PROP_NOVAR(ScaleManagerWindow, orientation),
+	NATIVE_CLS_PROP_NOVAR(ScaleManagerWindow, valueField),
+};
+
+NativeClassProperty NativeProps_ScaleWindow[] =
+{
+	NATIVE_CLS_PROP_NOVAR(ScaleWindow, RemainingTime),
+	NATIVE_CLS_PROP_NOVAR(ScaleWindow, ThumbHeight),
+	NATIVE_CLS_PROP_NOVAR(ScaleWindow, ThumbWidth),
+	NATIVE_CLS_PROP_NOVAR(ScaleWindow, absEndScale),
+	NATIVE_CLS_PROP_NOVAR(ScaleWindow, absStartScale),
+	NATIVE_CLS_PROP_NOVAR(ScaleWindow, bDraggingThumb),
+	NATIVE_CLS_PROP_NOVAR(ScaleWindow, bDrawEndTicks),
+	NATIVE_CLS_PROP_NOVAR(ScaleWindow, bRepeatScaleTexture),
+	NATIVE_CLS_PROP_NOVAR(ScaleWindow, bRepeatThumbTexture),
+	NATIVE_CLS_PROP_NOVAR(ScaleWindow, bSpanThumb),
+	NATIVE_CLS_PROP_NOVAR(ScaleWindow, bStretchScale),
+	NATIVE_CLS_PROP_NOVAR(ScaleWindow, borderPattern),
+	NATIVE_CLS_PROP_NOVAR(ScaleWindow, clickSound),
+	NATIVE_CLS_PROP_NOVAR(ScaleWindow, currentPos),
+	NATIVE_CLS_PROP_NOVAR(ScaleWindow, dragSound),
+	NATIVE_CLS_PROP_NOVAR(ScaleWindow, endOffset),
+	NATIVE_CLS_PROP_NOVAR(ScaleWindow, enumStrings),
+	NATIVE_CLS_PROP_NOVAR(ScaleWindow, fromValue),
+	NATIVE_CLS_PROP_NOVAR(ScaleWindow, initialDelay),
+	NATIVE_CLS_PROP_NOVAR(ScaleWindow, initialPos),
+	NATIVE_CLS_PROP_NOVAR(ScaleWindow, marginHeight),
+	NATIVE_CLS_PROP_NOVAR(ScaleWindow, marginWidth),
+	NATIVE_CLS_PROP_NOVAR(ScaleWindow, mousePos),
+	NATIVE_CLS_PROP_NOVAR(ScaleWindow, numPositions),
+	NATIVE_CLS_PROP_NOVAR(ScaleWindow, orientation),
+	NATIVE_CLS_PROP_NOVAR(ScaleWindow, postCapH),
+	NATIVE_CLS_PROP_NOVAR(ScaleWindow, postCapHeight),
+	NATIVE_CLS_PROP_NOVAR(ScaleWindow, postCapTexture),
+	NATIVE_CLS_PROP_NOVAR(ScaleWindow, postCapW),
+	NATIVE_CLS_PROP_NOVAR(ScaleWindow, postCapWidth),
+	NATIVE_CLS_PROP_NOVAR(ScaleWindow, postCapXOff),
+	NATIVE_CLS_PROP_NOVAR(ScaleWindow, postCapYOff),
+	NATIVE_CLS_PROP_NOVAR(ScaleWindow, preCapH),
+	NATIVE_CLS_PROP_NOVAR(ScaleWindow, preCapHeight),
+	NATIVE_CLS_PROP_NOVAR(ScaleWindow, preCapTexture),
+	NATIVE_CLS_PROP_NOVAR(ScaleWindow, preCapW),
+	NATIVE_CLS_PROP_NOVAR(ScaleWindow, preCapWidth),
+	NATIVE_CLS_PROP_NOVAR(ScaleWindow, preCapXOff),
+	NATIVE_CLS_PROP_NOVAR(ScaleWindow, preCapYOff),
+	NATIVE_CLS_PROP_NOVAR(ScaleWindow, repeatDir),
+	NATIVE_CLS_PROP_NOVAR(ScaleWindow, repeatRate),
+	NATIVE_CLS_PROP_NOVAR(ScaleWindow, scaleBorderColor),
+	NATIVE_CLS_PROP_NOVAR(ScaleWindow, scaleBorderSize),
+	NATIVE_CLS_PROP_NOVAR(ScaleWindow, scaleColor),
+	NATIVE_CLS_PROP_NOVAR(ScaleWindow, scaleH),
+	NATIVE_CLS_PROP_NOVAR(ScaleWindow, scaleHeight),
+	NATIVE_CLS_PROP_NOVAR(ScaleWindow, scaleStyle),
+	NATIVE_CLS_PROP_NOVAR(ScaleWindow, scaleTexture),
+	NATIVE_CLS_PROP_NOVAR(ScaleWindow, scaleW),
+	NATIVE_CLS_PROP_NOVAR(ScaleWindow, scaleWidth),
+	NATIVE_CLS_PROP_NOVAR(ScaleWindow, scaleX),
+	NATIVE_CLS_PROP_NOVAR(ScaleWindow, scaleY),
+	NATIVE_CLS_PROP_NOVAR(ScaleWindow, setSound),
+	NATIVE_CLS_PROP_NOVAR(ScaleWindow, spanRange),
+	NATIVE_CLS_PROP_NOVAR(ScaleWindow, startOffset),
+	NATIVE_CLS_PROP_NOVAR(ScaleWindow, thumbBorderColor),
+	NATIVE_CLS_PROP_NOVAR(ScaleWindow, thumbBorderSize),
+	NATIVE_CLS_PROP_NOVAR(ScaleWindow, thumbColor),
+	NATIVE_CLS_PROP_NOVAR(ScaleWindow, thumbH),
+	NATIVE_CLS_PROP_NOVAR(ScaleWindow, thumbStep),
+	NATIVE_CLS_PROP_NOVAR(ScaleWindow, thumbStyle),
+	NATIVE_CLS_PROP_NOVAR(ScaleWindow, thumbTexture),
+	NATIVE_CLS_PROP_NOVAR(ScaleWindow, thumbW),
+	NATIVE_CLS_PROP_NOVAR(ScaleWindow, thumbX),
+	NATIVE_CLS_PROP_NOVAR(ScaleWindow, thumbY),
+	NATIVE_CLS_PROP_NOVAR(ScaleWindow, tickColor),
+	NATIVE_CLS_PROP_NOVAR(ScaleWindow, tickH),
+	NATIVE_CLS_PROP_NOVAR(ScaleWindow, tickHeight),
+	NATIVE_CLS_PROP_NOVAR(ScaleWindow, tickStyle),
+	NATIVE_CLS_PROP_NOVAR(ScaleWindow, tickTexture),
+	NATIVE_CLS_PROP_NOVAR(ScaleWindow, tickW),
+	NATIVE_CLS_PROP_NOVAR(ScaleWindow, tickWidth),
+	NATIVE_CLS_PROP_NOVAR(ScaleWindow, tickX),
+	NATIVE_CLS_PROP_NOVAR(ScaleWindow, tickY),
+	NATIVE_CLS_PROP_NOVAR(ScaleWindow, toValue),
+	NATIVE_CLS_PROP_NOVAR(ScaleWindow, valueFmt),
+};
+
+NativeClassProperty NativeProps_ScrollAreaWindow[] =
+{
+	NATIVE_CLS_PROP_NOVAR(ScrollAreaWindow, ClipWindow),
+	NATIVE_CLS_PROP_NOVAR(ScrollAreaWindow, DownButton),
+	NATIVE_CLS_PROP_NOVAR(ScrollAreaWindow, LeftButton),
+	NATIVE_CLS_PROP_NOVAR(ScrollAreaWindow, RightButton),
+	NATIVE_CLS_PROP_NOVAR(ScrollAreaWindow, UpButton),
+	NATIVE_CLS_PROP_NOVAR(ScrollAreaWindow, bHLastShow),
+	NATIVE_CLS_PROP_NOVAR(ScrollAreaWindow, bHideScrollbars),
+	NATIVE_CLS_PROP_NOVAR(ScrollAreaWindow, bVLastShow),
+	NATIVE_CLS_PROP_NOVAR(ScrollAreaWindow, hScale),
+	NATIVE_CLS_PROP_NOVAR(ScrollAreaWindow, hScaleMgr),
+	NATIVE_CLS_PROP_NOVAR(ScrollAreaWindow, marginHeight),
+	NATIVE_CLS_PROP_NOVAR(ScrollAreaWindow, marginWidth),
+	NATIVE_CLS_PROP_NOVAR(ScrollAreaWindow, scrollbarDistance),
+	NATIVE_CLS_PROP_NOVAR(ScrollAreaWindow, vScale),
+	NATIVE_CLS_PROP_NOVAR(ScrollAreaWindow, vScaleMgr),
+};
+
+NativeClassProperty NativeProps_TextLogWindow[] =
+{
+	NATIVE_CLS_PROP_NOVAR(TextLogWindow, Lines),
+	NATIVE_CLS_PROP_NOVAR(TextLogWindow, bPaused),
+	NATIVE_CLS_PROP_NOVAR(TextLogWindow, bTooTall),
+	NATIVE_CLS_PROP_NOVAR(TextLogWindow, textTimeout),
+};
+
+NativeClassProperty NativeProps_TextWindow[] =
+{
+	NATIVE_CLS_PROP_NOVAR(TextWindow, HAlign),
+	NATIVE_CLS_PROP_NOVAR(TextWindow, MaxLines),
+	NATIVE_CLS_PROP_NOVAR(TextWindow, MinWidth),
+	NATIVE_CLS_PROP_NOVAR(TextWindow, Text),
+	NATIVE_CLS_PROP_NOVAR(TextWindow, VAlign),
+	NATIVE_CLS_PROP_NOVAR(TextWindow, bTextIsAccelerator),
+	NATIVE_CLS_PROP_NOVAR(TextWindow, bWordWrap),
+	NATIVE_CLS_PROP_NOVAR(TextWindow, hMargin),
+	NATIVE_CLS_PROP_NOVAR(TextWindow, minLines),
+	NATIVE_CLS_PROP_NOVAR(TextWindow, vMargin),
+};
+
+NativeClassProperty NativeProps_TileWindow[] =
+{
+	NATIVE_CLS_PROP_NOVAR(TileWindow, bEqualHeight),
+	NATIVE_CLS_PROP_NOVAR(TileWindow, bEqualWidth),
+	NATIVE_CLS_PROP_NOVAR(TileWindow, bFillParent),
+	NATIVE_CLS_PROP_NOVAR(TileWindow, bWrap),
+	NATIVE_CLS_PROP_NOVAR(TileWindow, hChildAlign),
+	NATIVE_CLS_PROP_NOVAR(TileWindow, hDirection),
+	NATIVE_CLS_PROP_NOVAR(TileWindow, hMargin),
+	NATIVE_CLS_PROP_NOVAR(TileWindow, majorSpacing),
+	NATIVE_CLS_PROP_NOVAR(TileWindow, minorSpacing),
+	NATIVE_CLS_PROP_NOVAR(TileWindow, orientation),
+	NATIVE_CLS_PROP_NOVAR(TileWindow, rowArray),
+	NATIVE_CLS_PROP_NOVAR(TileWindow, vChildAlign),
+	NATIVE_CLS_PROP_NOVAR(TileWindow, vDirection),
+	NATIVE_CLS_PROP_NOVAR(TileWindow, vMargin),
+};
+
+NativeClassProperty NativeProps_ToggleWindow[] =
+{
+	NATIVE_CLS_PROP_NOVAR(ToggleWindow, disableSound),
+	NATIVE_CLS_PROP_NOVAR(ToggleWindow, enableSound),
+};
+
+NativeClassProperty NativeProps_ViewportWindow[] =
+{
+	NATIVE_CLS_PROP_NOVAR(ViewportWindow, DefaultColor),
+	NATIVE_CLS_PROP_NOVAR(ViewportWindow, DefaultTexture),
+	NATIVE_CLS_PROP_NOVAR(ViewportWindow, FOV),
+	NATIVE_CLS_PROP_NOVAR(ViewportWindow, Location),
+	NATIVE_CLS_PROP_NOVAR(ViewportWindow, Rotation),
+	NATIVE_CLS_PROP_NOVAR(ViewportWindow, bClearZ),
+	NATIVE_CLS_PROP_NOVAR(ViewportWindow, bEnableViewport),
+	NATIVE_CLS_PROP_NOVAR(ViewportWindow, bOriginActorDestroyed),
+	NATIVE_CLS_PROP_NOVAR(ViewportWindow, bShowActor),
+	NATIVE_CLS_PROP_NOVAR(ViewportWindow, bShowWeapons),
+	NATIVE_CLS_PROP_NOVAR(ViewportWindow, bUseEyeHeight),
+	NATIVE_CLS_PROP_NOVAR(ViewportWindow, bUseViewRotation),
+	NATIVE_CLS_PROP_NOVAR(ViewportWindow, bWatchEyeHeight),
+	NATIVE_CLS_PROP_NOVAR(ViewportWindow, lastLocation),
+	NATIVE_CLS_PROP_NOVAR(ViewportWindow, lastRotation),
+	NATIVE_CLS_PROP_NOVAR(ViewportWindow, originActor),
+	NATIVE_CLS_PROP_NOVAR(ViewportWindow, relLocation),
+	NATIVE_CLS_PROP_NOVAR(ViewportWindow, relRotation),
+	NATIVE_CLS_PROP_NOVAR(ViewportWindow, viewportFrame),
+	NATIVE_CLS_PROP_NOVAR(ViewportWindow, watchActor),
+};
+
+NativeClassProperty NativeProps_Window[] =
+{
+	NATIVE_CLS_PROP_NOVAR(Window, Background),
+	NATIVE_CLS_PROP_NOVAR(Window, Height),
+	NATIVE_CLS_PROP_NOVAR(Window, SoundVolume),
+	NATIVE_CLS_PROP_NOVAR(Window, TextColor),
+	NATIVE_CLS_PROP_NOVAR(Window, Width),
+	NATIVE_CLS_PROP_NOVAR(Window, X),
+	NATIVE_CLS_PROP_NOVAR(Window, Y),
+	NATIVE_CLS_PROP_NOVAR(Window, acceleratorKey),
+	NATIVE_CLS_PROP_NOVAR(Window, att),
+	NATIVE_CLS_PROP_NOVAR(Window, bBeingDestroyed),
+	NATIVE_CLS_PROP_NOVAR(Window, bConfigured),
+	NATIVE_CLS_PROP_NOVAR(Window, bDrawRawBackground),
+	NATIVE_CLS_PROP_NOVAR(Window, bIsInitialized),
+	NATIVE_CLS_PROP_NOVAR(Window, bIsSelectable),
+	NATIVE_CLS_PROP_NOVAR(Window, bIsSensitive),
+	NATIVE_CLS_PROP_NOVAR(Window, bIsVisible),
+	NATIVE_CLS_PROP_NOVAR(Window, bLastHeightSpecified),
+	NATIVE_CLS_PROP_NOVAR(Window, bLastWidthSpecified),
+	NATIVE_CLS_PROP_NOVAR(Window, bNeedsQuery),
+	NATIVE_CLS_PROP_NOVAR(Window, bNeedsReconfigure),
+	NATIVE_CLS_PROP_NOVAR(Window, bSmoothBackground),
+	NATIVE_CLS_PROP_NOVAR(Window, bSpecialText),
+	NATIVE_CLS_PROP_NOVAR(Window, bStretchBackground),
+	NATIVE_CLS_PROP_NOVAR(Window, bTextTranslucent),
+	NATIVE_CLS_PROP_NOVAR(Window, bTickEnabled),
+	NATIVE_CLS_PROP_NOVAR(Window, backgroundStyle),
+	NATIVE_CLS_PROP_NOVAR(Window, boldFont),
+	NATIVE_CLS_PROP_NOVAR(Window, clientObject),
+	NATIVE_CLS_PROP_NOVAR(Window, colMajorIndex),
+	NATIVE_CLS_PROP_NOVAR(Window, defaultCursor),
+	NATIVE_CLS_PROP_NOVAR(Window, defaultCursorColor),
+	NATIVE_CLS_PROP_NOVAR(Window, defaultCursorShadow),
+	NATIVE_CLS_PROP_NOVAR(Window, defaultHotX),
+	NATIVE_CLS_PROP_NOVAR(Window, defaultHotY),
+	NATIVE_CLS_PROP_NOVAR(Window, firstChild),
+	NATIVE_CLS_PROP_NOVAR(Window, firstTimer),
+	NATIVE_CLS_PROP_NOVAR(Window, focusSound),
+	NATIVE_CLS_PROP_NOVAR(Window, freeTimer),
+	NATIVE_CLS_PROP_NOVAR(Window, gGc),
+	NATIVE_CLS_PROP_NOVAR(Window, hMargin0),
+	NATIVE_CLS_PROP_NOVAR(Window, hMargin1),
+	NATIVE_CLS_PROP_NOVAR(Window, hardcodedHeight),
+	NATIVE_CLS_PROP_NOVAR(Window, hardcodedWidth),
+	NATIVE_CLS_PROP_NOVAR(Window, holdHeight),
+	NATIVE_CLS_PROP_NOVAR(Window, holdWidth),
+	NATIVE_CLS_PROP_NOVAR(Window, holdX),
+	NATIVE_CLS_PROP_NOVAR(Window, holdY),
+	NATIVE_CLS_PROP_NOVAR(Window, invisibleSound),
+	NATIVE_CLS_PROP_NOVAR(Window, lastChild),
+	NATIVE_CLS_PROP_NOVAR(Window, lastQueryHeight),
+	NATIVE_CLS_PROP_NOVAR(Window, lastQueryWidth),
+	NATIVE_CLS_PROP_NOVAR(Window, lastSpecifiedHeight),
+	NATIVE_CLS_PROP_NOVAR(Window, lastSpecifiedWidth),
+	NATIVE_CLS_PROP_NOVAR(Window, lockCount),
+	NATIVE_CLS_PROP_NOVAR(Window, maxClicks),
+	NATIVE_CLS_PROP_NOVAR(Window, nextSibling),
+	NATIVE_CLS_PROP_NOVAR(Window, normalFont),
+	NATIVE_CLS_PROP_NOVAR(Window, parentOwner),
+	NATIVE_CLS_PROP_NOVAR(Window, prevSibling),
+	NATIVE_CLS_PROP_NOVAR(Window, rowMajorIndex),
+	NATIVE_CLS_PROP_NOVAR(Window, textPlane),
+	NATIVE_CLS_PROP_NOVAR(Window, textVSpacing),
+	NATIVE_CLS_PROP_NOVAR(Window, tileColor),
+	NATIVE_CLS_PROP_NOVAR(Window, tilePlane),
+	NATIVE_CLS_PROP_NOVAR(Window, unfocusSound),
+	NATIVE_CLS_PROP_NOVAR(Window, vMargin0),
+	NATIVE_CLS_PROP_NOVAR(Window, vMargin1),
+	NATIVE_CLS_PROP_NOVAR(Window, visibleSound),
+	NATIVE_CLS_PROP_NOVAR(Window, wGc),
+	NATIVE_CLS_PROP_NOVAR(Window, winClipRect),
+	NATIVE_CLS_PROP_NOVAR(Window, winHAlign),
+	NATIVE_CLS_PROP_NOVAR(Window, winParent),
+	NATIVE_CLS_PROP_NOVAR(Window, winVAlign),
+	NATIVE_CLS_PROP_NOVAR(Window, windowType),
+};
+
+NativeClassProperty NativeProps_ConAudioList[] =
+{
+	NATIVE_CLS_PROP_NOVAR(ConAudioList, ConAudioList),
+	NATIVE_CLS_PROP_NOVAR(ConAudioList, audioCount),
+};
+
+NativeClassProperty NativeProps_ConCamera[] =
+{
+	NATIVE_CLS_PROP_NOVAR(ConCamera, Rotation),
+	NATIVE_CLS_PROP_NOVAR(ConCamera, bCameraLocationSaved),
+	NATIVE_CLS_PROP_NOVAR(ConCamera, bDebug),
+	NATIVE_CLS_PROP_NOVAR(ConCamera, bInteractiveCamera),
+	NATIVE_CLS_PROP_NOVAR(ConCamera, bUsingFallback),
+	NATIVE_CLS_PROP_NOVAR(ConCamera, cameraActor),
+	NATIVE_CLS_PROP_NOVAR(ConCamera, cameraFallbackPositions),
+	NATIVE_CLS_PROP_NOVAR(ConCamera, cameraHeightPositions),
+	NATIVE_CLS_PROP_NOVAR(ConCamera, cameraMode),
+	NATIVE_CLS_PROP_NOVAR(ConCamera, cameraOffset),
+	NATIVE_CLS_PROP_NOVAR(ConCamera, cameraPosition),
+	NATIVE_CLS_PROP_NOVAR(ConCamera, cameraType),
+	NATIVE_CLS_PROP_NOVAR(ConCamera, centerModifier),
+	NATIVE_CLS_PROP_NOVAR(ConCamera, conLightSpeaker),
+	NATIVE_CLS_PROP_NOVAR(ConCamera, conLightSpeakingTo),
+	NATIVE_CLS_PROP_NOVAR(ConCamera, cosAngle),
+	NATIVE_CLS_PROP_NOVAR(ConCamera, currentFallback),
+	NATIVE_CLS_PROP_NOVAR(ConCamera, distanceMultiplier),
+	NATIVE_CLS_PROP_NOVAR(ConCamera, firstActor),
+	NATIVE_CLS_PROP_NOVAR(ConCamera, firstActorRotation),
+	NATIVE_CLS_PROP_NOVAR(ConCamera, heightFallbackTrigger),
+	NATIVE_CLS_PROP_NOVAR(ConCamera, heightModifier),
+	NATIVE_CLS_PROP_NOVAR(ConCamera, ignoreSetActors),
+	NATIVE_CLS_PROP_NOVAR(ConCamera, lastFirstActor),
+	NATIVE_CLS_PROP_NOVAR(ConCamera, lastLocation),
+	NATIVE_CLS_PROP_NOVAR(ConCamera, lastRotation),
+	NATIVE_CLS_PROP_NOVAR(ConCamera, lastSecondActor),
+	NATIVE_CLS_PROP_NOVAR(ConCamera, secondActor),
+	NATIVE_CLS_PROP_NOVAR(ConCamera, setActorCount),
+};
+
+NativeClassProperty NativeProps_ConChoice[] =
+{
+	NATIVE_CLS_PROP_NOVAR(ConChoice, bDisplayAsSpeech),
+	NATIVE_CLS_PROP_NOVAR(ConChoice, choiceLabel),
+	NATIVE_CLS_PROP_NOVAR(ConChoice, choiceText),
+	NATIVE_CLS_PROP_NOVAR(ConChoice, flagRef),
+	NATIVE_CLS_PROP_NOVAR(ConChoice, nextChoice),
+	NATIVE_CLS_PROP_NOVAR(ConChoice, skillLevelNeeded),
+	NATIVE_CLS_PROP_NOVAR(ConChoice, skillNeeded),
+	NATIVE_CLS_PROP_NOVAR(ConChoice, soundID),
+};
+
+NativeClassProperty NativeProps_ConEventAddCredits[] =
+{
+	NATIVE_CLS_PROP_NOVAR(ConEventAddCredits, creditsToAdd),
+};
+
+NativeClassProperty NativeProps_ConEventAddGoal[] =
+{
+	NATIVE_CLS_PROP_NOVAR(ConEventAddGoal, bGoalCompleted),
+	NATIVE_CLS_PROP_NOVAR(ConEventAddGoal, bPrimaryGoal),
+	NATIVE_CLS_PROP_NOVAR(ConEventAddGoal, goalName),
+	NATIVE_CLS_PROP_NOVAR(ConEventAddGoal, goalText),
+};
+
+NativeClassProperty NativeProps_ConEventAddNote[] =
+{
+	NATIVE_CLS_PROP_NOVAR(ConEventAddNote, bNoteAdded),
+	NATIVE_CLS_PROP_NOVAR(ConEventAddNote, noteText),
+};
+
+NativeClassProperty NativeProps_ConEventAddSkillPoints[] =
+{
+	NATIVE_CLS_PROP_NOVAR(ConEventAddSkillPoints, awardMessage),
+	NATIVE_CLS_PROP_NOVAR(ConEventAddSkillPoints, pointsToAdd),
+};
+
+NativeClassProperty NativeProps_ConEventAnimation[] =
+{
+	NATIVE_CLS_PROP_NOVAR(ConEventAnimation, Sequence),
+	NATIVE_CLS_PROP_NOVAR(ConEventAnimation, bFinishAnim),
+	NATIVE_CLS_PROP_NOVAR(ConEventAnimation, bLoopAnim),
+	NATIVE_CLS_PROP_NOVAR(ConEventAnimation, eventOwner),
+	NATIVE_CLS_PROP_NOVAR(ConEventAnimation, eventOwnerName),
+};
+
+NativeClassProperty NativeProps_ConEventCheckFlag[] =
+{
+	NATIVE_CLS_PROP_NOVAR(ConEventCheckFlag, flagRef),
+	NATIVE_CLS_PROP_NOVAR(ConEventCheckFlag, setLabel),
+};
+
+NativeClassProperty NativeProps_ConEventCheckObject[] =
+{
+	NATIVE_CLS_PROP_NOVAR(ConEventCheckObject, ObjectName),
+	NATIVE_CLS_PROP_NOVAR(ConEventCheckObject, checkObject),
+	NATIVE_CLS_PROP_NOVAR(ConEventCheckObject, failLabel),
+};
+
+NativeClassProperty NativeProps_ConEventCheckPersona[] =
+{
+	NATIVE_CLS_PROP_NOVAR(ConEventCheckPersona, Value),
+	NATIVE_CLS_PROP_NOVAR(ConEventCheckPersona, condition),
+	NATIVE_CLS_PROP_NOVAR(ConEventCheckPersona, jumpLabel),
+	NATIVE_CLS_PROP_NOVAR(ConEventCheckPersona, personaType),
+};
+
+NativeClassProperty NativeProps_ConEventChoice[] =
+{
+	NATIVE_CLS_PROP_NOVAR(ConEventChoice, ChoiceList),
+	NATIVE_CLS_PROP_NOVAR(ConEventChoice, bClearScreen),
+};
+
+NativeClassProperty NativeProps_ConEventComment[] =
+{
+	NATIVE_CLS_PROP_NOVAR(ConEventComment, commentText),
+};
+
+NativeClassProperty NativeProps_ConEventJump[] =
+{
+	NATIVE_CLS_PROP_NOVAR(ConEventJump, conID),
+	NATIVE_CLS_PROP_NOVAR(ConEventJump, jumpCon),
+	NATIVE_CLS_PROP_NOVAR(ConEventJump, jumpLabel),
+};
+
+NativeClassProperty NativeProps_ConEventMoveCamera[] =
+{
+	NATIVE_CLS_PROP_NOVAR(ConEventMoveCamera, Rotation),
+	NATIVE_CLS_PROP_NOVAR(ConEventMoveCamera, cameraActor),
+	NATIVE_CLS_PROP_NOVAR(ConEventMoveCamera, cameraActorName),
+	NATIVE_CLS_PROP_NOVAR(ConEventMoveCamera, cameraOffset),
+	NATIVE_CLS_PROP_NOVAR(ConEventMoveCamera, cameraPosition),
+	NATIVE_CLS_PROP_NOVAR(ConEventMoveCamera, cameraTransition),
+	NATIVE_CLS_PROP_NOVAR(ConEventMoveCamera, cameraType),
+	NATIVE_CLS_PROP_NOVAR(ConEventMoveCamera, centerModifier),
+	NATIVE_CLS_PROP_NOVAR(ConEventMoveCamera, distanceMultiplier),
+	NATIVE_CLS_PROP_NOVAR(ConEventMoveCamera, heightModifier),
+};
+
+NativeClassProperty NativeProps_ConEventSetFlag[] =
+{
+	NATIVE_CLS_PROP_NOVAR(ConEventSetFlag, flagRef),
+};
+
+NativeClassProperty NativeProps_ConEventSpeech[] =
+{
+	NATIVE_CLS_PROP_NOVAR(ConEventSpeech, ConSpeech),
+	NATIVE_CLS_PROP_NOVAR(ConEventSpeech, bBold),
+	NATIVE_CLS_PROP_NOVAR(ConEventSpeech, bContinued),
+	NATIVE_CLS_PROP_NOVAR(ConEventSpeech, speaker),
+	NATIVE_CLS_PROP_NOVAR(ConEventSpeech, speakerName),
+	NATIVE_CLS_PROP_NOVAR(ConEventSpeech, speakingTo),
+	NATIVE_CLS_PROP_NOVAR(ConEventSpeech, speakingToName),
+	NATIVE_CLS_PROP_NOVAR(ConEventSpeech, speechFont),
+};
+
+NativeClassProperty NativeProps_ConEventTrade[] =
+{
+	NATIVE_CLS_PROP_NOVAR(ConEventTrade, eventOwner),
+	NATIVE_CLS_PROP_NOVAR(ConEventTrade, eventOwnerName),
+};
+
+NativeClassProperty NativeProps_ConEventTransferObject[] =
+{
+	NATIVE_CLS_PROP_NOVAR(ConEventTransferObject, ObjectName),
+	NATIVE_CLS_PROP_NOVAR(ConEventTransferObject, failLabel),
+	NATIVE_CLS_PROP_NOVAR(ConEventTransferObject, fromActor),
+	NATIVE_CLS_PROP_NOVAR(ConEventTransferObject, fromName),
+	NATIVE_CLS_PROP_NOVAR(ConEventTransferObject, giveObject),
+	NATIVE_CLS_PROP_NOVAR(ConEventTransferObject, toActor),
+	NATIVE_CLS_PROP_NOVAR(ConEventTransferObject, toName),
+	NATIVE_CLS_PROP_NOVAR(ConEventTransferObject, transferCount),
+};
+
+NativeClassProperty NativeProps_ConEventTrigger[] =
+{
+	NATIVE_CLS_PROP_NOVAR(ConEventTrigger, triggerTag),
+};
+
+NativeClassProperty NativeProps_ConFlagRef[] =
+{
+	NATIVE_CLS_PROP_NOVAR(ConFlagRef, FlagName),
+	NATIVE_CLS_PROP_NOVAR(ConFlagRef, Value),
+	NATIVE_CLS_PROP_NOVAR(ConFlagRef, expiration),
+	NATIVE_CLS_PROP_NOVAR(ConFlagRef, nextFlagRef),
+};
+
+NativeClassProperty NativeProps_ConHistory[] =
+{
+	NATIVE_CLS_PROP_NOVAR(ConHistory, Next),
+	NATIVE_CLS_PROP_NOVAR(ConHistory, bInfoLink),
+	NATIVE_CLS_PROP_NOVAR(ConHistory, conOwnerName),
+	NATIVE_CLS_PROP_NOVAR(ConHistory, firstEvent),
+	NATIVE_CLS_PROP_NOVAR(ConHistory, lastEvent),
+	NATIVE_CLS_PROP_NOVAR(ConHistory, strDescription),
+	NATIVE_CLS_PROP_NOVAR(ConHistory, strLocation),
+};
+
+NativeClassProperty NativeProps_ConHistoryEvent[] =
+{
+	NATIVE_CLS_PROP_NOVAR(ConHistoryEvent, Next),
+	NATIVE_CLS_PROP_NOVAR(ConHistoryEvent, Speech),
+	NATIVE_CLS_PROP_NOVAR(ConHistoryEvent, conSpeaker),
+	NATIVE_CLS_PROP_NOVAR(ConHistoryEvent, soundID),
+};
+
+NativeClassProperty NativeProps_ConItem[] =
+{
+	NATIVE_CLS_PROP_NOVAR(ConItem, ConObject),
+	NATIVE_CLS_PROP_NOVAR(ConItem, Next),
+};
+
+NativeClassProperty NativeProps_ConListItem[] =
+{
+	NATIVE_CLS_PROP_NOVAR(ConListItem, Next),
+	NATIVE_CLS_PROP_NOVAR(ConListItem, con),
+};
+
+NativeClassProperty NativeProps_ConSpeech[] =
+{
+	NATIVE_CLS_PROP_NOVAR(ConSpeech, Speech),
+	NATIVE_CLS_PROP_NOVAR(ConSpeech, soundID),
+};
+
+NativeClassProperty NativeProps_ConversationList[] =
+{
+	NATIVE_CLS_PROP_NOVAR(ConversationList, conversations),
+	NATIVE_CLS_PROP_NOVAR(ConversationList, missionDescription),
+	NATIVE_CLS_PROP_NOVAR(ConversationList, missionNumber),
+};
+
+NativeClassProperty NativeProps_ConversationMissionList[] =
+{
+	NATIVE_CLS_PROP_NOVAR(ConversationMissionList, missions),
+};
+
+NativeClassProperty NativeProps_Augmentation[] =
+{
+	NATIVE_CLS_PROP_NOVAR(Augmentation, ActivateSound),
+	NATIVE_CLS_PROP_NOVAR(Augmentation, AlwaysActiveLabel),
+	NATIVE_CLS_PROP_NOVAR(Augmentation, AugActivated),
+	NATIVE_CLS_PROP_NOVAR(Augmentation, AugAlreadyHave),
+	NATIVE_CLS_PROP_NOVAR(Augmentation, AugDeactivated),
+	NATIVE_CLS_PROP_NOVAR(Augmentation, AugLocsText),
+	NATIVE_CLS_PROP_NOVAR(Augmentation, AugNowHave),
+	NATIVE_CLS_PROP_NOVAR(Augmentation, AugNowHaveAtLevel),
+	NATIVE_CLS_PROP_NOVAR(Augmentation, AugmentationLocation),
+	NATIVE_CLS_PROP_NOVAR(Augmentation, AugmentationName),
+	NATIVE_CLS_PROP_NOVAR(Augmentation, CanUpgradeLabel),
+	NATIVE_CLS_PROP_NOVAR(Augmentation, CurrentLevel),
+	NATIVE_CLS_PROP_NOVAR(Augmentation, CurrentLevelLabel),
+	NATIVE_CLS_PROP_NOVAR(Augmentation, DeActivateSound),
+	NATIVE_CLS_PROP_NOVAR(Augmentation, Description),
+	NATIVE_CLS_PROP_NOVAR(Augmentation, EnergyRate),
+	NATIVE_CLS_PROP_NOVAR(Augmentation, EnergyRateLabel),
+	NATIVE_CLS_PROP_NOVAR(Augmentation, HotKeyNum),
+	NATIVE_CLS_PROP_NOVAR(Augmentation, Icon),
+	NATIVE_CLS_PROP_NOVAR(Augmentation, IconHeight),
+	NATIVE_CLS_PROP_NOVAR(Augmentation, IconWidth),
+	NATIVE_CLS_PROP_NOVAR(Augmentation, LevelValues),
+	NATIVE_CLS_PROP_NOVAR(Augmentation, LoopSound),
+	NATIVE_CLS_PROP_NOVAR(Augmentation, MPConflictSlot),
+	NATIVE_CLS_PROP_NOVAR(Augmentation, MPInfo),
+	NATIVE_CLS_PROP_NOVAR(Augmentation, MaxLevel),
+	NATIVE_CLS_PROP_NOVAR(Augmentation, MaximumLabel),
+	NATIVE_CLS_PROP_NOVAR(Augmentation, Next),
+	NATIVE_CLS_PROP_NOVAR(Augmentation, OccupiesSlotLabel),
+	NATIVE_CLS_PROP_NOVAR(Augmentation, Player),
+	NATIVE_CLS_PROP_NOVAR(Augmentation, bAlwaysActive),
+	NATIVE_CLS_PROP_NOVAR(Augmentation, bAutomatic),
+	NATIVE_CLS_PROP_NOVAR(Augmentation, bBoosted),
+	NATIVE_CLS_PROP_NOVAR(Augmentation, bHasIt),
+	NATIVE_CLS_PROP_NOVAR(Augmentation, bIsActive),
+	NATIVE_CLS_PROP_NOVAR(Augmentation, bUsingMedbot),
+	NATIVE_CLS_PROP_NOVAR(Augmentation, smallIcon),
+};
+
+NativeClassProperty NativeProps_AugmentationManager[] =
+{
+	NATIVE_CLS_PROP_NOVAR(AugmentationManager, AugLocationFull),
+	NATIVE_CLS_PROP_NOVAR(AugmentationManager, AugLocs),
+	NATIVE_CLS_PROP_NOVAR(AugmentationManager, FirstAug),
+	NATIVE_CLS_PROP_NOVAR(AugmentationManager, NoAugInSlot),
+	NATIVE_CLS_PROP_NOVAR(AugmentationManager, Player),
+	NATIVE_CLS_PROP_NOVAR(AugmentationManager, augClasses),
+	NATIVE_CLS_PROP_NOVAR(AugmentationManager, defaultAugs),
+};
+
+NativeClassProperty NativeProps_DataVaultImageNote[] =
+{
+	NATIVE_CLS_PROP_NOVAR(DataVaultImageNote, bExpanded),
+	NATIVE_CLS_PROP_NOVAR(DataVaultImageNote, nextNote),
+	NATIVE_CLS_PROP_NOVAR(DataVaultImageNote, noteText),
+	NATIVE_CLS_PROP_NOVAR(DataVaultImageNote, posX),
+	NATIVE_CLS_PROP_NOVAR(DataVaultImageNote, posY),
+};
+
+NativeClassProperty NativeProps_DeusExLevelInfo[] =
+{
+	NATIVE_CLS_PROP_NOVAR(DeusExLevelInfo, ConversationPackage),
+	NATIVE_CLS_PROP_NOVAR(DeusExLevelInfo, MapAuthor),
+	NATIVE_CLS_PROP_NOVAR(DeusExLevelInfo, MapName),
+	NATIVE_CLS_PROP_NOVAR(DeusExLevelInfo, MissionLocation),
+	NATIVE_CLS_PROP_NOVAR(DeusExLevelInfo, Script),
+	NATIVE_CLS_PROP_NOVAR(DeusExLevelInfo, TrueNorth),
+	NATIVE_CLS_PROP_NOVAR(DeusExLevelInfo, bMultiPlayerMap),
+	NATIVE_CLS_PROP_NOVAR(DeusExLevelInfo, missionNumber),
+	NATIVE_CLS_PROP_NOVAR(DeusExLevelInfo, startupMessage),
+};
+
+NativeClassProperty NativeProps_DeusExLog[] =
+{
+	NATIVE_CLS_PROP_NOVAR(DeusExLog, Next),
+	NATIVE_CLS_PROP_NOVAR(DeusExLog, Text),
+};
+
+NativeClassProperty NativeProps_LaserIterator[] =
+{
+	NATIVE_CLS_PROP_NOVAR(LaserIterator, Beams),
+	NATIVE_CLS_PROP_NOVAR(LaserIterator, NextItem),
+	NATIVE_CLS_PROP_NOVAR(LaserIterator, SavedRot),
+	NATIVE_CLS_PROP_NOVAR(LaserIterator, bRandomBeam),
+	NATIVE_CLS_PROP_NOVAR(LaserIterator, prevRand),
+	NATIVE_CLS_PROP_NOVAR(LaserIterator, prevloc),
+	NATIVE_CLS_PROP_NOVAR(LaserIterator, proxy),
+	NATIVE_CLS_PROP_NOVAR(LaserIterator, savedLoc),
+};
+
+NativeClassProperty NativeProps_Skill[] =
+{
+	NATIVE_CLS_PROP_NOVAR(Skill, CurrentLevel),
+	NATIVE_CLS_PROP_NOVAR(Skill, Description),
+	NATIVE_CLS_PROP_NOVAR(Skill, LevelValues),
+	NATIVE_CLS_PROP_NOVAR(Skill, Next),
+	NATIVE_CLS_PROP_NOVAR(Skill, Player),
+	NATIVE_CLS_PROP_NOVAR(Skill, SkillAtMaximum),
+	NATIVE_CLS_PROP_NOVAR(Skill, SkillIcon),
+	NATIVE_CLS_PROP_NOVAR(Skill, SkillName),
+	NATIVE_CLS_PROP_NOVAR(Skill, bAutomatic),
+	NATIVE_CLS_PROP_NOVAR(Skill, bConversationBased),
+	NATIVE_CLS_PROP_NOVAR(Skill, cost),
+	NATIVE_CLS_PROP_NOVAR(Skill, itemNeeded),
+	NATIVE_CLS_PROP_NOVAR(Skill, skillLevelStrings),
+};
+
+NativeClassProperty NativeProps_SkillManager[] =
+{
+	NATIVE_CLS_PROP_NOVAR(SkillManager, FirstSkill),
+	NATIVE_CLS_PROP_NOVAR(SkillManager, NoSkillMessage),
+	NATIVE_CLS_PROP_NOVAR(SkillManager, NoToolMessage),
+	NATIVE_CLS_PROP_NOVAR(SkillManager, Player),
+	NATIVE_CLS_PROP_NOVAR(SkillManager, SuccessMessage),
+	NATIVE_CLS_PROP_NOVAR(SkillManager, YourSkillLevelAt),
+	NATIVE_CLS_PROP_NOVAR(SkillManager, skillClasses),
+};
+
+NativeClassProperty NativeProps_Flag[] =
+{
+	NATIVE_CLS_PROP_NOVAR(Flag, FlagBase),
+	NATIVE_CLS_PROP_NOVAR(Flag, FlagName),
+	NATIVE_CLS_PROP_NOVAR(Flag, expiration),
+	NATIVE_CLS_PROP_NOVAR(Flag, flagHash),
+	NATIVE_CLS_PROP_NOVAR(Flag, flagType),
+	NATIVE_CLS_PROP_NOVAR(Flag, nextFlag),
+};
+
+NativeClassProperty NativeProps_FlagBool[] =
+{
+	NATIVE_CLS_PROP_NOVAR(FlagBool, bValue),
+};
+
+NativeClassProperty NativeProps_FlagByte[] =
+{
+	NATIVE_CLS_PROP_NOVAR(FlagByte, byteValue),
+};
+
+NativeClassProperty NativeProps_FlagFloat[] =
+{
+	NATIVE_CLS_PROP_NOVAR(FlagFloat, floatValue),
+};
+
+NativeClassProperty NativeProps_FlagInt[] =
+{
+	NATIVE_CLS_PROP_NOVAR(FlagInt, intValue),
+};
+
+NativeClassProperty NativeProps_FlagName[] =
+{
+	NATIVE_CLS_PROP_NOVAR(FlagName, nameValue),
+};
+
+NativeClassProperty NativeProps_FlagRotator[] =
+{
+	NATIVE_CLS_PROP_NOVAR(FlagRotator, rotatorValue),
+};
+
+NativeClassProperty NativeProps_FlagVector[] =
+{
+	NATIVE_CLS_PROP_NOVAR(FlagVector, vectorValue),
+};
+
+NativeClassProperty NativeProps_TabGroupWindow[] =
+{
+	NATIVE_CLS_PROP_NOVAR(TabGroupWindow, bSizeChildrenToParent),
+	NATIVE_CLS_PROP_NOVAR(TabGroupWindow, bSizeParentToChildren),
+	NATIVE_CLS_PROP_NOVAR(TabGroupWindow, colMajorWindowList),
+	NATIVE_CLS_PROP_NOVAR(TabGroupWindow, firstAbsX),
+	NATIVE_CLS_PROP_NOVAR(TabGroupWindow, firstAbsY),
+	NATIVE_CLS_PROP_NOVAR(TabGroupWindow, rowMajorWindowList),
+	NATIVE_CLS_PROP_NOVAR(TabGroupWindow, tabGroupIndex),
+};
+
+NativeClassProperty NativeProps_XParticleEmitter[] =
+{
+	NATIVE_CLS_PROP_NOVAR(XParticleEmitter, ActiveCount),
+	NATIVE_CLS_PROP_NOVAR(XParticleEmitter, bHasInitilized),
+	NATIVE_CLS_PROP_NOVAR(XParticleEmitter, bKillNextTick),
+	NATIVE_CLS_PROP_NOVAR(XParticleEmitter, bHasSpecialParts),
+	NATIVE_CLS_PROP_NOVAR(XParticleEmitter, bWasPostDestroyed),
+	NATIVE_CLS_PROP_NOVAR(XParticleEmitter, bHasInitView),
+	NATIVE_CLS_PROP_NOVAR(XParticleEmitter, PartCombiners),
+	NATIVE_CLS_PROP_NOVAR(XParticleEmitter, bUSNotifyParticles),
+	NATIVE_CLS_PROP_NOVAR(XParticleEmitter, bNotifyNetReceive),
+	NATIVE_CLS_PROP_NOVAR(XParticleEmitter, bUSModifyParticles),
+	NATIVE_CLS_PROP_NOVAR(XParticleEmitter, bNotOnPortals),
+};
+
+NativeClassProperty NativeProps_XEmitter[] =
+{
+	NATIVE_CLS_PROP_NOVAR(XEmitter, NextParticleTime),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, SpawnInterval),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, ResetTimer),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, SpeedScaleCount),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, DrawScaleCount),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, ParticleTexCount),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, ColorScaleCount),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, CacheRot),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, OldSpawnPosition),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, RendBoundingBox),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, SpawnCombiners),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, LifeTimeCombiners),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, DestructCombiners),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, WallHitCombiners),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, TSpawnC),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, TLifeTimeC),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, TDestructC),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, TWallHitC),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, MaxParticles),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, ParticlesPerSec),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, LODFactor),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, LifetimeRange),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, AutoResetTime),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, FinishedSpawningTrigger),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, RevolutionOffset),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, RevolutionsPerSec),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, RevolutionTimeScale),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, RevolutionOffsetUnAxis),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, ParticleTextures),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, ParticleStyle),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, ParticleSpawnTag),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, ParticleSpawnCClass),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, ParticleKillTag),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, ParticleKillCClass),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, ParticleWallHitTag),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, ParticleWallHitCClass),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, CombinedParticleCount),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, ParticleLifeTimeCClass),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, ParticleLifeTimeSDelay),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, FadeInTime),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, FadeOutTime),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, FadeInMaxAmount),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, StartingScale),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, Scale3DRange),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, TimeScale),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, TimeDrawScale3D),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, SpriteAnimationType),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, PartSpriteForwardZ),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, VisibilityBox),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, CullDistance),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, CullDistanceFadeDist),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, BoxLocation),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, SphereCylinderRange),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, SpawnPosType),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, SpawnOffsetMultiplier),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, UseActorCoords),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, VertexLimitBBox),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, SingleIVert),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, TriggerAction),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, SpawnParts),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, SpeedScale),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, ParticleAcceleration),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, BoxVelocity),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, SphereCylVelocity),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, SpawnVelType),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, VelocityLossRate),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, SpeedTimeScale3D),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, ParticleCollision),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, WallImpactAction),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, WaterImpactAction),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, ParticleExtent),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, ParticleBounchyness), // Sic
+	NATIVE_CLS_PROP_NOVAR(XEmitter, HittingActorKickVelScale),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, MinBounceVelocity),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, ImpactSound),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, SpawnSound),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, DestroySound),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, MinImpactVelForSnd),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, ForcesList),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, ForcesTags),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, ParticleColor),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, ParticleColorScale),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, CoronaColor),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, CoronaTexture),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, CoronaFadeTimeScale),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, CoronaMaxScale),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, CoronaScaling),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, MaxCoronaDistance),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, CoronaOffset),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, bRevolutionEnabled),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, bEffectsVelocity),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, bDisabled), // For the emitter as a whole
+	NATIVE_CLS_PROP_NOVAR(XEmitter, bRespawnParticles),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, bAutoDestroy),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, bAutoReset),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, bSpawnInitParticles),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, bDisableRender),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, bUseRandomTex),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, bBoxVisibility),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, bAutoVisibilityBox),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, bDistanceCulling),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, bStatisEmitter),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, bNoUpdateOnInvis),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, bRelativeToRotation),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, bUseRelativeLocation),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, bGradualSpawnCoords),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, bUseMeshAnim),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, bVelRelativeToRotation),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, bCylRangeBasedOnPos),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, bAccelRelativeToRot),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, bCheckLineOfSight),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, bActorsBlockSight),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, bParticleCoronaEnabled),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, bCOffsetRelativeToRot),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, bHasLossVel),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, bHasAliveParticles),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, bDestruction),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, bRotationRequest),
+	NATIVE_CLS_PROP_NOVAR(XEmitter, BACKUP_Disabled),
+};
+
+NativeClassProperty NativeProps_EmitterGarbageCollector[] =
+{
+	NATIVE_CLS_PROP_NOVAR(EmitterGarbageCollector, GarbagePtr),
+	NATIVE_CLS_PROP_NOVAR(EmitterGarbageCollector, bCleanUp),
+	NATIVE_CLS_PROP_NOVAR(EmitterGarbageCollector, CleanUpTime),
+};
+
+NativeClassProperty NativeProps_XParticleForces[] =
+{
+	NATIVE_CLS_PROP_NOVAR(XParticleForces, EffectingRadius),
+	NATIVE_CLS_PROP_NOVAR(XParticleForces, EffectingBox),
+	NATIVE_CLS_PROP_NOVAR(XParticleForces, EffectPartLifeTime),
+	NATIVE_CLS_PROP_NOVAR(XParticleForces, OldTagName),
+	NATIVE_CLS_PROP_NOVAR(XParticleForces, bEnabled),
+	NATIVE_CLS_PROP_NOVAR(XParticleForces, bUseBoxForcePosition),
+};
+
+NativeClassProperty NativeProps_VelocityForce[] =
+{
+	NATIVE_CLS_PROP_NOVAR(VelocityForce, VelocityToAdd),
+	NATIVE_CLS_PROP_NOVAR(VelocityForce, bChangeAcceleration),
+	NATIVE_CLS_PROP_NOVAR(VelocityForce, bInstantChange),
+};
+
+NativeClassProperty NativeProps_KillParticleForce[] =
+{
+	NATIVE_CLS_PROP_NOVAR(KillParticleForce, LifeTimeDrainAmount),
+};
+
+NativeClassProperty NativeProps_ParticleConcentrateForce[] =
+{
+	NATIVE_CLS_PROP_NOVAR(ParticleConcentrateForce, CenterPointOffset),
+	NATIVE_CLS_PROP_NOVAR(ParticleConcentrateForce, DrainSpeed),
+	NATIVE_CLS_PROP_NOVAR(ParticleConcentrateForce, bSetsAcceleration),
+	NATIVE_CLS_PROP_NOVAR(ParticleConcentrateForce, bActorDistanceSuckIn),
+	NATIVE_CLS_PROP_NOVAR(ParticleConcentrateForce, MaxDistance),
+};
+
+NativeClassProperty NativeProps_XBeamEmitter[] =
+{
+	NATIVE_CLS_PROP_NOVAR(XBeamEmitter, BeamTarget),
+	NATIVE_CLS_PROP_NOVAR(XBeamEmitter, NoiseTimeScale),
+	NATIVE_CLS_PROP_NOVAR(XBeamEmitter, NoiseSwapTime),
+	NATIVE_CLS_PROP_NOVAR(XBeamEmitter, Segments),
+	NATIVE_CLS_PROP_NOVAR(XBeamEmitter, TextureUV),
+	NATIVE_CLS_PROP_NOVAR(XBeamEmitter, NoiseRange),
+	NATIVE_CLS_PROP_NOVAR(XBeamEmitter, TurnRate),
+	NATIVE_CLS_PROP_NOVAR(XBeamEmitter, BeamPointScaling),
+	NATIVE_CLS_PROP_NOVAR(XBeamEmitter, StartTexture),
+	NATIVE_CLS_PROP_NOVAR(XBeamEmitter, EndTexture),
+	NATIVE_CLS_PROP_NOVAR(XBeamEmitter, RenderDataModel),
+	NATIVE_CLS_PROP_NOVAR(XBeamEmitter, SegmentScales),
+	NATIVE_CLS_PROP_NOVAR(XBeamEmitter, bDynamicNoise),
+	NATIVE_CLS_PROP_NOVAR(XBeamEmitter, bDoBeamNoise),
+};
+
+NativeClassProperty NativeProps_XMeshEmitter[] =
+{
+	NATIVE_CLS_PROP_NOVAR(XMeshEmitter, ParticleMesh),
+	NATIVE_CLS_PROP_NOVAR(XMeshEmitter, ParticleFatness),
+	NATIVE_CLS_PROP_NOVAR(XMeshEmitter, RotationsPerSec),
+	NATIVE_CLS_PROP_NOVAR(XMeshEmitter, InitialRot),
+	NATIVE_CLS_PROP_NOVAR(XMeshEmitter, ParticleRotation),
+	NATIVE_CLS_PROP_NOVAR(XMeshEmitter, ParticleAnim),
+	NATIVE_CLS_PROP_NOVAR(XMeshEmitter, PartAnimRate),
+	NATIVE_CLS_PROP_NOVAR(XMeshEmitter, PartAnimFrameStart),
+	NATIVE_CLS_PROP_NOVAR(XMeshEmitter, AnimateByActor),
+	NATIVE_CLS_PROP_NOVAR(XMeshEmitter, RandAnims),
+	NATIVE_CLS_PROP_NOVAR(XMeshEmitter, bRenderParticles),
+	NATIVE_CLS_PROP_NOVAR(XMeshEmitter, bParticlesRandFrame),
+	NATIVE_CLS_PROP_NOVAR(XMeshEmitter, bMeshEnvironmentMapping),
+	NATIVE_CLS_PROP_NOVAR(XMeshEmitter, bRelativeToMoveDir),
+	NATIVE_CLS_PROP_NOVAR(XMeshEmitter, bPartAnimLoop),
+	NATIVE_CLS_PROP_NOVAR(XMeshEmitter, bAnimateParticles),
+};
+
+NativeClassProperty NativeProps_XSpriteEmitter[] =
+{
+	NATIVE_CLS_PROP_NOVAR(XSpriteEmitter, RotationsPerSec),
+	NATIVE_CLS_PROP_NOVAR(XSpriteEmitter, InitialRot),
+	NATIVE_CLS_PROP_NOVAR(XSpriteEmitter, RotNormal),
+	NATIVE_CLS_PROP_NOVAR(XSpriteEmitter, ParticleRotation),
+	NATIVE_CLS_PROP_NOVAR(XSpriteEmitter, RotateByVelocityScale),
+};
+
+NativeClassProperty NativeProps_XWeatherEmitter[] =
+{
+	NATIVE_CLS_PROP_NOVAR(XWeatherEmitter, NextParticleTime),
+	NATIVE_CLS_PROP_NOVAR(XWeatherEmitter, SpawnInterval),
+	NATIVE_CLS_PROP_NOVAR(XWeatherEmitter, ParticleTexCount),
+	NATIVE_CLS_PROP_NOVAR(XWeatherEmitter, LastCamPosition),
+	NATIVE_CLS_PROP_NOVAR(XWeatherEmitter, VecArea),
+	NATIVE_CLS_PROP_NOVAR(XWeatherEmitter, CachedCoords),
+	NATIVE_CLS_PROP_NOVAR(XWeatherEmitter, TransfrmCoords),
+	NATIVE_CLS_PROP_NOVAR(XWeatherEmitter, NoRainBounds),
+	NATIVE_CLS_PROP_NOVAR(XWeatherEmitter, SheetModel),
+	NATIVE_CLS_PROP_NOVAR(XWeatherEmitter, WallHitEmitters),
+	NATIVE_CLS_PROP_NOVAR(XWeatherEmitter, WaterHitEmitters),
+	NATIVE_CLS_PROP_NOVAR(XWeatherEmitter, WallHitEvent),
+	NATIVE_CLS_PROP_NOVAR(XWeatherEmitter, WallHitEmitter),
+	NATIVE_CLS_PROP_NOVAR(XWeatherEmitter, WallHitMinZ),
+	NATIVE_CLS_PROP_NOVAR(XWeatherEmitter, WaterHitEvent),
+	NATIVE_CLS_PROP_NOVAR(XWeatherEmitter, WaterHitEmitter),
+	NATIVE_CLS_PROP_NOVAR(XWeatherEmitter, PartTextures),
+	NATIVE_CLS_PROP_NOVAR(XWeatherEmitter, Position),
+	NATIVE_CLS_PROP_NOVAR(XWeatherEmitter, AppearArea),
+	NATIVE_CLS_PROP_NOVAR(XWeatherEmitter, ParticlesColor),
+	NATIVE_CLS_PROP_NOVAR(XWeatherEmitter, Lifetime),
+	NATIVE_CLS_PROP_NOVAR(XWeatherEmitter, Speed),
+	NATIVE_CLS_PROP_NOVAR(XWeatherEmitter, Size),
+	NATIVE_CLS_PROP_NOVAR(XWeatherEmitter, AppearAreaType),
+	NATIVE_CLS_PROP_NOVAR(XWeatherEmitter, WeatherType),
+	NATIVE_CLS_PROP_NOVAR(XWeatherEmitter, ParticleCount),
+	NATIVE_CLS_PROP_NOVAR(XWeatherEmitter, PartStyle),
+	NATIVE_CLS_PROP_NOVAR(XWeatherEmitter, FadeOutDistance),
+	NATIVE_CLS_PROP_NOVAR(XWeatherEmitter, bUseAreaSpawns),
+	NATIVE_CLS_PROP_NOVAR(XWeatherEmitter, bParticleColorEnabled),
+	NATIVE_CLS_PROP_NOVAR(XWeatherEmitter, bIsEnabled),
+};
+
+NativeClassProperty NativeProps_XTrailEmitter[] =
+{
+	NATIVE_CLS_PROP_NOVAR(XTrailEmitter, ParticleData),
+	NATIVE_CLS_PROP_NOVAR(XTrailEmitter, TrailType),
+	NATIVE_CLS_PROP_NOVAR(XTrailEmitter, TrailThreshold),
+	NATIVE_CLS_PROP_NOVAR(XTrailEmitter, MaxTrailLength),
+	NATIVE_CLS_PROP_NOVAR(XTrailEmitter, TextureUV),
+	NATIVE_CLS_PROP_NOVAR(XTrailEmitter, Trail),
+	NATIVE_CLS_PROP_NOVAR(XTrailEmitter, OldTrailSport),
+	NATIVE_CLS_PROP_NOVAR(XTrailEmitter, TexOffset),
+	NATIVE_CLS_PROP_NOVAR(XTrailEmitter, bSmoothEntryPoint),
+	NATIVE_CLS_PROP_NOVAR(XTrailEmitter, bDynamicParticleCount),
+	NATIVE_CLS_PROP_NOVAR(XTrailEmitter, bTexContinous),
+	NATIVE_CLS_PROP_NOVAR(XTrailEmitter, bSettingTrail),
+};
+
+NativeClassProperty NativeProps_XRainRestrictionVolume[] =
+{
+	NATIVE_CLS_PROP_NOVAR(XRainRestrictionVolume, BoundsMin),
+	NATIVE_CLS_PROP_NOVAR(XRainRestrictionVolume, BoundsMax),
+};
+
+NativeClassProperty NativeProps_DistantLightActor[] =
+{
+	NATIVE_CLS_PROP_NOVAR(DistantLightActor, NewLightRadius),
+};
+
+NativeClassProperty NativeProps_DynamicZoneInfo[] =
+{
+	NATIVE_CLS_PROP_NOVAR(DynamicZoneInfo, NextDynamicZone),
+	NATIVE_CLS_PROP_NOVAR(DynamicZoneInfo, ZoneAreaType),
+	NATIVE_CLS_PROP_NOVAR(DynamicZoneInfo, BoxMin),
+	NATIVE_CLS_PROP_NOVAR(DynamicZoneInfo, BoxMax),
+	NATIVE_CLS_PROP_NOVAR(DynamicZoneInfo, CylinderSize),
+	NATIVE_CLS_PROP_NOVAR(DynamicZoneInfo, SphereSize),
+	NATIVE_CLS_PROP_NOVAR(DynamicZoneInfo, MatchOnlyZone),
+	NATIVE_CLS_PROP_NOVAR(DynamicZoneInfo, bUseRelativeToRotation),
+	NATIVE_CLS_PROP_NOVAR(DynamicZoneInfo, bMovesForceTouchUpdate),
+	NATIVE_CLS_PROP_NOVAR(DynamicZoneInfo, bUpdateTouchers),
+	NATIVE_CLS_PROP_NOVAR(DynamicZoneInfo, OldPose),
+};
+
+NativeClassProperty NativeProps_Projector[] =
+{
+	NATIVE_CLS_PROP_NOVAR(Projector, FrustumPlanes),
+	NATIVE_CLS_PROP_NOVAR(Projector, DecalActors),
+	NATIVE_CLS_PROP_NOVAR(Projector, DecalNodes),
+	NATIVE_CLS_PROP_NOVAR(Projector, Box),
+	NATIVE_CLS_PROP_NOVAR(Projector, VisBox),
+	NATIVE_CLS_PROP_NOVAR(Projector, TexData),
+
+	NATIVE_CLS_PROP_NOVAR(Projector, ProjectTexture),
+	NATIVE_CLS_PROP_NOVAR(Projector, FOV),
+	NATIVE_CLS_PROP_NOVAR(Projector, MaxDistance),
+	NATIVE_CLS_PROP_NOVAR(Projector, ProjectorScale),
+	NATIVE_CLS_PROP_NOVAR(Projector, ProjectStyle),
+
+	NATIVE_CLS_PROP_NOVAR(Projector, bProjectActors),
+	NATIVE_CLS_PROP_NOVAR(Projector, bProjectBSPBackfaces),
+	NATIVE_CLS_PROP_NOVAR(Projector, bProjectMeshBackfaces),
+	NATIVE_CLS_PROP_NOVAR(Projector, bProjectBSP),
+	NATIVE_CLS_PROP_NOVAR(Projector, bGradualFade),
+	NATIVE_CLS_PROP_NOVAR(Projector, bUseBetterActorAttach),
+	NATIVE_CLS_PROP_NOVAR(Projector, bHasAttached),
+	NATIVE_CLS_PROP_NOVAR(Projector, bProjecting),
+};
+
+NativeClassProperty NativeProps_DynamicCorona[] =
+{
+	NATIVE_CLS_PROP_NOVAR(DynamicCorona, bEnabled),
+	NATIVE_CLS_PROP_NOVAR(DynamicCorona, bDirectionalCorona),
+	NATIVE_CLS_PROP_NOVAR(DynamicCorona, bBrightnessDependent),
+	NATIVE_CLS_PROP_NOVAR(DynamicCorona, MaxSize),
+	NATIVE_CLS_PROP_NOVAR(DynamicCorona, DisplayDistance),
+	NATIVE_CLS_PROP_NOVAR(DynamicCorona, CoronaSize),
+	NATIVE_CLS_PROP_NOVAR(DynamicCorona, FadeOutDistance),
+	NATIVE_CLS_PROP_NOVAR(DynamicCorona, RollRate),
+	NATIVE_CLS_PROP_NOVAR(DynamicCorona, CoronaFadeTimeScale),
+	NATIVE_CLS_PROP_NOVAR(DynamicCorona, CoronaColor),
+	NATIVE_CLS_PROP_NOVAR(DynamicCorona, CloseDistanceColor),
+	NATIVE_CLS_PROP_NOVAR(DynamicCorona, CoronaAttenuate),
+	NATIVE_CLS_PROP_NOVAR(DynamicCorona, DirTexture),
+	NATIVE_CLS_PROP_NOVAR(DynamicCorona, DirCoronaLength),
+	NATIVE_CLS_PROP_NOVAR(DynamicCorona, DirCoronaWide),
+	NATIVE_CLS_PROP_NOVAR(DynamicCorona, DirCoronaPullback),
+	NATIVE_CLS_PROP_NOVAR(DynamicCorona, DirCoronaMinDot),
+	NATIVE_CLS_PROP_NOVAR(DynamicCorona, DirCoronaMaxDot),
+	NATIVE_CLS_PROP_NOVAR(DynamicCorona, bFlipUV),
+	NATIVE_CLS_PROP_NOVAR(DynamicCorona, bRotateUV),
+	NATIVE_CLS_PROP_NOVAR(DynamicCorona, bHideNormalCorona),
+	NATIVE_CLS_PROP_NOVAR(DynamicCorona, LensFlares),
+};
+
+NativeClassProperty NativeProps_WeaponMuzzleFlash[] =
+{
+	NATIVE_CLS_PROP_NOVAR(WeaponMuzzleFlash, bConstantMuzzle),
+	NATIVE_CLS_PROP_NOVAR(WeaponMuzzleFlash, bStrobeMuzzle),
+	NATIVE_CLS_PROP_NOVAR(WeaponMuzzleFlash, bFlashTimer),
+	NATIVE_CLS_PROP_NOVAR(WeaponMuzzleFlash, bCurrentlyVisible),
+};
+
+NativeClassProperty NativeProps_WeaponAttachment[] =
+{
+	NATIVE_CLS_PROP_NOVAR(WeaponAttachment, bCopyDisplay),
+	NATIVE_CLS_PROP_NOVAR(WeaponAttachment, WeaponOwner),
+	NATIVE_CLS_PROP_NOVAR(WeaponAttachment, MyMuzzleFlash),
+	NATIVE_CLS_PROP_NOVAR(WeaponAttachment, LastUpdateTime),
+};
+
+NativeClassProperty NativeProps_SkeletalMeshInstance[] =
+{
+	NATIVE_CLS_PROP_NOVAR(SkeletalMeshInstance, SpaceBases),
+	NATIVE_CLS_PROP_NOVAR(SkeletalMeshInstance, CachedLinks),
+	NATIVE_CLS_PROP_NOVAR(SkeletalMeshInstance, bHasUpdated),
+	NATIVE_CLS_PROP_NOVAR(SkeletalMeshInstance, LastDrawnMesh),
+	NATIVE_CLS_PROP_NOVAR(SkeletalMeshInstance, CachedAnim),
+	NATIVE_CLS_PROP_NOVAR(SkeletalMeshInstance, CachedOrientations),
+	NATIVE_CLS_PROP_NOVAR(SkeletalMeshInstance, CachedPositions),
+	NATIVE_CLS_PROP_NOVAR(SkeletalMeshInstance, TweenStartFrame),
+	NATIVE_CLS_PROP_NOVAR(SkeletalMeshInstance, Base),
+	NATIVE_CLS_PROP_NOVAR(SkeletalMeshInstance, bHasCachedFrame),
+	NATIVE_CLS_PROP_NOVAR(SkeletalMeshInstance, bWasTweening),
+	NATIVE_CLS_PROP_NOVAR(SkeletalMeshInstance, CachedTweenSeq),
+	NATIVE_CLS_PROP_NOVAR(SkeletalMeshInstance, Modifiers),
+	NATIVE_CLS_PROP_NOVAR(SkeletalMeshInstance, Channels),
+	NATIVE_CLS_PROP_NOVAR(SkeletalMeshInstance, TChannelPtr),
+	NATIVE_CLS_PROP_NOVAR(SkeletalMeshInstance, AttachedActors),
+	NATIVE_CLS_PROP_NOVAR(SkeletalMeshInstance, AttachedBoneIndex),
+	NATIVE_CLS_PROP_NOVAR(SkeletalMeshInstance, AttachedBoneName),
+	NATIVE_CLS_PROP_NOVAR(SkeletalMeshInstance, MyAttachment),
+	NATIVE_CLS_PROP_NOVAR(SkeletalMeshInstance, HardAttachFlags),
+};
+
+NativeClassProperty NativeProps_AnimationNotify[] =
+{
+	NATIVE_CLS_PROP_NOVAR(AnimationNotify, AnimationNotify),
+	NATIVE_CLS_PROP_NOVAR(AnimationNotify, NumNotifies),
+	NATIVE_CLS_PROP_NOVAR(AnimationNotify, Owner),
+	NATIVE_CLS_PROP_NOVAR(AnimationNotify, bInitialized),
+	NATIVE_CLS_PROP_NOVAR(AnimationNotify, bErrorOccured),
+};
+
+NativeClassProperty NativeProps_StaticLightData[] =
+{
+	NATIVE_CLS_PROP_NOVAR(StaticLightData, HasLightmap),
+};
+
+NativeClassProperty NativeProps_StaticMeshActor[] =
+{
+	NATIVE_CLS_PROP_NOVAR(StaticMeshActor, StaticLightD),
+	NATIVE_CLS_PROP_NOVAR(StaticMeshActor, bBuildStaticLights),
+	NATIVE_CLS_PROP_NOVAR(StaticMeshActor, bComputeUnlitColor),
+};
+
+NativeClassProperty NativeProps_RMusic_Player[] =
+{
+	NATIVE_CLS_PROP_NOVAR(RMusic_Player, RMusic_Volume),
+	NATIVE_CLS_PROP_NOVAR(RMusic_Player, bAlwaysLoadCodecs),
+	NATIVE_CLS_PROP_NOVAR(RMusic_Player, RMusic_PluginsDirectory),
+	NATIVE_CLS_PROP_NOVAR(RMusic_Player, RMusic_Directory),
+	NATIVE_CLS_PROP_NOVAR(RMusic_Player, bIncludeDebugInfo),
+	NATIVE_CLS_PROP_NOVAR(RMusic_Player, bAuthoritative),
+	NATIVE_CLS_PROP_NOVAR(RMusic_Player, bUseCurrentPaths),
+	NATIVE_CLS_PROP_NOVAR(RMusic_Player, FaderUpdateTime),
+	NATIVE_CLS_PROP_NOVAR(RMusic_Player, NextTrack),
+	NATIVE_CLS_PROP_NOVAR(RMusic_Player, NextLoop),
+	NATIVE_CLS_PROP_NOVAR(RMusic_Player, bIsOn),
+	NATIVE_CLS_PROP_NOVAR(RMusic_Player, RMusic_LocalPlayer),
+	NATIVE_CLS_PROP_NOVAR(RMusic_Player, RMusic_CurLevel),
+	NATIVE_CLS_PROP_NOVAR(RMusic_Player, RMusic_OldLevel),
+	NATIVE_CLS_PROP_NOVAR(RMusic_Player, bHasDSP),
+	NATIVE_CLS_PROP_NOVAR(RMusic_Player, fDSPUpdateTime),
+	NATIVE_CLS_PROP_NOVAR(RMusic_Player, fDSPUpdateDelay),
+	NATIVE_CLS_PROP_NOVAR(RMusic_Player, nextEvent),
+};
+
+template<typename T>
+void RegisterNativeProps(const T& list)
+{
+	for (const NativeClassProperty& prop : list)
+	{
+		prop.className;
+		prop.propName;
+		prop.offset;
+	}
+}
+
+void InitNativeClassProperties(PackageManager* packages)
+{
+	RegisterNativeProps(NativeProps_Object);
+	RegisterNativeProps(NativeProps_Commandlet);
+	RegisterNativeProps(NativeProps_Pawn);
+	RegisterNativeProps(NativeProps_Actor);
+	RegisterNativeProps(NativeProps_LevelInfo);
+	RegisterNativeProps(NativeProps_Inventory);
+	RegisterNativeProps(NativeProps_PlayerPawn);
+	RegisterNativeProps(NativeProps_PlayerReplicationInfo);
+	RegisterNativeProps(NativeProps_Weapon);
+	RegisterNativeProps(NativeProps_GameInfo);
+	RegisterNativeProps(NativeProps_ZoneInfo);
+	RegisterNativeProps(NativeProps_Canvas);
+	RegisterNativeProps(NativeProps_SavedMove);
+	RegisterNativeProps(NativeProps_StatLog);
+	RegisterNativeProps(NativeProps_Texture);
+	RegisterNativeProps(NativeProps_Ammo);
+	RegisterNativeProps(NativeProps_NavigationPoint);
+	RegisterNativeProps(NativeProps_Mutator);
+	RegisterNativeProps(NativeProps_Mover);
+	RegisterNativeProps(NativeProps_HUD);
+	RegisterNativeProps(NativeProps_Decoration);
+	RegisterNativeProps(NativeProps_TestInfo);
+	RegisterNativeProps(NativeProps_GameReplicationInfo);
+	RegisterNativeProps(NativeProps_Menu);
+	RegisterNativeProps(NativeProps_LiftExit);
+	RegisterNativeProps(NativeProps_Trigger);
+	RegisterNativeProps(NativeProps_Player);
+	RegisterNativeProps(NativeProps_LocalMessage);
+	RegisterNativeProps(NativeProps_locationid);
+	RegisterNativeProps(NativeProps_Carcass);
+	RegisterNativeProps(NativeProps_InterpolationPoint);
+	RegisterNativeProps(NativeProps_Projectile);
+	RegisterNativeProps(NativeProps_Teleporter);
+	RegisterNativeProps(NativeProps_Palette);
+	RegisterNativeProps(NativeProps_SpawnNotify);
+	RegisterNativeProps(NativeProps_Fragment);
+	RegisterNativeProps(NativeProps_WarpZoneInfo);
+	RegisterNativeProps(NativeProps_Console);
+	RegisterNativeProps(NativeProps_PlayerStart);
+	RegisterNativeProps(NativeProps_Pickup);
+	RegisterNativeProps(NativeProps_Brush);
+	RegisterNativeProps(NativeProps_ScoreBoard);
+	RegisterNativeProps(NativeProps_Spectator);
+	RegisterNativeProps(NativeProps_InventorySpot);
+	RegisterNativeProps(NativeProps_Decal);
+	RegisterNativeProps(NativeProps_PatrolPoint);
+	RegisterNativeProps(NativeProps_Counter);
+	RegisterNativeProps(NativeProps_Bitmap);
+	RegisterNativeProps(NativeProps_MapList);
+	RegisterNativeProps(NativeProps_Effects);
+	RegisterNativeProps(NativeProps_StatLogFile);
+	RegisterNativeProps(NativeProps_LevelSummary);
+	RegisterNativeProps(NativeProps_FractalTexture);
+	RegisterNativeProps(NativeProps_WaterTexture);
+	RegisterNativeProps(NativeProps_WaveTexture);
+	RegisterNativeProps(NativeProps_FireTexture);
+	RegisterNativeProps(NativeProps_WetTexture);
+	RegisterNativeProps(NativeProps_IceTexture);
+	RegisterNativeProps(NativeProps_ScriptedTexture);
+	RegisterNativeProps(NativeProps_Engine);
+	RegisterNativeProps(NativeProps_TriggerLight);
+	RegisterNativeProps(NativeProps_SpecialEvent);
+	RegisterNativeProps(NativeProps_RoundRobin);
+	RegisterNativeProps(NativeProps_MusicEvent);
+	RegisterNativeProps(NativeProps_HomeBase);
+	RegisterNativeProps(NativeProps_Dispatcher);
+	RegisterNativeProps(NativeProps_DemoRecSpectator);
+	RegisterNativeProps(NativeProps_DamageType);
+	RegisterNativeProps(NativeProps_Ambushpoint);
+	RegisterNativeProps(NativeProps_WarpZoneMarker);
+	RegisterNativeProps(NativeProps_LiftCenter);
+	RegisterNativeProps(NativeProps_RenderIterator);
+	RegisterNativeProps(NativeProps_InternetLink);
+	RegisterNativeProps(NativeProps_UdpLink);
+	RegisterNativeProps(NativeProps_TcpLink);
+	RegisterNativeProps(NativeProps_RMusic_Player);
+	if (packages->IsUnreal1())
+	{
+		RegisterNativeProps(NativeProps_PathNodeIterator);
+		RegisterNativeProps(NativeProps_PawnPathNodeIterator);
+	}
+	if (packages->IsUnreal1_227())
+	{
+		RegisterNativeProps(NativeProps_Light);
+		RegisterNativeProps(NativeProps_AnimationNotify);
+		RegisterNativeProps(NativeProps_WeaponMuzzleFlash);
+		RegisterNativeProps(NativeProps_WeaponAttachment);
+		RegisterNativeProps(NativeProps_DistantLightActor);
+		RegisterNativeProps(NativeProps_DynamicCorona);
+		RegisterNativeProps(NativeProps_XParticleEmitter);
+		RegisterNativeProps(NativeProps_XParticleForces);
+		RegisterNativeProps(NativeProps_VelocityForce);
+		RegisterNativeProps(NativeProps_KillParticleForce);
+		RegisterNativeProps(NativeProps_ParticleConcentrateForce);
+		RegisterNativeProps(NativeProps_XEmitter);
+		RegisterNativeProps(NativeProps_EmitterGarbageCollector);
+		RegisterNativeProps(NativeProps_XBeamEmitter);
+		RegisterNativeProps(NativeProps_XMeshEmitter);
+		RegisterNativeProps(NativeProps_XSpriteEmitter);
+		RegisterNativeProps(NativeProps_XTrailEmitter);
+		RegisterNativeProps(NativeProps_XWeatherEmitter);
+		RegisterNativeProps(NativeProps_XRainRestrictionVolume);
+		RegisterNativeProps(NativeProps_DynamicZoneInfo);
+		RegisterNativeProps(NativeProps_Projector);
+		RegisterNativeProps(NativeProps_StaticLightData);
+	}
+	if (packages->IsDeusEx())
+	{
+		RegisterNativeProps(NativeProps_ConEvent);
+		RegisterNativeProps(NativeProps_ConEventRandomLabel);
+		RegisterNativeProps(NativeProps_Conversation);
+		RegisterNativeProps(NativeProps_DeusExDecoration);
+		RegisterNativeProps(NativeProps_DeusExPlayer);
+		RegisterNativeProps(NativeProps_DeusExSaveInfo);
+		RegisterNativeProps(NativeProps_DumpLocation);
+		RegisterNativeProps(NativeProps_GameDirectory);
+		RegisterNativeProps(NativeProps_ParticleIterator);
+		RegisterNativeProps(NativeProps_ScriptedPawn);
+		RegisterNativeProps(NativeProps_DeusExTextParser);
+		RegisterNativeProps(NativeProps_BorderWindow);
+		RegisterNativeProps(NativeProps_ButtonWindow);
+		RegisterNativeProps(NativeProps_CheckboxWindow);
+		RegisterNativeProps(NativeProps_ClipWindow);
+		RegisterNativeProps(NativeProps_ComputerWindow);
+		RegisterNativeProps(NativeProps_EditWindow);
+		RegisterNativeProps(NativeProps_ExtString);
+		RegisterNativeProps(NativeProps_FlagBase);
+		RegisterNativeProps(NativeProps_GC);
+		RegisterNativeProps(NativeProps_LargeTextWindow);
+		RegisterNativeProps(NativeProps_ListWindow);
+		RegisterNativeProps(NativeProps_ModalWindow);
+		RegisterNativeProps(NativeProps_PlayerPawnExt);
+		RegisterNativeProps(NativeProps_RadioBoxWindow);
+		RegisterNativeProps(NativeProps_RootWindow);
+		RegisterNativeProps(NativeProps_ScaleManagerWindow);
+		RegisterNativeProps(NativeProps_ScaleWindow);
+		RegisterNativeProps(NativeProps_ScrollAreaWindow);
+		RegisterNativeProps(NativeProps_TextLogWindow);
+		RegisterNativeProps(NativeProps_TextWindow);
+		RegisterNativeProps(NativeProps_TileWindow);
+		RegisterNativeProps(NativeProps_ToggleWindow);
+		RegisterNativeProps(NativeProps_ViewportWindow);
+		RegisterNativeProps(NativeProps_Window);
+		RegisterNativeProps(NativeProps_ConAudioList);
+		RegisterNativeProps(NativeProps_ConCamera);
+		RegisterNativeProps(NativeProps_ConChoice);
+		RegisterNativeProps(NativeProps_ConEventAddCredits);
+		RegisterNativeProps(NativeProps_ConEventAddGoal);
+		RegisterNativeProps(NativeProps_ConEventAddNote);
+		RegisterNativeProps(NativeProps_ConEventAddSkillPoints);
+		RegisterNativeProps(NativeProps_ConEventAnimation);
+		RegisterNativeProps(NativeProps_ConEventCheckFlag);
+		RegisterNativeProps(NativeProps_ConEventCheckObject);
+		RegisterNativeProps(NativeProps_ConEventCheckPersona);
+		RegisterNativeProps(NativeProps_ConEventChoice);
+		RegisterNativeProps(NativeProps_ConEventComment);
+		RegisterNativeProps(NativeProps_ConEventJump);
+		RegisterNativeProps(NativeProps_ConEventMoveCamera);
+		RegisterNativeProps(NativeProps_ConEventSetFlag);
+		RegisterNativeProps(NativeProps_ConEventSpeech);
+		RegisterNativeProps(NativeProps_ConEventTrade);
+		RegisterNativeProps(NativeProps_ConEventTransferObject);
+		RegisterNativeProps(NativeProps_ConEventTrigger);
+		RegisterNativeProps(NativeProps_ConFlagRef);
+		RegisterNativeProps(NativeProps_ConHistory);
+		RegisterNativeProps(NativeProps_ConHistoryEvent);
+		RegisterNativeProps(NativeProps_ConItem);
+		RegisterNativeProps(NativeProps_ConListItem);
+		RegisterNativeProps(NativeProps_ConSpeech);
+		RegisterNativeProps(NativeProps_ConversationList);
+		RegisterNativeProps(NativeProps_ConversationMissionList);
+		RegisterNativeProps(NativeProps_Augmentation);
+		RegisterNativeProps(NativeProps_AugmentationManager);
+		RegisterNativeProps(NativeProps_DataVaultImageNote);
+		RegisterNativeProps(NativeProps_DeusExLevelInfo);
+		RegisterNativeProps(NativeProps_DeusExLog);
+		RegisterNativeProps(NativeProps_LaserIterator);
+		RegisterNativeProps(NativeProps_Skill);
+		RegisterNativeProps(NativeProps_SkillManager);
+		RegisterNativeProps(NativeProps_Flag);
+		RegisterNativeProps(NativeProps_FlagBool);
+		RegisterNativeProps(NativeProps_FlagByte);
+		RegisterNativeProps(NativeProps_FlagFloat);
+		RegisterNativeProps(NativeProps_FlagInt);
+		RegisterNativeProps(NativeProps_FlagName);
+		RegisterNativeProps(NativeProps_FlagRotator);
+		RegisterNativeProps(NativeProps_FlagVector);
+		RegisterNativeProps(NativeProps_TabGroupWindow);
+	}
+}

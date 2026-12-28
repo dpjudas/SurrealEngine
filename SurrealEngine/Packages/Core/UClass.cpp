@@ -98,7 +98,7 @@ void UClass::Load(ObjectStream* stream)
 		ClassConfigName = stream->ReadName();
 	}
 
-	PropertyData.Init(this);
+	PropertyData.Init(this, this); // TO DO: this may be wrong! Perhaps we need to allocate memory for the native part of class default object
 	PropertyData.Load(stream);
 
 	// Copy native UObject properties into the VM

@@ -3,10 +3,11 @@
 class PackageManager;
 
 void InitPropertyOffsets(PackageManager* packages);
+void InitNativeClassProperties(PackageManager* packages);
 
 struct PropertyDataOffset
 {
-	size_t DataOffset = ~(size_t)0;
+	ptrdiff_t DataOffset = (ptrdiff_t)0x7fff'ffff;
 	uint32_t BitfieldMask = 1;
 };
 

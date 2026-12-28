@@ -316,6 +316,7 @@ PackageManager::PackageManager(const GameLaunchInfo& launchInfo) : launchInfo(la
 	gameRootFolderPath = fs::path(launchInfo.gameRootFolder);
 	gameSystemFolderPath = gameRootFolderPath / "System";
 
+	InitNativeClassProperties(this);
 	RegisterNativeClasses();
 	CreateTransientPackage();
 	RegisterFunctions();

@@ -150,16 +150,32 @@ typedef UPropertyT<int> UAbstractProperty;
 
 inline void* PropertyDataBlock::Ptr(const UProperty* prop)
 {
-	size_t offset = prop->DataOffset.DataOffset;
-	if (offset < Size)
-		return static_cast<uint8_t*>(Data) + offset;
-	Exception::Throw("Property offset out of bounds!");
+	ptrdiff_t offset = prop->DataOffset.DataOffset;
+	if (offset < 0)
+	{
+		// Native property
+		return (*static_cast<uint8_t**>(Data)) - offset;
+	}
+	else
+	{
+		if (offset < (ptrdiff_t)Size)
+			return static_cast<uint8_t*>(Data) + offset;
+		Exception::Throw("Property offset out of bounds!");
+	}
 }
 
 inline const void* PropertyDataBlock::Ptr(const UProperty* prop) const
 {
-	size_t offset = prop->DataOffset.DataOffset;
-	if (offset < Size)
-		return static_cast<const uint8_t*>(Data) + offset;
-	Exception::Throw("Property offset out of bounds!");
+	ptrdiff_t offset = prop->DataOffset.DataOffset;
+	if (offset < 0)
+	{
+		// Native property
+		return (*static_cast<uint8_t**>(Data)) - offset;
+	}
+	else
+	{
+		if (offset < (ptrdiff_t)Size)
+			return static_cast<const uint8_t*>(Data) + offset;
+		Exception::Throw("Property offset out of bounds!");
+	}
 }

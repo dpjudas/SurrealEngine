@@ -240,17 +240,17 @@ public:
 	PropertyDataBlock() = default;
 	~PropertyDataBlock() { Reset(); }
 
-	void Init(UClass* cls);
+	void Init(UClass* cls, UObject* instance);
 	void Load(ObjectStream* stream);
 	void Save(PackageStreamWriter* stream, PropertyDataBlock* defaultBlock);
 
 	inline void* Ptr(const UProperty* prop);
-	inline void* Ptr(size_t offset);
+	inline void* Ptr(ptrdiff_t offset);
 	inline const void* Ptr(const UProperty* prop) const;
-	inline const void* Ptr(size_t offset) const;
+	inline const void* Ptr(ptrdiff_t offset) const;
 
 	template<typename T>
-	T& Value(size_t offset) { return *reinterpret_cast<T*>(static_cast<uint8_t*>(Data) + offset); }
+	T& Value(ptrdiff_t offset);
 
 	void* Data = nullptr;
 	size_t Size = 0;
@@ -404,13 +404,13 @@ public:
 	static NameString GetUClassName(UObject* obj);
 	static NameString GetUClassFullName(UObject* obj);
 
-	UClass*& uc_Class() { return Value<UClass*>(PropOffsets_Object.Class); } // native
-	NameString& uc_Name() { return Value<NameString>(PropOffsets_Object.Name); } // native
-	int& uc_ObjectFlags() { return Value<int>(PropOffsets_Object.ObjectFlags); } // native
-	int& uc_ObjectInternal() { return Value<int>(PropOffsets_Object.ObjectInternal); } // native, not available in 227
 	UObject*& Outer() { return Value<UObject*>(PropOffsets_Object.Outer); } // native
 	int& ObjectIndex() { return Value<int>(PropOffsets_Object.ObjectIndex); }
 	UObject*& ObjectArchetype() { return Value<UObject*>(PropOffsets_Object.ObjectArchetype); }
+
+	UObject* uc_Outer = {};
+	int uc_ObjectIndex = {};
+	UObject* uc_ObjectArchetype = {};
 
 private:
 	GCAllocation* Mark(GCAllocation* marklist) override;
@@ -459,16 +459,38 @@ Array<T*> Package::GetAllObjects()
 	return objects;
 }
 
-inline void* PropertyDataBlock::Ptr(size_t offset)
+inline void* PropertyDataBlock::Ptr(ptrdiff_t offset)
 {
-	if (offset < Size)
-		return static_cast<uint8_t*>(Data) + offset;
-	Exception::Throw("Property offset out of bounds!");
+	if (offset < 0)
+	{
+		// Native property
+		return (*static_cast<uint8_t**>(Data)) - offset;
+	}
+	else
+	{
+		if (offset < (ptrdiff_t)Size)
+			return static_cast<uint8_t*>(Data) + offset;
+		Exception::Throw("Property offset out of bounds!");
+	}
 }
 
-inline const void* PropertyDataBlock::Ptr(size_t offset) const
+inline const void* PropertyDataBlock::Ptr(ptrdiff_t offset) const
 {
-	if (offset < Size)
-		return static_cast<const uint8_t*>(Data) + offset;
-	Exception::Throw("Property offset out of bounds!");
+	if (offset < 0)
+	{
+		// Native property
+		return (*static_cast<uint8_t**>(Data)) - offset;
+	}
+	else
+	{
+		if (offset < (ptrdiff_t)Size)
+			return static_cast<const uint8_t*>(Data) + offset;
+		Exception::Throw("Property offset out of bounds!");
+	}
+}
+
+template<typename T>
+T& PropertyDataBlock::Value(ptrdiff_t offset)
+{
+	return *reinterpret_cast<T*>(static_cast<uint8_t*>(Data) + offset);
 }
