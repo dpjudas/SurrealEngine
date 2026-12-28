@@ -111,6 +111,9 @@ public:
 
 	static void ThrowIfTypeMismatch(const PropertyHeader& header, UnrealPropertyType type);
 
+	inline void* Ptr(void* data);
+	inline const void* Ptr(const void* data) const;
+
 	int ArrayDimension = 1;
 	PropertyFlags PropFlags = {};
 	NameString Category;
@@ -148,6 +151,34 @@ public:
 // Dummy property class so we can keep the virtual functions in UProperty abstract
 typedef UPropertyT<int> UAbstractProperty;
 
+inline void* UProperty::Ptr(void* data)
+{
+	ptrdiff_t offset = DataOffset.DataOffset;
+	if (offset < 0)
+	{
+		// Native property
+		return (*static_cast<uint8_t**>(data)) - offset;
+	}
+	else
+	{
+		return static_cast<uint8_t*>(data) + offset;
+	}
+}
+
+inline const void* UProperty::Ptr(const void* data) const
+{
+	ptrdiff_t offset = DataOffset.DataOffset;
+	if (offset < 0)
+	{
+		// Native property
+		return (*static_cast<const uint8_t*const*>(data)) - offset;
+	}
+	else
+	{
+		return static_cast<const uint8_t*>(data) + offset;
+	}
+}
+
 inline void* PropertyDataBlock::Ptr(const UProperty* prop)
 {
 	ptrdiff_t offset = prop->DataOffset.DataOffset;
@@ -170,7 +201,7 @@ inline const void* PropertyDataBlock::Ptr(const UProperty* prop) const
 	if (offset < 0)
 	{
 		// Native property
-		return (*static_cast<uint8_t**>(Data)) - offset;
+		return (*static_cast<const uint8_t*const*>(Data)) - offset;
 	}
 	else
 	{

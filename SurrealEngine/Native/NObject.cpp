@@ -815,7 +815,7 @@ void NObject::FindObjectIndex_U227(int Index, UObject*& ReturnValue)
 	{
 		auto currObject = dynamic_cast<UObject*>(*objIterator);
 
-		if (currObject->ObjectIndex() == Index)
+		if (currObject->ObjectIndex == Index)
 		{
 			ReturnValue = currObject;
 			return;

@@ -1,15 +1,21 @@
 #pragma once
 
+#include <cstdint>
+
 class PackageManager;
+class UStruct;
+class NameString;
 
 void InitPropertyOffsets(PackageManager* packages);
 void InitNativeClassProperties(PackageManager* packages);
 
 struct PropertyDataOffset
 {
-	ptrdiff_t DataOffset = (ptrdiff_t)0x7fff'ffff;
+	ptrdiff_t DataOffset = 0x7fff'ffff;
 	uint32_t BitfieldMask = 1;
 };
+
+PropertyDataOffset FindNativePropertyOffset(UStruct* cls, const NameString& propName);
 
 struct PropertyOffsets_Object
 {

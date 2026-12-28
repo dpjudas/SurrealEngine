@@ -404,13 +404,9 @@ public:
 	static NameString GetUClassName(UObject* obj);
 	static NameString GetUClassFullName(UObject* obj);
 
-	UObject*& Outer() { return Value<UObject*>(PropOffsets_Object.Outer); } // native
-	int& ObjectIndex() { return Value<int>(PropOffsets_Object.ObjectIndex); }
-	UObject*& ObjectArchetype() { return Value<UObject*>(PropOffsets_Object.ObjectArchetype); }
-
-	UObject* uc_Outer = {};
-	int uc_ObjectIndex = {};
-	UObject* uc_ObjectArchetype = {};
+	UObject* Outer = {};
+	int ObjectIndex = {};
+	UObject* ObjectArchetype = {};
 
 private:
 	GCAllocation* Mark(GCAllocation* marklist) override;

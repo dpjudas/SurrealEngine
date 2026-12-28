@@ -81,7 +81,7 @@ void Frame::InitVariables()
 		{
 			for (UProperty* prop : Func->Properties)
 			{
-				prop->ConstructArray(static_cast<uint8_t*>(Variables) + prop->DataOffset.DataOffset);
+				prop->ConstructArray(prop->Ptr(Variables));
 			}
 		}
 		else
@@ -103,7 +103,7 @@ void Frame::DeinitVariables()
 		{
 			for (UProperty* prop : Func->Properties)
 			{
-				prop->DestructArray(static_cast<uint8_t*>(Variables) + prop->DataOffset.DataOffset);
+				prop->DestructArray(prop->Ptr(Variables));
 			}
 		}
 		else
@@ -997,7 +997,7 @@ ExpressionEvalResult Frame::RunExpr(Expression* statementExpr, UObject* self, UO
 						true);
 
 					if (outer.GetType() != ExpressionValueType::Nothing)
-						newObj->Outer() = outer.ToObject();
+						newObj->Outer = outer.ToObject();
 
 					PushValue(ExpressionValue::ObjectValue(newObj));
 					PopExpr();

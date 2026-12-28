@@ -400,9 +400,13 @@ inline ExpressionValue ExpressionValue::PropertyValue(UProperty* prop)
 inline ExpressionValue ExpressionValue::Variable(void* data, UProperty* prop)
 {
 	if (data)
-		return ExpressionValue(static_cast<uint8_t*>(data) + prop->DataOffset.DataOffset, prop);
+	{
+		return ExpressionValue(prop->Ptr(data), prop);
+	}
 	else
+	{
 		return ExpressionValue(ExpressionValueType::Nothing);
+	}
 }
 
 inline void ExpressionValue::Store(const ExpressionValue& rvalue)
@@ -424,9 +428,7 @@ inline void ExpressionValue::Store(const ExpressionValue& rvalue)
 		if (UStruct* Struct = VariableProperty ? static_cast<UStructProperty*>(VariableProperty)->Struct : GetStructValue()->Struct)
 		{
 			for (UProperty* prop : Struct->Properties)
-				prop->CopyArray(
-					static_cast<uint8_t*>(Ptr) + prop->DataOffset.DataOffset,
-					static_cast<uint8_t*>(rvalue.Ptr) + prop->DataOffset.DataOffset);
+				prop->CopyArray(prop->Ptr(Ptr), prop->Ptr(rvalue.Ptr));
 		}
 		break;
 	case ExpressionValueType::ValueArray:

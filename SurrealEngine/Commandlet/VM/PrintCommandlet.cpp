@@ -167,7 +167,7 @@ std::vector<std::pair<std::string, std::string>> PrintCommandlet::FindProperties
 		{
 			if (prop->Name == chunks[0])
 			{
-				void* ptr = (uint8_t*)frame->GetVariables() + prop->DataOffset.DataOffset;
+				void* ptr = prop->Ptr(frame->GetVariables());
 				if (UObject::TryCast<UObjectProperty>(prop) || UObject::TryCast<UClassProperty>(prop))
 				{
 					obj = *(UObject**)ptr;
@@ -201,7 +201,7 @@ std::vector<std::pair<std::string, std::string>> PrintCommandlet::FindProperties
 		{
 			if (prop->Name == chunks[0])
 			{
-				void* ptr = ((uint8_t*)frame->GetUObject()->PropertyData.Data) + prop->DataOffset.DataOffset;
+				void* ptr = frame->GetUObject()->GetProperty(prop);
 				if (UObject::TryCast<UObjectProperty>(prop) || UObject::TryCast<UClassProperty>(prop))
 				{
 					obj = *(UObject**)ptr;

@@ -76,40 +76,48 @@ void UStruct::Load(ObjectStream* stream)
 	{
 		child->LoadNow();
 
-		if (UProperty* prop = UObject::TryCast<UBoolProperty>(child))
+		if (UProperty* prop = UObject::TryCast<UProperty>(child))
 		{
-			if (prop->ArrayDimension > 1)
-				throw std::runtime_error("Bool properties with ArrayDimension larger than 1 not supported");
-
-			// Pack bool properties into 32 bit bitfields
-			properties.push_back(prop);
-			if (bitfieldMask == 1 || bitfieldMask == (1ULL << 32))
+			PropertyDataOffset nativeOffset = FindNativePropertyOffset(this, prop->Name);
+			if (nativeOffset.DataOffset != 0x7fff'ffff)
 			{
-				size_t alignment = prop->ElementAlignment();
-				size_t size = prop->ElementSize();
-				prop->DataOffset.DataOffset = (offset + alignment - 1) / alignment * alignment;
-				prop->DataOffset.BitfieldMask = 1;
-				bitfieldMask = 2;
-				offset = prop->DataOffset.DataOffset + size;
-				structAlignment = std::max(structAlignment, alignment);
+				prop->DataOffset = nativeOffset;
+			}
+			else if (UObject::TryCast<UBoolProperty>(prop))
+			{
+				if (prop->ArrayDimension > 1)
+					throw std::runtime_error("Bool properties with ArrayDimension larger than 1 not supported");
+
+				// Pack bool properties into 32 bit bitfields
+				if (bitfieldMask == 1 || bitfieldMask == (1ULL << 32))
+				{
+					size_t alignment = prop->ElementAlignment();
+					size_t size = prop->ElementSize();
+					prop->DataOffset.DataOffset = (offset + alignment - 1) / alignment * alignment;
+					prop->DataOffset.BitfieldMask = 1;
+					bitfieldMask = 2;
+					offset = prop->DataOffset.DataOffset + size;
+					structAlignment = std::max(structAlignment, alignment);
+				}
+				else
+				{
+					prop->DataOffset.DataOffset = offset - prop->ElementSize();
+					prop->DataOffset.BitfieldMask = (uint32_t)bitfieldMask;
+					bitfieldMask <<= 1;
+				}
 			}
 			else
 			{
-				prop->DataOffset.DataOffset = offset - prop->ElementSize();
-				prop->DataOffset.BitfieldMask = (uint32_t)bitfieldMask;
-				bitfieldMask <<= 1;
-			}
-		}
-		else if (UProperty* prop = UObject::TryCast<UProperty>(child))
-		{
-			properties.push_back(prop);
-			bitfieldMask = 1;
+				bitfieldMask = 1;
 
-			size_t alignment = prop->ArrayAlignment();
-			size_t size = prop->ArraySize();
-			prop->DataOffset.DataOffset = (offset + alignment - 1) / alignment * alignment;
-			offset = prop->DataOffset.DataOffset + size;
-			structAlignment = std::max(structAlignment, alignment);
+				size_t alignment = prop->ArrayAlignment();
+				size_t size = prop->ArraySize();
+				prop->DataOffset.DataOffset = (offset + alignment - 1) / alignment * alignment;
+				offset = prop->DataOffset.DataOffset + size;
+				structAlignment = std::max(structAlignment, alignment);
+			}
+
+			properties.push_back(prop);
 		}
 		else if (UStruct* childstruct = UObject::TryCast<UStruct>(child))
 		{
@@ -171,9 +179,7 @@ bool UStruct::IsEqual(const void* v1, const void* v2)
 {
 	for (UProperty* prop : Properties)
 	{
-		if (!prop->CompareArray(
-			static_cast<const uint8_t*>(v1) + prop->DataOffset.DataOffset,
-			static_cast<const uint8_t*>(v2) + prop->DataOffset.DataOffset))
+		if (!prop->CompareArray(prop->Ptr(v1), prop->Ptr(v2)))
 		{
 			return false;
 		}

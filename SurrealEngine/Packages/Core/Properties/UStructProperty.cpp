@@ -49,8 +49,7 @@ void UStructProperty::LoadStructMemberValue(void* data, ObjectStream* stream)
 
 	for (UProperty* fieldprop : Struct->Properties)
 	{
-		void* fielddata = (uint8_t*)data + fieldprop->DataOffset.DataOffset;
-		fieldprop->LoadStructMemberValue(fielddata, stream);
+		fieldprop->LoadStructMemberValue(fieldprop->Ptr(data), stream);
 	}
 }
 
@@ -72,8 +71,7 @@ void UStructProperty::SaveStructMemberValue(void* data, PackageStreamWriter* str
 
 	for (UProperty* fieldprop : Struct->Properties)
 	{
-		void* fielddata = (uint8_t*)data + fieldprop->DataOffset.DataOffset;
-		fieldprop->SaveStructMemberValue(fielddata, stream);
+		fieldprop->SaveStructMemberValue(fieldprop->Ptr(data), stream);
 	}
 }
 
@@ -93,7 +91,7 @@ void UStructProperty::ConstructElement(void* data)
 	{
 		for (UProperty* prop : Struct->Properties)
 		{
-			prop->ConstructArray(static_cast<uint8_t*>(data) + prop->DataOffset.DataOffset);
+			prop->ConstructArray(prop->Ptr(data));
 		}
 	}
 }
@@ -104,9 +102,7 @@ void UStructProperty::CopyConstructElement(void* data, const void* src)
 	{
 		for (UProperty* prop : Struct->Properties)
 		{
-			prop->CopyConstructArray(
-				static_cast<uint8_t*>(data) + prop->DataOffset.DataOffset,
-				static_cast<const uint8_t*>(src) + prop->DataOffset.DataOffset);
+			prop->CopyConstructArray(prop->Ptr(data), prop->Ptr(src));
 		}
 	}
 }
@@ -117,9 +113,7 @@ void UStructProperty::CopyElement(void* data, const void* src)
 	{
 		for (UProperty* prop : Struct->Properties)
 		{
-			prop->CopyArray(
-				static_cast<uint8_t*>(data) + prop->DataOffset.DataOffset,
-				static_cast<const uint8_t*>(src) + prop->DataOffset.DataOffset);
+			prop->CopyArray(prop->Ptr(data), prop->Ptr(src));
 		}
 	}
 }
@@ -130,7 +124,7 @@ void UStructProperty::DestructElement(void* data)
 	{
 		for (UProperty* prop : Struct->Properties)
 		{
-			prop->DestructArray(static_cast<uint8_t*>(data) + prop->DataOffset.DataOffset);
+			prop->DestructArray(prop->Ptr(data));
 		}
 	}
 }
@@ -146,9 +140,7 @@ bool UStructProperty::CompareLessElement(const void* v1, const void* v2)
 	{
 		for (UProperty* prop : Struct->Properties)
 		{
-			if (prop->CompareLessArray(
-				static_cast<const uint8_t*>(v1) + prop->DataOffset.DataOffset,
-				static_cast<const uint8_t*>(v2) + prop->DataOffset.DataOffset))
+			if (prop->CompareLessArray(prop->Ptr(v1), prop->Ptr(v2)))
 			{
 				return true;
 			}
@@ -163,7 +155,7 @@ GCAllocation* UStructProperty::MarkPropertyElement(GCAllocation* marklist, void*
 	{
 		for (UProperty* prop : Struct->Properties)
 		{
-			marklist = prop->MarkPropertyElement(marklist, static_cast<uint8_t*>(data) + prop->DataOffset.DataOffset);
+			marklist = prop->MarkPropertyElement(marklist, prop->Ptr(data));
 		}
 	}
 	return marklist;
@@ -201,12 +193,10 @@ void UStructProperty::GetExportText(std::string& buf, const std::string& whitesp
 		if (fieldprop == nullptr)
 			continue;
 
-		size_t offset = fieldprop->DataOffset.DataOffset;
-
 		for (int k = 0; k < fieldprop->ArrayDimension; k++)
 		{
-			uint8_t* objsubval = objval + offset;
-			uint8_t* defsubval = (defval) ? defval + offset : nullptr;
+			void* objsubval = fieldprop->Ptr(objval);
+			void* defsubval = defval ? fieldprop->Ptr(defval) : nullptr;
 			fieldprop->GetExportText(innerbuf, "", objsubval, defsubval, k);
 
 			if (innerbuf.length() > 0)
@@ -239,7 +229,7 @@ std::string UStructProperty::GetValueAsString(const void* data)
 					print += ", ";
 				print += fieldprop->Name.ToString();
 				print += "=";
-				print += fieldprop->GetValueAsString(d + fieldprop->DataOffset.DataOffset);
+				print += fieldprop->GetValueAsString(fieldprop->Ptr(d));
 			}
 		}
 		return "(" + print + ")";

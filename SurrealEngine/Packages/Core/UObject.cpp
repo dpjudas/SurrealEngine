@@ -575,7 +575,8 @@ void PropertyDataBlock::Reset()
 		for (auto& it : Class->Properties)
 		{
 			UProperty* prop = it.second;
-			prop->Destruct(Ptr(prop));
+			if (prop->DataOffset.DataOffset >= 0)
+				prop->Destruct(Ptr(prop));
 		}
 	}*/
 	AlignedFree(Data);
@@ -593,21 +594,30 @@ void PropertyDataBlock::Init(UClass* cls, UObject* instance)
 	Size = cls->StructSize;
 	Data = AlignedAlloc(cls->StructAlignment, cls->StructSize);
 
+	// Place the pointer to the c++ instance of the object where ObjectInternal is located
+	*static_cast<UObject**>(Data) = instance;
+
 	for (UProperty* prop : cls->Properties)
 	{
+		if (prop->DataOffset.DataOffset >= 0 && prop->DataOffset.DataOffset < sizeof(UObject*))
+			continue; // Ignore ObjectInternal as we used that for the instance
+
 #ifdef _DEBUG
-		if (prop->DataOffset.DataOffset + prop->ArraySize() > cls->StructSize)
+		if (prop->DataOffset.DataOffset >= 0 && prop->DataOffset.DataOffset + prop->ArraySize() > cls->StructSize)
 			Exception::Throw("Memory corruption detected!");
 #endif
 
 		if (!isDefaultBlock)
 		{
 			// This is an object instance.
-			// Copy all properties over from the class default block.
-			if (prop->DataOffset.DataOffset < 0)
-				prop->CopyArray(Ptr(prop), cls->PropertyData.Ptr(prop));
-			else
-				prop->CopyConstructArray(Ptr(prop), cls->PropertyData.Ptr(prop));
+			// Copy all properties over from the class default block, except those we already initialized.
+			if (prop->Name != "Class" && prop->Name != "Name" && prop->Name != "ObjectFlags")
+			{
+				if (prop->DataOffset.DataOffset < 0)
+					prop->CopyArray(Ptr(prop), cls->PropertyData.Ptr(prop));
+				else
+					prop->CopyConstructArray(Ptr(prop), cls->PropertyData.Ptr(prop));
+			}
 		}
 		else
 		{
@@ -618,8 +628,8 @@ void PropertyDataBlock::Init(UClass* cls, UObject* instance)
 			{
 				// Native property
 				// To do: we don't know if it comes from the base class
-				if (cls->BaseStruct/* && -prop->DataOffset.DataOffset < (ptrdiff_t)cls->BaseStruct->PropertyData.Size*/)
-					prop->CopyArray(Ptr(prop), cls->BaseStruct->PropertyData.Ptr(prop));
+				//if (cls->BaseStruct/* && -prop->DataOffset.DataOffset < (ptrdiff_t)cls->BaseStruct->PropertyData.Size*/)
+				//	prop->CopyArray(Ptr(prop), cls->BaseStruct->PropertyData.Ptr(prop));
 			}
 			else
 			{
@@ -631,9 +641,6 @@ void PropertyDataBlock::Init(UClass* cls, UObject* instance)
 			}
 		}
 	}
-
-	// Place the pointer to the c++ instance of the object where ObjectInternal is located
-	*static_cast<UObject**>(Data) = instance;
 }
 
 void PropertyDataBlock::Load(ObjectStream* stream)

@@ -54,11 +54,19 @@ UClass::UClass(NameString name, UClass* base, ObjectFlags flags) : UState(std::m
 		size_t structAlignment = 1;
 		for (UProperty* prop : Properties)
 		{
-			size_t alignment = prop->ArrayAlignment();
-			size_t size = prop->ArraySize();
-			prop->DataOffset.DataOffset = (offset + alignment - 1) / alignment * alignment;
-			offset = prop->DataOffset.DataOffset + size;
-			structAlignment = std::max(structAlignment, alignment);
+			PropertyDataOffset nativeOffset = FindNativePropertyOffset(this, prop->Name);
+			if (nativeOffset.DataOffset != 0x7fff'ffff)
+			{
+				prop->DataOffset = nativeOffset;
+			}
+			else
+			{
+				size_t alignment = prop->ArrayAlignment();
+				size_t size = prop->ArraySize();
+				prop->DataOffset.DataOffset = (offset + alignment - 1) / alignment * alignment;
+				offset = prop->DataOffset.DataOffset + size;
+				structAlignment = std::max(structAlignment, alignment);
+			}
 		}
 		StructAlignment = structAlignment;
 		StructSize = offset;
@@ -239,7 +247,7 @@ void UClass::LoadProperties(PropertyDataBlock* propertyBlock)
 				std::string value;
 				if (AllFlags(prop->PropFlags, PropertyFlags::GlobalConfig))
 				{
-					if (UClass* outer = UObject::TryCast<UClass>(prop->Outer()))
+					if (UClass* outer = UObject::TryCast<UClass>(prop->Outer))
 					{
 						NameString outerSectionName = outer->package->GetPackageName().ToString() + "." + outer->Name.ToString();
 						NameString outerConfigName = outer->ClassConfigName;
@@ -315,7 +323,7 @@ void UClass::LoadProperties(PropertyDataBlock* propertyBlock)
 						for (UProperty* member : structprop->Struct->Properties)
 						{
 							std::string membervalue = values[member->Name];
-							void* memberptr = static_cast<uint8_t*>(ptr) + member->DataOffset.DataOffset;
+							void* memberptr = member->Ptr(ptr);
 							if (auto byteprop = UObject::TryCast<UByteProperty>(member))
 							{
 								if (!membervalue.empty() && membervalue.front() >= '0' && membervalue.front() <= '9')
@@ -423,7 +431,7 @@ void UClass::SaveProperties(PropertyDataBlock* propertyBlock)
 				{
 					if (AnyFlags(prop->PropFlags, PropertyFlags::GlobalConfig))
 					{
-						if (UClass* outer = UObject::TryCast<UClass>(prop->Outer()))
+						if (UClass* outer = UObject::TryCast<UClass>(prop->Outer))
 						{
 							NameString outerSectionName = outer->package->GetPackageName().ToString() + "." + outer->Name.ToString();
 							NameString outerConfigName = outer->ClassConfigName;
@@ -459,7 +467,7 @@ void UClass::SaveProperties(PropertyDataBlock* propertyBlock)
 	{
 		if (AnyFlags(prop->PropFlags, PropertyFlags::GlobalConfig))
 		{
-			if (UClass* declaring = UObject::TryCast<UClass>(prop->Outer()))
+			if (UClass* declaring = UObject::TryCast<UClass>(prop->Outer))
 			{
 				bool known = false;
 				for (UStruct* root : propagationRoots)

@@ -107,7 +107,7 @@ void UActor::TickLadder(float elapsed)
 		if (hit.Actor == Level() && hit.Node && hit.Node->Surf >= 0)
 		{
 			const BspSurface& surface = XLevel()->Model->Surfaces[hit.Node->Surf];
-			if (surface.Material && surface.Material->Outer() && surface.Material->Outer()->Name == "Ladder")
+			if (surface.Material && surface.Material->Outer && surface.Material->Outer->Name == "Ladder")
 			{
 				foundLadder = true;
 				break;
@@ -182,7 +182,7 @@ void UActor::TickWalking(float elapsed)
 			if (engine->LaunchInfo.IsDeusEx() && hit.Actor == Level() && hit.Node && hit.Node->Surf >= 0)
 			{
 				const BspSurface& surface = engine->Level->Model->Surfaces[hit.Node->Surf];
-				if (surface.Material && surface.Material->Outer() && surface.Material->Outer()->Name == "Ladder")
+				if (surface.Material && surface.Material->Outer && surface.Material->Outer->Name == "Ladder")
 				{
 					LadderMode = true;
 					LadderDirection = -hit.Normal;

@@ -217,7 +217,7 @@ int PackageWriter::GetObjectReference(UObject* obj)
 			entry.ObjClass = GetObjectReference(obj->Class);
 		entry.ObjName = GetNameIndex(obj->Name);
 		entry.ObjFlags = obj->Flags;
-		entry.ObjOuter = GetObjectReference(obj->Outer());
+		entry.ObjOuter = GetObjectReference(obj->Outer);
 
 		ExportTable.push_back(entry);
 		ExportObjects.push_back(obj);
@@ -231,8 +231,8 @@ int PackageWriter::GetObjectReference(UObject* obj)
 		ImportTableEntry entry = {};
 		entry.ClassName = GetNameIndex(obj->Class->Name);
 		entry.ClassPackage = GetNameIndex(obj->Class->package->Name);
-		if (obj->Outer())
-			entry.ObjOuter = GetObjectReference(obj->Outer());
+		if (obj->Outer)
+			entry.ObjOuter = GetObjectReference(obj->Outer);
 		else
 			entry.ObjOuter = GetPackageReference(obj->package->Name);
 		entry.ObjName = GetNameIndex(obj->Name);

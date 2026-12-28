@@ -24,7 +24,7 @@ bool AllObjectsIterator::Next()
 
 		++m_Iterator;
 
-		if (currentObject && currentObject->IsA(BaseClass->Name) && (!InOuter || InOuter == currentObject->Outer()))
+		if (currentObject && currentObject->IsA(BaseClass->Name) && (!InOuter || InOuter == currentObject->Outer))
 		{
 			*ReturnValue = currentObject;
 			return true;
@@ -455,7 +455,7 @@ bool TraceTextureIterator::Next()
 		if (foundTexture)
 		{
 			*TexName = foundTexture->Name;
-			*TexGroup = foundTexture->Outer() ? foundTexture->Outer()->Name : "";
+			*TexGroup = foundTexture->Outer ? foundTexture->Outer->Name : "";
 			*flags = foundTexture->PolyFlags();
 			return true;
 		}

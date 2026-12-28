@@ -17,7 +17,7 @@ void LocalsCommandlet::OnCommand(DebuggerApp* console, const std::string& args)
 	{
 		for (UProperty* prop : frame->GetFunc()->Properties)
 		{
-			void* ptr = (uint8_t*)frame->GetVariables() + prop->DataOffset.DataOffset;
+			void* ptr = prop->Ptr(frame->GetVariables());
 			for (int i = 0; i < prop->ArrayDimension; i++)
 			{
 				std::string name = prop->Name.ToString();

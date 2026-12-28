@@ -189,7 +189,7 @@ void ExpressionEvaluator::Expr(NewExpression* expr)
 		true);
 
 	if (outer.GetType() != ExpressionValueType::Nothing)
-		newObj->Outer() = outer.ToObject();
+		newObj->Outer = outer.ToObject();
 
 	Result.Value = ExpressionValue::ObjectValue(newObj);
 }

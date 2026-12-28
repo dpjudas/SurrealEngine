@@ -5780,17 +5780,18 @@ struct NativeClassProperty
 {
 	const char* className;
 	const char* propName;
-	ptrdiff_t offset;
+	PropertyDataOffset offset;
 };
 
-#define NATIVE_CLS_PROP(clsname, propname) { #clsname, #propname, offsetof(U##clsname, uc_##propname) }
-#define NATIVE_CLS_PROP2(clsname, propname, varname) { #clsname, #propname, offsetof(U##clsname, varname) }
-#define NATIVE_CLS_PROP_NOVAR(clsname, propname) { #clsname, #propname, 0 }
+#define NATIVE_CLS_PROP(clsname, propname) { #clsname, #propname, PropertyDataOffset { -(ptrdiff_t)offsetof(U##clsname, propname), 1 } }
+#define NATIVE_CLS_PROP2(clsname, propname, varname) { #clsname, #propname, PropertyDataOffset { -(ptrdiff_t)offsetof(U##clsname, varname), 1 } }
+#define NATIVE_CLS_PROP_NOVAR(clsname, propname) { #clsname, #propname, PropertyDataOffset{ 0x7fff'ffff, 1} }
+#define NATIVE_CLS_PROP_BOOL(clsname, propname, varname, bit) { #clsname, #propname, PropertyDataOffset { -(ptrdiff_t)offsetof(U##clsname, varname), 1 << bit } }
 
-NativeClassProperty NativeProps_Object[] =
+static NativeClassProperty NativeProps_Object[] =
 {
-	NATIVE_CLS_PROP2(Object, Class, Class),
-	NATIVE_CLS_PROP2(Object, Name, Name),
+	NATIVE_CLS_PROP(Object, Class),
+	NATIVE_CLS_PROP(Object, Name),
 	NATIVE_CLS_PROP2(Object, ObjectFlags, Flags),
 	NATIVE_CLS_PROP(Object, Outer),
 
@@ -5799,7 +5800,7 @@ NativeClassProperty NativeProps_Object[] =
 	NATIVE_CLS_PROP(Object, ObjectArchetype),
 };
 
-NativeClassProperty NativeProps_Commandlet[] =
+static NativeClassProperty NativeProps_Commandlet[] =
 {
 	NATIVE_CLS_PROP_NOVAR(Commandlet, HelpCmd),
 	NATIVE_CLS_PROP_NOVAR(Commandlet, HelpDesc),
@@ -5816,7 +5817,7 @@ NativeClassProperty NativeProps_Commandlet[] =
 	NATIVE_CLS_PROP_NOVAR(Commandlet, ShowErrorCount),
 };
 
-NativeClassProperty NativeProps_Actor[] =
+static NativeClassProperty NativeProps_Actor[] =
 {
 	NATIVE_CLS_PROP_NOVAR(Actor, Acceleration),
 	NATIVE_CLS_PROP_NOVAR(Actor, AmbientGlow),
@@ -6070,7 +6071,7 @@ NativeClassProperty NativeProps_Actor[] =
 	NATIVE_CLS_PROP_NOVAR(Actor, bRepMesh),
 };
 
-NativeClassProperty NativeProps_Pawn[] =
+static NativeClassProperty NativeProps_Pawn[] =
 {
 	NATIVE_CLS_PROP_NOVAR(Pawn, AccelRate),
 	NATIVE_CLS_PROP_NOVAR(Pawn, AirControl),
@@ -6250,7 +6251,7 @@ NativeClassProperty NativeProps_Pawn[] =
 	NATIVE_CLS_PROP_NOVAR(Pawn, bDoAutoSerpentine),
 };
 
-NativeClassProperty NativeProps_PlayerPawn[] =
+static NativeClassProperty NativeProps_PlayerPawn[] =
 {
 	NATIVE_CLS_PROP_NOVAR(PlayerPawn, AppliedBob),
 	NATIVE_CLS_PROP_NOVAR(PlayerPawn, Bob),
@@ -6394,7 +6395,7 @@ NativeClassProperty NativeProps_PlayerPawn[] =
 	NATIVE_CLS_PROP_NOVAR(PlayerPawn, verttimer),
 };
 
-NativeClassProperty NativeProps_LevelInfo[] =
+static NativeClassProperty NativeProps_LevelInfo[] =
 {
 	NATIVE_CLS_PROP_NOVAR(LevelInfo, AIProfile),
 	NATIVE_CLS_PROP_NOVAR(LevelInfo, Author),
@@ -6467,13 +6468,13 @@ NativeClassProperty NativeProps_LevelInfo[] =
 	NATIVE_CLS_PROP_NOVAR(LevelInfo, ReplicationTarget),
 };
 
-NativeClassProperty NativeProps_Light[] =
+static NativeClassProperty NativeProps_Light[] =
 {
 	NATIVE_CLS_PROP_NOVAR(Light, ShadowMoverTags),
 	NATIVE_CLS_PROP_NOVAR(Light, MoverShadowSurfs),
 };
 
-NativeClassProperty NativeProps_Inventory[] =
+static NativeClassProperty NativeProps_Inventory[] =
 {
 	NATIVE_CLS_PROP_NOVAR(Inventory, AbsorptionPriority),
 	NATIVE_CLS_PROP_NOVAR(Inventory, ActivateSound),
@@ -6532,7 +6533,7 @@ NativeClassProperty NativeProps_Inventory[] =
 	NATIVE_CLS_PROP_NOVAR(Inventory, myMarker),
 };
 
-NativeClassProperty NativeProps_PlayerReplicationInfo[] =
+static NativeClassProperty NativeProps_PlayerReplicationInfo[] =
 {
 	NATIVE_CLS_PROP_NOVAR(PlayerReplicationInfo, Deaths),
 	NATIVE_CLS_PROP_NOVAR(PlayerReplicationInfo, HasFlag),
@@ -6559,7 +6560,7 @@ NativeClassProperty NativeProps_PlayerReplicationInfo[] =
 	NATIVE_CLS_PROP_NOVAR(PlayerReplicationInfo, bWaitingPlayer),
 };
 
-NativeClassProperty NativeProps_Weapon[] =
+static NativeClassProperty NativeProps_Weapon[] =
 {
 	NATIVE_CLS_PROP_NOVAR(Weapon, AIRating),
 	NATIVE_CLS_PROP_NOVAR(Weapon, AdjustedAim),
@@ -6625,7 +6626,7 @@ NativeClassProperty NativeProps_Weapon[] =
 	NATIVE_CLS_PROP_NOVAR(Weapon, shakevert),
 };
 
-NativeClassProperty NativeProps_GameInfo[] =
+static NativeClassProperty NativeProps_GameInfo[] =
 {
 	NATIVE_CLS_PROP_NOVAR(GameInfo, AdminPassword),
 	NATIVE_CLS_PROP_NOVAR(GameInfo, AutoAim),
@@ -6746,7 +6747,7 @@ NativeClassProperty NativeProps_GameInfo[] =
 	NATIVE_CLS_PROP_NOVAR(GameInfo, bAlwaysEnhancedSightCheck),
 };
 
-NativeClassProperty NativeProps_ZoneInfo[] =
+static NativeClassProperty NativeProps_ZoneInfo[] =
 {
 	NATIVE_CLS_PROP_NOVAR(ZoneInfo, AmbientBrightness),
 	NATIVE_CLS_PROP_NOVAR(ZoneInfo, AmbientHue),
@@ -6823,7 +6824,7 @@ NativeClassProperty NativeProps_ZoneInfo[] =
 	NATIVE_CLS_PROP_NOVAR(ZoneInfo, bRepZoneProperties),
 };
 
-NativeClassProperty NativeProps_Canvas[] =
+static NativeClassProperty NativeProps_Canvas[] =
 {
 	NATIVE_CLS_PROP_NOVAR(Canvas, BigFont),
 	NATIVE_CLS_PROP_NOVAR(Canvas, ClipX),
@@ -6851,7 +6852,7 @@ NativeClassProperty NativeProps_Canvas[] =
 	NATIVE_CLS_PROP_NOVAR(Canvas, bNoSmooth),
 };
 
-NativeClassProperty NativeProps_SavedMove[] =
+static NativeClassProperty NativeProps_SavedMove[] =
 {
 	NATIVE_CLS_PROP_NOVAR(SavedMove, Delta),
 	NATIVE_CLS_PROP_NOVAR(SavedMove, DodgeMove),
@@ -6866,7 +6867,7 @@ NativeClassProperty NativeProps_SavedMove[] =
 	NATIVE_CLS_PROP_NOVAR(SavedMove, bRun),
 };
 
-NativeClassProperty NativeProps_StatLog[] =
+static NativeClassProperty NativeProps_StatLog[] =
 {
 	NATIVE_CLS_PROP_NOVAR(StatLog, Context),
 	NATIVE_CLS_PROP_NOVAR(StatLog, DecoderRingURL),
@@ -6890,7 +6891,7 @@ NativeClassProperty NativeProps_StatLog[] =
 	NATIVE_CLS_PROP_NOVAR(StatLog, bWorldBatcherError),
 };
 
-NativeClassProperty NativeProps_Texture[] =
+static NativeClassProperty NativeProps_Texture[] =
 {
 	NATIVE_CLS_PROP_NOVAR(Texture, Accumulator),
 	NATIVE_CLS_PROP_NOVAR(Texture, Alpha),
@@ -6954,7 +6955,7 @@ NativeClassProperty NativeProps_Texture[] =
 	NATIVE_CLS_PROP_NOVAR(Texture, bX7),
 };
 
-NativeClassProperty NativeProps_Ammo[] =
+static NativeClassProperty NativeProps_Ammo[] =
 {
 	NATIVE_CLS_PROP_NOVAR(Ammo, AmmoAmount),
 	NATIVE_CLS_PROP_NOVAR(Ammo, MaxAmmo),
@@ -6963,7 +6964,7 @@ NativeClassProperty NativeProps_Ammo[] =
 	NATIVE_CLS_PROP_NOVAR(Ammo, UsedInWeaponSlot),
 };
 
-NativeClassProperty NativeProps_NavigationPoint[] =
+static NativeClassProperty NativeProps_NavigationPoint[] =
 {
 	NATIVE_CLS_PROP_NOVAR(NavigationPoint, ExtraCost),
 	NATIVE_CLS_PROP_NOVAR(NavigationPoint, Paths),
@@ -6991,7 +6992,7 @@ NativeClassProperty NativeProps_NavigationPoint[] =
 	NATIVE_CLS_PROP_NOVAR(NavigationPoint, visitedWeight),
 };
 
-NativeClassProperty NativeProps_Mutator[] =
+static NativeClassProperty NativeProps_Mutator[] =
 {
 	NATIVE_CLS_PROP_NOVAR(Mutator, DefaultWeapon),
 	NATIVE_CLS_PROP_NOVAR(Mutator, NextDamageMutator),
@@ -7001,7 +7002,7 @@ NativeClassProperty NativeProps_Mutator[] =
 	NATIVE_CLS_PROP_NOVAR(Mutator, bHUDMutator),
 };
 
-NativeClassProperty NativeProps_Mover[] =
+static NativeClassProperty NativeProps_Mover[] =
 {
 	NATIVE_CLS_PROP_NOVAR(Mover, BasePos),
 	NATIVE_CLS_PROP_NOVAR(Mover, BaseRot),
@@ -7062,7 +7063,7 @@ NativeClassProperty NativeProps_Mover[] =
 	NATIVE_CLS_PROP_NOVAR(Mover, numTriggerEvents),
 };
 
-NativeClassProperty NativeProps_HUD[] =
+static NativeClassProperty NativeProps_HUD[] =
 {
 	NATIVE_CLS_PROP_NOVAR(HUD, Crosshair),
 	NATIVE_CLS_PROP_NOVAR(HUD, HUDConfigWindowType),
@@ -7074,7 +7075,7 @@ NativeClassProperty NativeProps_HUD[] =
 	NATIVE_CLS_PROP_NOVAR(HUD, WhiteColor),
 };
 
-NativeClassProperty NativeProps_Decoration[] =
+static NativeClassProperty NativeProps_Decoration[] =
 {
 	NATIVE_CLS_PROP_NOVAR(Decoration, EffectWhenDestroyed),
 	NATIVE_CLS_PROP_NOVAR(Decoration, EndPushSound),
@@ -7091,7 +7092,7 @@ NativeClassProperty NativeProps_Decoration[] =
 	NATIVE_CLS_PROP_NOVAR(Decoration, numLandings),
 };
 
-NativeClassProperty NativeProps_TestInfo[] =
+static NativeClassProperty NativeProps_TestInfo[] =
 {
 	NATIVE_CLS_PROP_NOVAR(TestInfo, MyArray),
 	NATIVE_CLS_PROP_NOVAR(TestInfo, ST),
@@ -7109,7 +7110,7 @@ NativeClassProperty NativeProps_TestInfo[] =
 	NATIVE_CLS_PROP_NOVAR(TestInfo, xnum),
 };
 
-NativeClassProperty NativeProps_GameReplicationInfo[] =
+static NativeClassProperty NativeProps_GameReplicationInfo[] =
 {
 	NATIVE_CLS_PROP_NOVAR(GameReplicationInfo, AdminEmail),
 	NATIVE_CLS_PROP_NOVAR(GameReplicationInfo, AdminName),
@@ -7136,7 +7137,7 @@ NativeClassProperty NativeProps_GameReplicationInfo[] =
 	NATIVE_CLS_PROP_NOVAR(GameReplicationInfo, bTeamGame),
 };
 
-NativeClassProperty NativeProps_Menu[] =
+static NativeClassProperty NativeProps_Menu[] =
 {
 	NATIVE_CLS_PROP_NOVAR(Menu, CenterString),
 	NATIVE_CLS_PROP_NOVAR(Menu, DisabledString),
@@ -7156,7 +7157,7 @@ NativeClassProperty NativeProps_Menu[] =
 	NATIVE_CLS_PROP_NOVAR(Menu, bExitAllMenus),
 };
 
-NativeClassProperty NativeProps_LiftExit[] =
+static NativeClassProperty NativeProps_LiftExit[] =
 {
 	NATIVE_CLS_PROP_NOVAR(LiftExit, LastTriggerTime),
 	NATIVE_CLS_PROP_NOVAR(LiftExit, LiftTag),
@@ -7165,7 +7166,7 @@ NativeClassProperty NativeProps_LiftExit[] =
 	NATIVE_CLS_PROP_NOVAR(LiftExit, RecommendedTrigger),
 };
 
-NativeClassProperty NativeProps_Trigger[] =
+static NativeClassProperty NativeProps_Trigger[] =
 {
 	NATIVE_CLS_PROP_NOVAR(Trigger, ClassProximityType),
 	NATIVE_CLS_PROP_NOVAR(Trigger, DamageThreshold),
@@ -7180,7 +7181,7 @@ NativeClassProperty NativeProps_Trigger[] =
 	NATIVE_CLS_PROP_NOVAR(Trigger, bTriggerOnceOnly),
 };
 
-NativeClassProperty NativeProps_Player[] =
+static NativeClassProperty NativeProps_Player[] =
 {
 	NATIVE_CLS_PROP_NOVAR(Player, Actor),
 	NATIVE_CLS_PROP_NOVAR(Player, ConfiguredInternetSpeed),
@@ -7197,7 +7198,7 @@ NativeClassProperty NativeProps_Player[] =
 	NATIVE_CLS_PROP_NOVAR(Player, vfOut),
 };
 
-NativeClassProperty NativeProps_LocalMessage[] =
+static NativeClassProperty NativeProps_LocalMessage[] =
 {
 	NATIVE_CLS_PROP_NOVAR(LocalMessage, ChildMessage),
 	NATIVE_CLS_PROP_NOVAR(LocalMessage, DrawColor),
@@ -7215,14 +7216,14 @@ NativeClassProperty NativeProps_LocalMessage[] =
 	NATIVE_CLS_PROP_NOVAR(LocalMessage, bOffsetYPos),
 };
 
-NativeClassProperty NativeProps_locationid[] =
+static NativeClassProperty NativeProps_locationid[] =
 {
 	NATIVE_CLS_PROP_NOVAR(locationid, LocationName),
 	NATIVE_CLS_PROP_NOVAR(locationid, NextLocation),
 	NATIVE_CLS_PROP_NOVAR(locationid, Radius),
 };
 
-NativeClassProperty NativeProps_Carcass[] =
+static NativeClassProperty NativeProps_Carcass[] =
 {
 	NATIVE_CLS_PROP_NOVAR(Carcass, Bugs),
 	NATIVE_CLS_PROP_NOVAR(Carcass, CumulativeDamage),
@@ -7235,7 +7236,7 @@ NativeClassProperty NativeProps_Carcass[] =
 	NATIVE_CLS_PROP_NOVAR(Carcass, rats),
 };
 
-NativeClassProperty NativeProps_InterpolationPoint[] =
+static NativeClassProperty NativeProps_InterpolationPoint[] =
 {
 	NATIVE_CLS_PROP_NOVAR(InterpolationPoint, FovModifier),
 	NATIVE_CLS_PROP_NOVAR(InterpolationPoint, GameSpeedModifier),
@@ -7249,7 +7250,7 @@ NativeClassProperty NativeProps_InterpolationPoint[] =
 	NATIVE_CLS_PROP_NOVAR(InterpolationPoint, bSkipNextPath),
 };
 
-NativeClassProperty NativeProps_Projectile[] =
+static NativeClassProperty NativeProps_Projectile[] =
 {
 	NATIVE_CLS_PROP_NOVAR(Projectile, Damage),
 	NATIVE_CLS_PROP_NOVAR(Projectile, ExploWallOut),
@@ -7263,7 +7264,7 @@ NativeClassProperty NativeProps_Projectile[] =
 	NATIVE_CLS_PROP_NOVAR(Projectile, speed),
 };
 
-NativeClassProperty NativeProps_Teleporter[] =
+static NativeClassProperty NativeProps_Teleporter[] =
 {
 	NATIVE_CLS_PROP_NOVAR(Teleporter, LastFired),
 	NATIVE_CLS_PROP_NOVAR(Teleporter, ProductRequired),
@@ -7279,25 +7280,25 @@ NativeClassProperty NativeProps_Teleporter[] =
 	NATIVE_CLS_PROP_NOVAR(Teleporter, bReversesZ),
 };
 
-NativeClassProperty NativeProps_Palette[] =
+static NativeClassProperty NativeProps_Palette[] =
 {
 	NATIVE_CLS_PROP_NOVAR(Palette, Colors),
 };
 
-NativeClassProperty NativeProps_SpawnNotify[] =
+static NativeClassProperty NativeProps_SpawnNotify[] =
 {
 	NATIVE_CLS_PROP_NOVAR(SpawnNotify, ActorClass),
 	NATIVE_CLS_PROP_NOVAR(SpawnNotify, Next),
 };
 
-NativeClassProperty NativeProps_Fragment[] =
+static NativeClassProperty NativeProps_Fragment[] =
 {
 	NATIVE_CLS_PROP_NOVAR(Fragment, Fragments),
 	NATIVE_CLS_PROP_NOVAR(Fragment, bFirstHit),
 	NATIVE_CLS_PROP_NOVAR(Fragment, numFragmentTypes),
 };
 
-NativeClassProperty NativeProps_WarpZoneInfo[] =
+static NativeClassProperty NativeProps_WarpZoneInfo[] =
 {
 	NATIVE_CLS_PROP_NOVAR(WarpZoneInfo, Destinations),
 	NATIVE_CLS_PROP_NOVAR(WarpZoneInfo, OtherSideActor),
@@ -7310,7 +7311,7 @@ NativeClassProperty NativeProps_WarpZoneInfo[] =
 	NATIVE_CLS_PROP_NOVAR(WarpZoneInfo, numDestinations),
 };
 
-NativeClassProperty NativeProps_Console[] =
+static NativeClassProperty NativeProps_Console[] =
 {
 	NATIVE_CLS_PROP_NOVAR(Console, AvgText),
 	NATIVE_CLS_PROP_NOVAR(Console, Border),
@@ -7371,7 +7372,7 @@ NativeClassProperty NativeProps_Console[] =
 	NATIVE_CLS_PROP_NOVAR(Console, vtblOut),
 };
 
-NativeClassProperty NativeProps_PlayerStart[] =
+static NativeClassProperty NativeProps_PlayerStart[] =
 {
 	NATIVE_CLS_PROP_NOVAR(PlayerStart, TeamNumber),
 	NATIVE_CLS_PROP_NOVAR(PlayerStart, bCoopStart),
@@ -7379,7 +7380,7 @@ NativeClassProperty NativeProps_PlayerStart[] =
 	NATIVE_CLS_PROP_NOVAR(PlayerStart, bSinglePlayerStart),
 };
 
-NativeClassProperty NativeProps_Pickup[] =
+static NativeClassProperty NativeProps_Pickup[] =
 {
 	NATIVE_CLS_PROP_NOVAR(Pickup, ExpireMessage),
 	NATIVE_CLS_PROP_NOVAR(Pickup, Inv),
@@ -7389,7 +7390,7 @@ NativeClassProperty NativeProps_Pickup[] =
 	NATIVE_CLS_PROP_NOVAR(Pickup, bCanHaveMultipleCopies),
 };
 
-NativeClassProperty NativeProps_Brush[] =
+static NativeClassProperty NativeProps_Brush[] =
 {
 	NATIVE_CLS_PROP_NOVAR(Brush, BrushColor),
 	NATIVE_CLS_PROP_NOVAR(Brush, CsgOper),
@@ -7402,30 +7403,30 @@ NativeClassProperty NativeProps_Brush[] =
 	NATIVE_CLS_PROP_NOVAR(Brush, bColored),
 };
 
-NativeClassProperty NativeProps_ScoreBoard[] =
+static NativeClassProperty NativeProps_ScoreBoard[] =
 {
 	NATIVE_CLS_PROP_NOVAR(ScoreBoard, OwnerHUD),
 	NATIVE_CLS_PROP_NOVAR(ScoreBoard, RegFont),
 };
 
-NativeClassProperty NativeProps_Spectator[] =
+static NativeClassProperty NativeProps_Spectator[] =
 {
 	NATIVE_CLS_PROP_NOVAR(Spectator, bChaseCam),
 };
 
-NativeClassProperty NativeProps_InventorySpot[] =
+static NativeClassProperty NativeProps_InventorySpot[] =
 {
 	NATIVE_CLS_PROP_NOVAR(InventorySpot, markedItem),
 };
 
-NativeClassProperty NativeProps_Decal[] =
+static NativeClassProperty NativeProps_Decal[] =
 {
 	NATIVE_CLS_PROP_NOVAR(Decal, LastRenderedTime),
 	NATIVE_CLS_PROP_NOVAR(Decal, MultiDecalLevel),
 	NATIVE_CLS_PROP_NOVAR(Decal, SurfList),
 };
 
-NativeClassProperty NativeProps_PatrolPoint[] =
+static NativeClassProperty NativeProps_PatrolPoint[] =
 {
 	NATIVE_CLS_PROP_NOVAR(PatrolPoint, AnimCount),
 	NATIVE_CLS_PROP_NOVAR(PatrolPoint, NextPatrolPoint),
@@ -7437,7 +7438,7 @@ NativeClassProperty NativeProps_PatrolPoint[] =
 	NATIVE_CLS_PROP_NOVAR(PatrolPoint, pausetime),
 };
 
-NativeClassProperty NativeProps_Counter[] =
+static NativeClassProperty NativeProps_Counter[] =
 {
 	NATIVE_CLS_PROP_NOVAR(Counter, CompleteMessage),
 	NATIVE_CLS_PROP_NOVAR(Counter, CountMessage),
@@ -7446,7 +7447,7 @@ NativeClassProperty NativeProps_Counter[] =
 	NATIVE_CLS_PROP_NOVAR(Counter, bShowMessage),
 };
 
-NativeClassProperty NativeProps_Bitmap[] =
+static NativeClassProperty NativeProps_Bitmap[] =
 {
 	NATIVE_CLS_PROP_NOVAR(Bitmap, Format),
 	NATIVE_CLS_PROP_NOVAR(Bitmap, InternalTime),
@@ -7461,20 +7462,20 @@ NativeClassProperty NativeProps_Bitmap[] =
 	NATIVE_CLS_PROP_NOVAR(Bitmap, VSize),
 };
 
-NativeClassProperty NativeProps_MapList[] =
+static NativeClassProperty NativeProps_MapList[] =
 {
 	NATIVE_CLS_PROP_NOVAR(MapList, MapNum),
 	NATIVE_CLS_PROP_NOVAR(MapList, Maps),
 };
 
-NativeClassProperty NativeProps_Effects[] =
+static NativeClassProperty NativeProps_Effects[] =
 {
 	NATIVE_CLS_PROP_NOVAR(Effects, EffectSound1),
 	NATIVE_CLS_PROP_NOVAR(Effects, EffectSound2),
 	NATIVE_CLS_PROP_NOVAR(Effects, bOnlyTriggerable),
 };
 
-NativeClassProperty NativeProps_StatLogFile[] =
+static NativeClassProperty NativeProps_StatLogFile[] =
 {
 	NATIVE_CLS_PROP_NOVAR(StatLogFile, LogAr),
 	NATIVE_CLS_PROP_NOVAR(StatLogFile, StatLogFile),
@@ -7482,7 +7483,7 @@ NativeClassProperty NativeProps_StatLogFile[] =
 	NATIVE_CLS_PROP_NOVAR(StatLogFile, bWatermark),
 };
 
-NativeClassProperty NativeProps_LevelSummary[] =
+static NativeClassProperty NativeProps_LevelSummary[] =
 {
 	NATIVE_CLS_PROP_NOVAR(LevelSummary, Author),
 	NATIVE_CLS_PROP_NOVAR(LevelSummary, IdealPlayerCount),
@@ -7492,7 +7493,7 @@ NativeClassProperty NativeProps_LevelSummary[] =
 	NATIVE_CLS_PROP_NOVAR(LevelSummary, Title),
 };
 
-NativeClassProperty NativeProps_ScriptedTexture[] =
+static NativeClassProperty NativeProps_ScriptedTexture[] =
 {
 	NATIVE_CLS_PROP_NOVAR(ScriptedTexture, Junk1),
 	NATIVE_CLS_PROP_NOVAR(ScriptedTexture, Junk2),
@@ -7502,7 +7503,7 @@ NativeClassProperty NativeProps_ScriptedTexture[] =
 	NATIVE_CLS_PROP_NOVAR(ScriptedTexture, SourceTexture),
 };
 
-NativeClassProperty NativeProps_Engine[] =
+static NativeClassProperty NativeProps_Engine[] =
 {
 	NATIVE_CLS_PROP_NOVAR(Engine, Audio),
 	NATIVE_CLS_PROP_NOVAR(Engine, AudioDevice),
@@ -7521,7 +7522,7 @@ NativeClassProperty NativeProps_Engine[] =
 	NATIVE_CLS_PROP_NOVAR(Engine, UseSound),
 };
 
-NativeClassProperty NativeProps_TriggerLight[] =
+static NativeClassProperty NativeProps_TriggerLight[] =
 {
 	NATIVE_CLS_PROP_NOVAR(TriggerLight, Alpha),
 	NATIVE_CLS_PROP_NOVAR(TriggerLight, ChangeTime),
@@ -7534,7 +7535,7 @@ NativeClassProperty NativeProps_TriggerLight[] =
 	NATIVE_CLS_PROP_NOVAR(TriggerLight, poundTime),
 };
 
-NativeClassProperty NativeProps_SpecialEvent[] =
+static NativeClassProperty NativeProps_SpecialEvent[] =
 {
 	NATIVE_CLS_PROP_NOVAR(SpecialEvent, Damage),
 	NATIVE_CLS_PROP_NOVAR(SpecialEvent, DamageString),
@@ -7545,14 +7546,14 @@ NativeClassProperty NativeProps_SpecialEvent[] =
 	NATIVE_CLS_PROP_NOVAR(SpecialEvent, bPlayerViewRot),
 };
 
-NativeClassProperty NativeProps_RoundRobin[] =
+static NativeClassProperty NativeProps_RoundRobin[] =
 {
 	NATIVE_CLS_PROP_NOVAR(RoundRobin, OutEvents),
 	NATIVE_CLS_PROP_NOVAR(RoundRobin, bLoop),
 	NATIVE_CLS_PROP_NOVAR(RoundRobin, i),
 };
 
-NativeClassProperty NativeProps_MusicEvent[] =
+static NativeClassProperty NativeProps_MusicEvent[] =
 {
 	NATIVE_CLS_PROP_NOVAR(MusicEvent, CdTrack),
 	NATIVE_CLS_PROP_NOVAR(MusicEvent, Song),
@@ -7563,26 +7564,26 @@ NativeClassProperty NativeProps_MusicEvent[] =
 	NATIVE_CLS_PROP_NOVAR(MusicEvent, bSilence),
 };
 
-NativeClassProperty NativeProps_HomeBase[] =
+static NativeClassProperty NativeProps_HomeBase[] =
 {
 	NATIVE_CLS_PROP_NOVAR(HomeBase, Extent),
 	NATIVE_CLS_PROP_NOVAR(HomeBase, lookDir),
 };
 
-NativeClassProperty NativeProps_Dispatcher[] =
+static NativeClassProperty NativeProps_Dispatcher[] =
 {
 	NATIVE_CLS_PROP_NOVAR(Dispatcher, OutDelays),
 	NATIVE_CLS_PROP_NOVAR(Dispatcher, OutEvents),
 	NATIVE_CLS_PROP_NOVAR(Dispatcher, i),
 };
 
-NativeClassProperty NativeProps_DemoRecSpectator[] =
+static NativeClassProperty NativeProps_DemoRecSpectator[] =
 {
 	NATIVE_CLS_PROP_NOVAR(DemoRecSpectator, PlaybackActor),
 	NATIVE_CLS_PROP_NOVAR(DemoRecSpectator, PlaybackGRI),
 };
 
-NativeClassProperty NativeProps_DamageType[] =
+static NativeClassProperty NativeProps_DamageType[] =
 {
 	NATIVE_CLS_PROP_NOVAR(DamageType, AltName),
 	NATIVE_CLS_PROP_NOVAR(DamageType, DamageEffect),
@@ -7591,7 +7592,7 @@ NativeClassProperty NativeProps_DamageType[] =
 	NATIVE_CLS_PROP_NOVAR(DamageType, ViewFog),
 };
 
-NativeClassProperty NativeProps_Ambushpoint[] =
+static NativeClassProperty NativeProps_Ambushpoint[] =
 {
 	NATIVE_CLS_PROP_NOVAR(Ambushpoint, SightRadius),
 	NATIVE_CLS_PROP_NOVAR(Ambushpoint, bSniping),
@@ -7599,14 +7600,14 @@ NativeClassProperty NativeProps_Ambushpoint[] =
 	NATIVE_CLS_PROP_NOVAR(Ambushpoint, survivecount),
 };
 
-NativeClassProperty NativeProps_WarpZoneMarker[] =
+static NativeClassProperty NativeProps_WarpZoneMarker[] =
 {
 	NATIVE_CLS_PROP_NOVAR(WarpZoneMarker, TriggerActor),
 	NATIVE_CLS_PROP_NOVAR(WarpZoneMarker, TriggerActor2),
 	NATIVE_CLS_PROP_NOVAR(WarpZoneMarker, markedWarpZone),
 };
 
-NativeClassProperty NativeProps_LiftCenter[] =
+static NativeClassProperty NativeProps_LiftCenter[] =
 {
 	NATIVE_CLS_PROP_NOVAR(LiftCenter, LastTriggerTime),
 	NATIVE_CLS_PROP_NOVAR(LiftCenter, LiftOffset),
@@ -7618,7 +7619,7 @@ NativeClassProperty NativeProps_LiftCenter[] =
 	NATIVE_CLS_PROP_NOVAR(LiftCenter, RecommendedTrigger),
 };
 
-NativeClassProperty NativeProps_RenderIterator[] =
+static NativeClassProperty NativeProps_RenderIterator[] =
 {
 	NATIVE_CLS_PROP_NOVAR(RenderIterator, Frame),
 	NATIVE_CLS_PROP_NOVAR(RenderIterator, Index),
@@ -7626,7 +7627,7 @@ NativeClassProperty NativeProps_RenderIterator[] =
 	NATIVE_CLS_PROP_NOVAR(RenderIterator, Observer),
 };
 
-NativeClassProperty NativeProps_FractalTexture[] =
+static NativeClassProperty NativeProps_FractalTexture[] =
 {
 	NATIVE_CLS_PROP_NOVAR(FractalTexture, AuxPhase),
 	NATIVE_CLS_PROP_NOVAR(FractalTexture, DrawPhase),
@@ -7637,7 +7638,7 @@ NativeClassProperty NativeProps_FractalTexture[] =
 	NATIVE_CLS_PROP_NOVAR(FractalTexture, VMask),
 };
 
-NativeClassProperty NativeProps_WaterTexture[] =
+static NativeClassProperty NativeProps_WaterTexture[] =
 {
 	NATIVE_CLS_PROP_NOVAR(WaterTexture, DropType),
 	NATIVE_CLS_PROP_NOVAR(WaterTexture, Drops),
@@ -7658,7 +7659,7 @@ NativeClassProperty NativeProps_WaterTexture[] =
 	NATIVE_CLS_PROP_NOVAR(WaterTexture, WaveAmp),
 };
 
-NativeClassProperty NativeProps_WaveTexture[] =
+static NativeClassProperty NativeProps_WaveTexture[] =
 {
 	NATIVE_CLS_PROP_NOVAR(WaveTexture, BumpMapAngle),
 	NATIVE_CLS_PROP_NOVAR(WaveTexture, BumpMapLight),
@@ -7666,7 +7667,7 @@ NativeClassProperty NativeProps_WaveTexture[] =
 	NATIVE_CLS_PROP_NOVAR(WaveTexture, PhongSize),
 };
 
-NativeClassProperty NativeProps_FireTexture[] =
+static NativeClassProperty NativeProps_FireTexture[] =
 {
 	NATIVE_CLS_PROP_NOVAR(FireTexture, DrawMode),
 	NATIVE_CLS_PROP_NOVAR(FireTexture, FX_Area),
@@ -7690,14 +7691,14 @@ NativeClassProperty NativeProps_FireTexture[] =
 	NATIVE_CLS_PROP_NOVAR(FireTexture, bRising),
 };
 
-NativeClassProperty NativeProps_WetTexture[] =
+static NativeClassProperty NativeProps_WetTexture[] =
 {
 	NATIVE_CLS_PROP_NOVAR(WetTexture, LocalSourceBitmap),
 	NATIVE_CLS_PROP_NOVAR(WetTexture, OldSourceTex),
 	NATIVE_CLS_PROP_NOVAR(WetTexture, SourceTexture),
 };
 
-NativeClassProperty NativeProps_IceTexture[] =
+static NativeClassProperty NativeProps_IceTexture[] =
 {
 	NATIVE_CLS_PROP_NOVAR(IceTexture, Amplitude),
 	NATIVE_CLS_PROP_NOVAR(IceTexture, ForceRefresh),
@@ -7722,7 +7723,7 @@ NativeClassProperty NativeProps_IceTexture[] =
 	NATIVE_CLS_PROP_NOVAR(IceTexture, VertPanSpeed),
 };
 
-NativeClassProperty NativeProps_InternetLink[] =
+static NativeClassProperty NativeProps_InternetLink[] =
 {
 	NATIVE_CLS_PROP_NOVAR(InternetLink, DataPending),
 	NATIVE_CLS_PROP_NOVAR(InternetLink, LinkMode),
@@ -7733,12 +7734,12 @@ NativeClassProperty NativeProps_InternetLink[] =
 	NATIVE_CLS_PROP_NOVAR(InternetLink, Socket),
 };
 
-NativeClassProperty NativeProps_UdpLink[] =
+static NativeClassProperty NativeProps_UdpLink[] =
 {
 	NATIVE_CLS_PROP_NOVAR(UdpLink, BroadcastAddr),
 };
 
-NativeClassProperty NativeProps_TcpLink[] =
+static NativeClassProperty NativeProps_TcpLink[] =
 {
 	NATIVE_CLS_PROP_NOVAR(TcpLink, AcceptClass),
 	NATIVE_CLS_PROP_NOVAR(TcpLink, LinkState),
@@ -7746,7 +7747,7 @@ NativeClassProperty NativeProps_TcpLink[] =
 	NATIVE_CLS_PROP_NOVAR(TcpLink, SendFIFO),
 };
 
-NativeClassProperty NativeProps_PathNodeIterator[] =
+static NativeClassProperty NativeProps_PathNodeIterator[] =
 {
 	NATIVE_CLS_PROP_NOVAR(PathNodeIterator, NodePath),
 	NATIVE_CLS_PROP_NOVAR(PathNodeIterator, NodeCount),
@@ -7755,12 +7756,12 @@ NativeClassProperty NativeProps_PathNodeIterator[] =
 	NATIVE_CLS_PROP_NOVAR(PathNodeIterator, NodeStart),
 };
 
-NativeClassProperty NativeProps_PawnPathNodeIterator[] =
+static NativeClassProperty NativeProps_PawnPathNodeIterator[] =
 {
 	NATIVE_CLS_PROP_NOVAR(PawnPathNodeIterator, Pawn),
 };
 
-NativeClassProperty NativeProps_ConEvent[] =
+static NativeClassProperty NativeProps_ConEvent[] =
 {
 	NATIVE_CLS_PROP_NOVAR(ConEvent, Conversation),
 	NATIVE_CLS_PROP_NOVAR(ConEvent, Label),
@@ -7768,7 +7769,7 @@ NativeClassProperty NativeProps_ConEvent[] =
 	NATIVE_CLS_PROP_NOVAR(ConEvent, nextEvent),
 };
 
-NativeClassProperty NativeProps_ConEventRandomLabel[] =
+static NativeClassProperty NativeProps_ConEventRandomLabel[] =
 {
 	NATIVE_CLS_PROP_NOVAR(ConEventRandomLabel, bCycleEvents),
 	NATIVE_CLS_PROP_NOVAR(ConEventRandomLabel, bCycleOnce),
@@ -7778,7 +7779,7 @@ NativeClassProperty NativeProps_ConEventRandomLabel[] =
 	NATIVE_CLS_PROP_NOVAR(ConEventRandomLabel, labels),
 };
 
-NativeClassProperty NativeProps_Conversation[] =
+static NativeClassProperty NativeProps_Conversation[] =
 {
 	NATIVE_CLS_PROP_NOVAR(Conversation, CreatedBy),
 	NATIVE_CLS_PROP_NOVAR(Conversation, Description),
@@ -7805,7 +7806,7 @@ NativeClassProperty NativeProps_Conversation[] =
 	NATIVE_CLS_PROP_NOVAR(Conversation, radiusDistance),
 };
 
-NativeClassProperty NativeProps_DeusExDecoration[] =
+static NativeClassProperty NativeProps_DeusExDecoration[] =
 {
 	NATIVE_CLS_PROP_NOVAR(DeusExDecoration, Flammability),
 	NATIVE_CLS_PROP_NOVAR(DeusExDecoration, FragType),
@@ -7832,7 +7833,7 @@ NativeClassProperty NativeProps_DeusExDecoration[] =
 	NATIVE_CLS_PROP_NOVAR(DeusExDecoration, pushSoundId),
 };
 
-NativeClassProperty NativeProps_DeusExPlayer[] =
+static NativeClassProperty NativeProps_DeusExPlayer[] =
 {
 	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, ActiveComputer),
 	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, AddedNanoKey),
@@ -8016,7 +8017,7 @@ NativeClassProperty NativeProps_DeusExPlayer[] =
 	NATIVE_CLS_PROP_NOVAR(DeusExPlayer, translucencyLevel),
 };
 
-NativeClassProperty NativeProps_DeusExSaveInfo[] =
+static NativeClassProperty NativeProps_DeusExSaveInfo[] =
 {
 	NATIVE_CLS_PROP_NOVAR(DeusExSaveInfo, Day),
 	NATIVE_CLS_PROP_NOVAR(DeusExSaveInfo, Description),
@@ -8034,7 +8035,7 @@ NativeClassProperty NativeProps_DeusExSaveInfo[] =
 	NATIVE_CLS_PROP_NOVAR(DeusExSaveInfo, saveTime),
 };
 
-NativeClassProperty NativeProps_DumpLocation[] =
+static NativeClassProperty NativeProps_DumpLocation[] =
 {
 	NATIVE_CLS_PROP_NOVAR(DumpLocation, Player),
 	NATIVE_CLS_PROP_NOVAR(DumpLocation, currentDumpFileIndex),
@@ -8047,7 +8048,7 @@ NativeClassProperty NativeProps_DumpLocation[] =
 	NATIVE_CLS_PROP_NOVAR(DumpLocation, dumpLocationCount),
 };
 
-NativeClassProperty NativeProps_GameDirectory[] =
+static NativeClassProperty NativeProps_GameDirectory[] =
 {
 	NATIVE_CLS_PROP_NOVAR(GameDirectory, currentFilter),
 	NATIVE_CLS_PROP_NOVAR(GameDirectory, directoryList),
@@ -8056,7 +8057,7 @@ NativeClassProperty NativeProps_GameDirectory[] =
 	NATIVE_CLS_PROP_NOVAR(GameDirectory, tempSaveInfo),
 };
 
-NativeClassProperty NativeProps_ParticleIterator[] =
+static NativeClassProperty NativeProps_ParticleIterator[] =
 {
 	NATIVE_CLS_PROP_NOVAR(ParticleIterator, OwnerDrawScale),
 	NATIVE_CLS_PROP_NOVAR(ParticleIterator, OwnerLifeSpan),
@@ -8070,7 +8071,7 @@ NativeClassProperty NativeProps_ParticleIterator[] =
 	NATIVE_CLS_PROP_NOVAR(ParticleIterator, proxy),
 };
 
-NativeClassProperty NativeProps_ScriptedPawn[] =
+static NativeClassProperty NativeProps_ScriptedPawn[] =
 {
 	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, ActorAvoiding),
 	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, AgitationCheckTimer),
@@ -8309,7 +8310,7 @@ NativeClassProperty NativeProps_ScriptedPawn[] =
 	NATIVE_CLS_PROP_NOVAR(ScriptedPawn, walkAnimMult),
 };
 
-NativeClassProperty NativeProps_DeusExTextParser[] =
+static NativeClassProperty NativeProps_DeusExTextParser[] =
 {
 	NATIVE_CLS_PROP_NOVAR(DeusExTextParser, DefaultColor),
 	NATIVE_CLS_PROP_NOVAR(DeusExTextParser, PlayerName),
@@ -8331,7 +8332,7 @@ NativeClassProperty NativeProps_DeusExTextParser[] =
 	NATIVE_CLS_PROP_NOVAR(DeusExTextParser, textPos),
 };
 
-NativeClassProperty NativeProps_BorderWindow[] =
+static NativeClassProperty NativeProps_BorderWindow[] =
 {
 	NATIVE_CLS_PROP_NOVAR(BorderWindow, BottomMargin),
 	NATIVE_CLS_PROP_NOVAR(BorderWindow, DragX),
@@ -8372,7 +8373,7 @@ NativeClassProperty NativeProps_BorderWindow[] =
 	NATIVE_CLS_PROP_NOVAR(BorderWindow, vMoveCursor),
 };
 
-NativeClassProperty NativeProps_ButtonWindow[] =
+static NativeClassProperty NativeProps_ButtonWindow[] =
 {
 	NATIVE_CLS_PROP_NOVAR(ButtonWindow, Info),
 	NATIVE_CLS_PROP_NOVAR(ButtonWindow, activateDelay),
@@ -8392,7 +8393,7 @@ NativeClassProperty NativeProps_ButtonWindow[] =
 	NATIVE_CLS_PROP_NOVAR(ButtonWindow, repeatTime),
 };
 
-NativeClassProperty NativeProps_CheckboxWindow[] =
+static NativeClassProperty NativeProps_CheckboxWindow[] =
 {
 	NATIVE_CLS_PROP_NOVAR(CheckboxWindow, bRightSide),
 	NATIVE_CLS_PROP_NOVAR(CheckboxWindow, checkboxColor),
@@ -8404,7 +8405,7 @@ NativeClassProperty NativeProps_CheckboxWindow[] =
 	NATIVE_CLS_PROP_NOVAR(CheckboxWindow, toggleOn),
 };
 
-NativeClassProperty NativeProps_ClipWindow[] =
+static NativeClassProperty NativeProps_ClipWindow[] =
 {
 	NATIVE_CLS_PROP_NOVAR(ClipWindow, areaHSize),
 	NATIVE_CLS_PROP_NOVAR(ClipWindow, areaVSize),
@@ -8422,7 +8423,7 @@ NativeClassProperty NativeProps_ClipWindow[] =
 	NATIVE_CLS_PROP_NOVAR(ClipWindow, vMult),
 };
 
-NativeClassProperty NativeProps_ComputerWindow[] =
+static NativeClassProperty NativeProps_ComputerWindow[] =
 {
 	NATIVE_CLS_PROP_NOVAR(ComputerWindow, FontColor),
 	NATIVE_CLS_PROP_NOVAR(ComputerWindow, Player),
@@ -8474,7 +8475,7 @@ NativeClassProperty NativeProps_ComputerWindow[] =
 	NATIVE_CLS_PROP_NOVAR(ComputerWindow, typingSound),
 };
 
-NativeClassProperty NativeProps_EditWindow[] =
+static NativeClassProperty NativeProps_EditWindow[] =
 {
 	NATIVE_CLS_PROP_NOVAR(EditWindow, bCursorShowing),
 	NATIVE_CLS_PROP_NOVAR(EditWindow, bDragging),
@@ -8527,19 +8528,19 @@ NativeClassProperty NativeProps_EditWindow[] =
 	NATIVE_CLS_PROP_NOVAR(EditWindow, unchangedUndo),
 };
 
-NativeClassProperty NativeProps_ExtString[] =
+static NativeClassProperty NativeProps_ExtString[] =
 {
 	NATIVE_CLS_PROP_NOVAR(ExtString, Text),
 	NATIVE_CLS_PROP_NOVAR(ExtString, speechPage),
 };
 
-NativeClassProperty NativeProps_FlagBase[] =
+static NativeClassProperty NativeProps_FlagBase[] =
 {
 	NATIVE_CLS_PROP_NOVAR(FlagBase, defaultFlagExpiration),
 	NATIVE_CLS_PROP_NOVAR(FlagBase, hashTable),
 };
 
-NativeClassProperty NativeProps_GC[] =
+static NativeClassProperty NativeProps_GC[] =
 {
 	NATIVE_CLS_PROP_NOVAR(GC, Canvas),
 	NATIVE_CLS_PROP_NOVAR(GC, HAlign),
@@ -8575,7 +8576,7 @@ NativeClassProperty NativeProps_GC[] =
 	NATIVE_CLS_PROP_NOVAR(GC, vMultiplier),
 };
 
-NativeClassProperty NativeProps_LargeTextWindow[] =
+static NativeClassProperty NativeProps_LargeTextWindow[] =
 {
 	NATIVE_CLS_PROP_NOVAR(LargeTextWindow, lineHeight),
 	NATIVE_CLS_PROP_NOVAR(LargeTextWindow, queryRowData),
@@ -8586,7 +8587,7 @@ NativeClassProperty NativeProps_LargeTextWindow[] =
 	NATIVE_CLS_PROP_NOVAR(LargeTextWindow, vSpace),
 };
 
-NativeClassProperty NativeProps_ListWindow[] =
+static NativeClassProperty NativeProps_ListWindow[] =
 {
 	NATIVE_CLS_PROP_NOVAR(ListWindow, ActivateSound),
 	NATIVE_CLS_PROP_NOVAR(ListWindow, Delimiter),
@@ -8617,7 +8618,7 @@ NativeClassProperty NativeProps_ListWindow[] =
 	NATIVE_CLS_PROP_NOVAR(ListWindow, rows),
 };
 
-NativeClassProperty NativeProps_ModalWindow[] =
+static NativeClassProperty NativeProps_ModalWindow[] =
 {
 	NATIVE_CLS_PROP_NOVAR(ModalWindow, acceleratorTable),
 	NATIVE_CLS_PROP_NOVAR(ModalWindow, bDirtyAccelerators),
@@ -8626,7 +8627,7 @@ NativeClassProperty NativeProps_ModalWindow[] =
 	NATIVE_CLS_PROP_NOVAR(ModalWindow, tabGroupWindowList),
 };
 
-NativeClassProperty NativeProps_PlayerPawnExt[] =
+static NativeClassProperty NativeProps_PlayerPawnExt[] =
 {
 	NATIVE_CLS_PROP_NOVAR(PlayerPawnExt, FlagBase),
 	NATIVE_CLS_PROP_NOVAR(PlayerPawnExt, RootWindow),
@@ -8634,14 +8635,14 @@ NativeClassProperty NativeProps_PlayerPawnExt[] =
 	NATIVE_CLS_PROP_NOVAR(PlayerPawnExt, actorList),
 };
 
-NativeClassProperty NativeProps_RadioBoxWindow[] =
+static NativeClassProperty NativeProps_RadioBoxWindow[] =
 {
 	NATIVE_CLS_PROP_NOVAR(RadioBoxWindow, bOneCheck),
 	NATIVE_CLS_PROP_NOVAR(RadioBoxWindow, currentSelection),
 	NATIVE_CLS_PROP_NOVAR(RadioBoxWindow, toggleButtons),
 };
 
-NativeClassProperty NativeProps_RootWindow[] =
+static NativeClassProperty NativeProps_RootWindow[] =
 {
 	NATIVE_CLS_PROP_NOVAR(RootWindow, DefaultMoveCursor),
 	NATIVE_CLS_PROP_NOVAR(RootWindow, FocusWindow),
@@ -8699,7 +8700,7 @@ NativeClassProperty NativeProps_RootWindow[] =
 	NATIVE_CLS_PROP_NOVAR(RootWindow, vMultiplier),
 };
 
-NativeClassProperty NativeProps_ScaleManagerWindow[] =
+static NativeClassProperty NativeProps_ScaleManagerWindow[] =
 {
 	NATIVE_CLS_PROP_NOVAR(ScaleManagerWindow, Scale),
 	NATIVE_CLS_PROP_NOVAR(ScaleManagerWindow, Spacing),
@@ -8715,7 +8716,7 @@ NativeClassProperty NativeProps_ScaleManagerWindow[] =
 	NATIVE_CLS_PROP_NOVAR(ScaleManagerWindow, valueField),
 };
 
-NativeClassProperty NativeProps_ScaleWindow[] =
+static NativeClassProperty NativeProps_ScaleWindow[] =
 {
 	NATIVE_CLS_PROP_NOVAR(ScaleWindow, RemainingTime),
 	NATIVE_CLS_PROP_NOVAR(ScaleWindow, ThumbHeight),
@@ -8795,7 +8796,7 @@ NativeClassProperty NativeProps_ScaleWindow[] =
 	NATIVE_CLS_PROP_NOVAR(ScaleWindow, valueFmt),
 };
 
-NativeClassProperty NativeProps_ScrollAreaWindow[] =
+static NativeClassProperty NativeProps_ScrollAreaWindow[] =
 {
 	NATIVE_CLS_PROP_NOVAR(ScrollAreaWindow, ClipWindow),
 	NATIVE_CLS_PROP_NOVAR(ScrollAreaWindow, DownButton),
@@ -8814,7 +8815,7 @@ NativeClassProperty NativeProps_ScrollAreaWindow[] =
 	NATIVE_CLS_PROP_NOVAR(ScrollAreaWindow, vScaleMgr),
 };
 
-NativeClassProperty NativeProps_TextLogWindow[] =
+static NativeClassProperty NativeProps_TextLogWindow[] =
 {
 	NATIVE_CLS_PROP_NOVAR(TextLogWindow, Lines),
 	NATIVE_CLS_PROP_NOVAR(TextLogWindow, bPaused),
@@ -8822,7 +8823,7 @@ NativeClassProperty NativeProps_TextLogWindow[] =
 	NATIVE_CLS_PROP_NOVAR(TextLogWindow, textTimeout),
 };
 
-NativeClassProperty NativeProps_TextWindow[] =
+static NativeClassProperty NativeProps_TextWindow[] =
 {
 	NATIVE_CLS_PROP_NOVAR(TextWindow, HAlign),
 	NATIVE_CLS_PROP_NOVAR(TextWindow, MaxLines),
@@ -8836,7 +8837,7 @@ NativeClassProperty NativeProps_TextWindow[] =
 	NATIVE_CLS_PROP_NOVAR(TextWindow, vMargin),
 };
 
-NativeClassProperty NativeProps_TileWindow[] =
+static NativeClassProperty NativeProps_TileWindow[] =
 {
 	NATIVE_CLS_PROP_NOVAR(TileWindow, bEqualHeight),
 	NATIVE_CLS_PROP_NOVAR(TileWindow, bEqualWidth),
@@ -8854,13 +8855,13 @@ NativeClassProperty NativeProps_TileWindow[] =
 	NATIVE_CLS_PROP_NOVAR(TileWindow, vMargin),
 };
 
-NativeClassProperty NativeProps_ToggleWindow[] =
+static NativeClassProperty NativeProps_ToggleWindow[] =
 {
 	NATIVE_CLS_PROP_NOVAR(ToggleWindow, disableSound),
 	NATIVE_CLS_PROP_NOVAR(ToggleWindow, enableSound),
 };
 
-NativeClassProperty NativeProps_ViewportWindow[] =
+static NativeClassProperty NativeProps_ViewportWindow[] =
 {
 	NATIVE_CLS_PROP_NOVAR(ViewportWindow, DefaultColor),
 	NATIVE_CLS_PROP_NOVAR(ViewportWindow, DefaultTexture),
@@ -8884,7 +8885,7 @@ NativeClassProperty NativeProps_ViewportWindow[] =
 	NATIVE_CLS_PROP_NOVAR(ViewportWindow, watchActor),
 };
 
-NativeClassProperty NativeProps_Window[] =
+static NativeClassProperty NativeProps_Window[] =
 {
 	NATIVE_CLS_PROP_NOVAR(Window, Background),
 	NATIVE_CLS_PROP_NOVAR(Window, Height),
@@ -8962,13 +8963,13 @@ NativeClassProperty NativeProps_Window[] =
 	NATIVE_CLS_PROP_NOVAR(Window, windowType),
 };
 
-NativeClassProperty NativeProps_ConAudioList[] =
+static NativeClassProperty NativeProps_ConAudioList[] =
 {
 	NATIVE_CLS_PROP_NOVAR(ConAudioList, ConAudioList),
 	NATIVE_CLS_PROP_NOVAR(ConAudioList, audioCount),
 };
 
-NativeClassProperty NativeProps_ConCamera[] =
+static NativeClassProperty NativeProps_ConCamera[] =
 {
 	NATIVE_CLS_PROP_NOVAR(ConCamera, Rotation),
 	NATIVE_CLS_PROP_NOVAR(ConCamera, bCameraLocationSaved),
@@ -9001,7 +9002,7 @@ NativeClassProperty NativeProps_ConCamera[] =
 	NATIVE_CLS_PROP_NOVAR(ConCamera, setActorCount),
 };
 
-NativeClassProperty NativeProps_ConChoice[] =
+static NativeClassProperty NativeProps_ConChoice[] =
 {
 	NATIVE_CLS_PROP_NOVAR(ConChoice, bDisplayAsSpeech),
 	NATIVE_CLS_PROP_NOVAR(ConChoice, choiceLabel),
@@ -9013,12 +9014,12 @@ NativeClassProperty NativeProps_ConChoice[] =
 	NATIVE_CLS_PROP_NOVAR(ConChoice, soundID),
 };
 
-NativeClassProperty NativeProps_ConEventAddCredits[] =
+static NativeClassProperty NativeProps_ConEventAddCredits[] =
 {
 	NATIVE_CLS_PROP_NOVAR(ConEventAddCredits, creditsToAdd),
 };
 
-NativeClassProperty NativeProps_ConEventAddGoal[] =
+static NativeClassProperty NativeProps_ConEventAddGoal[] =
 {
 	NATIVE_CLS_PROP_NOVAR(ConEventAddGoal, bGoalCompleted),
 	NATIVE_CLS_PROP_NOVAR(ConEventAddGoal, bPrimaryGoal),
@@ -9026,19 +9027,19 @@ NativeClassProperty NativeProps_ConEventAddGoal[] =
 	NATIVE_CLS_PROP_NOVAR(ConEventAddGoal, goalText),
 };
 
-NativeClassProperty NativeProps_ConEventAddNote[] =
+static NativeClassProperty NativeProps_ConEventAddNote[] =
 {
 	NATIVE_CLS_PROP_NOVAR(ConEventAddNote, bNoteAdded),
 	NATIVE_CLS_PROP_NOVAR(ConEventAddNote, noteText),
 };
 
-NativeClassProperty NativeProps_ConEventAddSkillPoints[] =
+static NativeClassProperty NativeProps_ConEventAddSkillPoints[] =
 {
 	NATIVE_CLS_PROP_NOVAR(ConEventAddSkillPoints, awardMessage),
 	NATIVE_CLS_PROP_NOVAR(ConEventAddSkillPoints, pointsToAdd),
 };
 
-NativeClassProperty NativeProps_ConEventAnimation[] =
+static NativeClassProperty NativeProps_ConEventAnimation[] =
 {
 	NATIVE_CLS_PROP_NOVAR(ConEventAnimation, Sequence),
 	NATIVE_CLS_PROP_NOVAR(ConEventAnimation, bFinishAnim),
@@ -9047,20 +9048,20 @@ NativeClassProperty NativeProps_ConEventAnimation[] =
 	NATIVE_CLS_PROP_NOVAR(ConEventAnimation, eventOwnerName),
 };
 
-NativeClassProperty NativeProps_ConEventCheckFlag[] =
+static NativeClassProperty NativeProps_ConEventCheckFlag[] =
 {
 	NATIVE_CLS_PROP_NOVAR(ConEventCheckFlag, flagRef),
 	NATIVE_CLS_PROP_NOVAR(ConEventCheckFlag, setLabel),
 };
 
-NativeClassProperty NativeProps_ConEventCheckObject[] =
+static NativeClassProperty NativeProps_ConEventCheckObject[] =
 {
 	NATIVE_CLS_PROP_NOVAR(ConEventCheckObject, ObjectName),
 	NATIVE_CLS_PROP_NOVAR(ConEventCheckObject, checkObject),
 	NATIVE_CLS_PROP_NOVAR(ConEventCheckObject, failLabel),
 };
 
-NativeClassProperty NativeProps_ConEventCheckPersona[] =
+static NativeClassProperty NativeProps_ConEventCheckPersona[] =
 {
 	NATIVE_CLS_PROP_NOVAR(ConEventCheckPersona, Value),
 	NATIVE_CLS_PROP_NOVAR(ConEventCheckPersona, condition),
@@ -9068,25 +9069,25 @@ NativeClassProperty NativeProps_ConEventCheckPersona[] =
 	NATIVE_CLS_PROP_NOVAR(ConEventCheckPersona, personaType),
 };
 
-NativeClassProperty NativeProps_ConEventChoice[] =
+static NativeClassProperty NativeProps_ConEventChoice[] =
 {
 	NATIVE_CLS_PROP_NOVAR(ConEventChoice, ChoiceList),
 	NATIVE_CLS_PROP_NOVAR(ConEventChoice, bClearScreen),
 };
 
-NativeClassProperty NativeProps_ConEventComment[] =
+static NativeClassProperty NativeProps_ConEventComment[] =
 {
 	NATIVE_CLS_PROP_NOVAR(ConEventComment, commentText),
 };
 
-NativeClassProperty NativeProps_ConEventJump[] =
+static NativeClassProperty NativeProps_ConEventJump[] =
 {
 	NATIVE_CLS_PROP_NOVAR(ConEventJump, conID),
 	NATIVE_CLS_PROP_NOVAR(ConEventJump, jumpCon),
 	NATIVE_CLS_PROP_NOVAR(ConEventJump, jumpLabel),
 };
 
-NativeClassProperty NativeProps_ConEventMoveCamera[] =
+static NativeClassProperty NativeProps_ConEventMoveCamera[] =
 {
 	NATIVE_CLS_PROP_NOVAR(ConEventMoveCamera, Rotation),
 	NATIVE_CLS_PROP_NOVAR(ConEventMoveCamera, cameraActor),
@@ -9100,12 +9101,12 @@ NativeClassProperty NativeProps_ConEventMoveCamera[] =
 	NATIVE_CLS_PROP_NOVAR(ConEventMoveCamera, heightModifier),
 };
 
-NativeClassProperty NativeProps_ConEventSetFlag[] =
+static NativeClassProperty NativeProps_ConEventSetFlag[] =
 {
 	NATIVE_CLS_PROP_NOVAR(ConEventSetFlag, flagRef),
 };
 
-NativeClassProperty NativeProps_ConEventSpeech[] =
+static NativeClassProperty NativeProps_ConEventSpeech[] =
 {
 	NATIVE_CLS_PROP_NOVAR(ConEventSpeech, ConSpeech),
 	NATIVE_CLS_PROP_NOVAR(ConEventSpeech, bBold),
@@ -9117,13 +9118,13 @@ NativeClassProperty NativeProps_ConEventSpeech[] =
 	NATIVE_CLS_PROP_NOVAR(ConEventSpeech, speechFont),
 };
 
-NativeClassProperty NativeProps_ConEventTrade[] =
+static NativeClassProperty NativeProps_ConEventTrade[] =
 {
 	NATIVE_CLS_PROP_NOVAR(ConEventTrade, eventOwner),
 	NATIVE_CLS_PROP_NOVAR(ConEventTrade, eventOwnerName),
 };
 
-NativeClassProperty NativeProps_ConEventTransferObject[] =
+static NativeClassProperty NativeProps_ConEventTransferObject[] =
 {
 	NATIVE_CLS_PROP_NOVAR(ConEventTransferObject, ObjectName),
 	NATIVE_CLS_PROP_NOVAR(ConEventTransferObject, failLabel),
@@ -9135,12 +9136,12 @@ NativeClassProperty NativeProps_ConEventTransferObject[] =
 	NATIVE_CLS_PROP_NOVAR(ConEventTransferObject, transferCount),
 };
 
-NativeClassProperty NativeProps_ConEventTrigger[] =
+static NativeClassProperty NativeProps_ConEventTrigger[] =
 {
 	NATIVE_CLS_PROP_NOVAR(ConEventTrigger, triggerTag),
 };
 
-NativeClassProperty NativeProps_ConFlagRef[] =
+static NativeClassProperty NativeProps_ConFlagRef[] =
 {
 	NATIVE_CLS_PROP_NOVAR(ConFlagRef, FlagName),
 	NATIVE_CLS_PROP_NOVAR(ConFlagRef, Value),
@@ -9148,7 +9149,7 @@ NativeClassProperty NativeProps_ConFlagRef[] =
 	NATIVE_CLS_PROP_NOVAR(ConFlagRef, nextFlagRef),
 };
 
-NativeClassProperty NativeProps_ConHistory[] =
+static NativeClassProperty NativeProps_ConHistory[] =
 {
 	NATIVE_CLS_PROP_NOVAR(ConHistory, Next),
 	NATIVE_CLS_PROP_NOVAR(ConHistory, bInfoLink),
@@ -9159,7 +9160,7 @@ NativeClassProperty NativeProps_ConHistory[] =
 	NATIVE_CLS_PROP_NOVAR(ConHistory, strLocation),
 };
 
-NativeClassProperty NativeProps_ConHistoryEvent[] =
+static NativeClassProperty NativeProps_ConHistoryEvent[] =
 {
 	NATIVE_CLS_PROP_NOVAR(ConHistoryEvent, Next),
 	NATIVE_CLS_PROP_NOVAR(ConHistoryEvent, Speech),
@@ -9167,37 +9168,37 @@ NativeClassProperty NativeProps_ConHistoryEvent[] =
 	NATIVE_CLS_PROP_NOVAR(ConHistoryEvent, soundID),
 };
 
-NativeClassProperty NativeProps_ConItem[] =
+static NativeClassProperty NativeProps_ConItem[] =
 {
 	NATIVE_CLS_PROP_NOVAR(ConItem, ConObject),
 	NATIVE_CLS_PROP_NOVAR(ConItem, Next),
 };
 
-NativeClassProperty NativeProps_ConListItem[] =
+static NativeClassProperty NativeProps_ConListItem[] =
 {
 	NATIVE_CLS_PROP_NOVAR(ConListItem, Next),
 	NATIVE_CLS_PROP_NOVAR(ConListItem, con),
 };
 
-NativeClassProperty NativeProps_ConSpeech[] =
+static NativeClassProperty NativeProps_ConSpeech[] =
 {
 	NATIVE_CLS_PROP_NOVAR(ConSpeech, Speech),
 	NATIVE_CLS_PROP_NOVAR(ConSpeech, soundID),
 };
 
-NativeClassProperty NativeProps_ConversationList[] =
+static NativeClassProperty NativeProps_ConversationList[] =
 {
 	NATIVE_CLS_PROP_NOVAR(ConversationList, conversations),
 	NATIVE_CLS_PROP_NOVAR(ConversationList, missionDescription),
 	NATIVE_CLS_PROP_NOVAR(ConversationList, missionNumber),
 };
 
-NativeClassProperty NativeProps_ConversationMissionList[] =
+static NativeClassProperty NativeProps_ConversationMissionList[] =
 {
 	NATIVE_CLS_PROP_NOVAR(ConversationMissionList, missions),
 };
 
-NativeClassProperty NativeProps_Augmentation[] =
+static NativeClassProperty NativeProps_Augmentation[] =
 {
 	NATIVE_CLS_PROP_NOVAR(Augmentation, ActivateSound),
 	NATIVE_CLS_PROP_NOVAR(Augmentation, AlwaysActiveLabel),
@@ -9238,7 +9239,7 @@ NativeClassProperty NativeProps_Augmentation[] =
 	NATIVE_CLS_PROP_NOVAR(Augmentation, smallIcon),
 };
 
-NativeClassProperty NativeProps_AugmentationManager[] =
+static NativeClassProperty NativeProps_AugmentationManager[] =
 {
 	NATIVE_CLS_PROP_NOVAR(AugmentationManager, AugLocationFull),
 	NATIVE_CLS_PROP_NOVAR(AugmentationManager, AugLocs),
@@ -9249,7 +9250,7 @@ NativeClassProperty NativeProps_AugmentationManager[] =
 	NATIVE_CLS_PROP_NOVAR(AugmentationManager, defaultAugs),
 };
 
-NativeClassProperty NativeProps_DataVaultImageNote[] =
+static NativeClassProperty NativeProps_DataVaultImageNote[] =
 {
 	NATIVE_CLS_PROP_NOVAR(DataVaultImageNote, bExpanded),
 	NATIVE_CLS_PROP_NOVAR(DataVaultImageNote, nextNote),
@@ -9258,7 +9259,7 @@ NativeClassProperty NativeProps_DataVaultImageNote[] =
 	NATIVE_CLS_PROP_NOVAR(DataVaultImageNote, posY),
 };
 
-NativeClassProperty NativeProps_DeusExLevelInfo[] =
+static NativeClassProperty NativeProps_DeusExLevelInfo[] =
 {
 	NATIVE_CLS_PROP_NOVAR(DeusExLevelInfo, ConversationPackage),
 	NATIVE_CLS_PROP_NOVAR(DeusExLevelInfo, MapAuthor),
@@ -9271,13 +9272,13 @@ NativeClassProperty NativeProps_DeusExLevelInfo[] =
 	NATIVE_CLS_PROP_NOVAR(DeusExLevelInfo, startupMessage),
 };
 
-NativeClassProperty NativeProps_DeusExLog[] =
+static NativeClassProperty NativeProps_DeusExLog[] =
 {
 	NATIVE_CLS_PROP_NOVAR(DeusExLog, Next),
 	NATIVE_CLS_PROP_NOVAR(DeusExLog, Text),
 };
 
-NativeClassProperty NativeProps_LaserIterator[] =
+static NativeClassProperty NativeProps_LaserIterator[] =
 {
 	NATIVE_CLS_PROP_NOVAR(LaserIterator, Beams),
 	NATIVE_CLS_PROP_NOVAR(LaserIterator, NextItem),
@@ -9289,7 +9290,7 @@ NativeClassProperty NativeProps_LaserIterator[] =
 	NATIVE_CLS_PROP_NOVAR(LaserIterator, savedLoc),
 };
 
-NativeClassProperty NativeProps_Skill[] =
+static NativeClassProperty NativeProps_Skill[] =
 {
 	NATIVE_CLS_PROP_NOVAR(Skill, CurrentLevel),
 	NATIVE_CLS_PROP_NOVAR(Skill, Description),
@@ -9306,7 +9307,7 @@ NativeClassProperty NativeProps_Skill[] =
 	NATIVE_CLS_PROP_NOVAR(Skill, skillLevelStrings),
 };
 
-NativeClassProperty NativeProps_SkillManager[] =
+static NativeClassProperty NativeProps_SkillManager[] =
 {
 	NATIVE_CLS_PROP_NOVAR(SkillManager, FirstSkill),
 	NATIVE_CLS_PROP_NOVAR(SkillManager, NoSkillMessage),
@@ -9317,7 +9318,7 @@ NativeClassProperty NativeProps_SkillManager[] =
 	NATIVE_CLS_PROP_NOVAR(SkillManager, skillClasses),
 };
 
-NativeClassProperty NativeProps_Flag[] =
+static NativeClassProperty NativeProps_Flag[] =
 {
 	NATIVE_CLS_PROP_NOVAR(Flag, FlagBase),
 	NATIVE_CLS_PROP_NOVAR(Flag, FlagName),
@@ -9327,42 +9328,42 @@ NativeClassProperty NativeProps_Flag[] =
 	NATIVE_CLS_PROP_NOVAR(Flag, nextFlag),
 };
 
-NativeClassProperty NativeProps_FlagBool[] =
+static NativeClassProperty NativeProps_FlagBool[] =
 {
 	NATIVE_CLS_PROP_NOVAR(FlagBool, bValue),
 };
 
-NativeClassProperty NativeProps_FlagByte[] =
+static NativeClassProperty NativeProps_FlagByte[] =
 {
 	NATIVE_CLS_PROP_NOVAR(FlagByte, byteValue),
 };
 
-NativeClassProperty NativeProps_FlagFloat[] =
+static NativeClassProperty NativeProps_FlagFloat[] =
 {
 	NATIVE_CLS_PROP_NOVAR(FlagFloat, floatValue),
 };
 
-NativeClassProperty NativeProps_FlagInt[] =
+static NativeClassProperty NativeProps_FlagInt[] =
 {
 	NATIVE_CLS_PROP_NOVAR(FlagInt, intValue),
 };
 
-NativeClassProperty NativeProps_FlagName[] =
+static NativeClassProperty NativeProps_FlagName[] =
 {
 	NATIVE_CLS_PROP_NOVAR(FlagName, nameValue),
 };
 
-NativeClassProperty NativeProps_FlagRotator[] =
+static NativeClassProperty NativeProps_FlagRotator[] =
 {
 	NATIVE_CLS_PROP_NOVAR(FlagRotator, rotatorValue),
 };
 
-NativeClassProperty NativeProps_FlagVector[] =
+static NativeClassProperty NativeProps_FlagVector[] =
 {
 	NATIVE_CLS_PROP_NOVAR(FlagVector, vectorValue),
 };
 
-NativeClassProperty NativeProps_TabGroupWindow[] =
+static NativeClassProperty NativeProps_TabGroupWindow[] =
 {
 	NATIVE_CLS_PROP_NOVAR(TabGroupWindow, bSizeChildrenToParent),
 	NATIVE_CLS_PROP_NOVAR(TabGroupWindow, bSizeParentToChildren),
@@ -9373,7 +9374,7 @@ NativeClassProperty NativeProps_TabGroupWindow[] =
 	NATIVE_CLS_PROP_NOVAR(TabGroupWindow, tabGroupIndex),
 };
 
-NativeClassProperty NativeProps_XParticleEmitter[] =
+static NativeClassProperty NativeProps_XParticleEmitter[] =
 {
 	NATIVE_CLS_PROP_NOVAR(XParticleEmitter, ActiveCount),
 	NATIVE_CLS_PROP_NOVAR(XParticleEmitter, bHasInitilized),
@@ -9388,7 +9389,7 @@ NativeClassProperty NativeProps_XParticleEmitter[] =
 	NATIVE_CLS_PROP_NOVAR(XParticleEmitter, bNotOnPortals),
 };
 
-NativeClassProperty NativeProps_XEmitter[] =
+static NativeClassProperty NativeProps_XEmitter[] =
 {
 	NATIVE_CLS_PROP_NOVAR(XEmitter, NextParticleTime),
 	NATIVE_CLS_PROP_NOVAR(XEmitter, SpawnInterval),
@@ -9511,14 +9512,14 @@ NativeClassProperty NativeProps_XEmitter[] =
 	NATIVE_CLS_PROP_NOVAR(XEmitter, BACKUP_Disabled),
 };
 
-NativeClassProperty NativeProps_EmitterGarbageCollector[] =
+static NativeClassProperty NativeProps_EmitterGarbageCollector[] =
 {
 	NATIVE_CLS_PROP_NOVAR(EmitterGarbageCollector, GarbagePtr),
 	NATIVE_CLS_PROP_NOVAR(EmitterGarbageCollector, bCleanUp),
 	NATIVE_CLS_PROP_NOVAR(EmitterGarbageCollector, CleanUpTime),
 };
 
-NativeClassProperty NativeProps_XParticleForces[] =
+static NativeClassProperty NativeProps_XParticleForces[] =
 {
 	NATIVE_CLS_PROP_NOVAR(XParticleForces, EffectingRadius),
 	NATIVE_CLS_PROP_NOVAR(XParticleForces, EffectingBox),
@@ -9528,19 +9529,19 @@ NativeClassProperty NativeProps_XParticleForces[] =
 	NATIVE_CLS_PROP_NOVAR(XParticleForces, bUseBoxForcePosition),
 };
 
-NativeClassProperty NativeProps_VelocityForce[] =
+static NativeClassProperty NativeProps_VelocityForce[] =
 {
 	NATIVE_CLS_PROP_NOVAR(VelocityForce, VelocityToAdd),
 	NATIVE_CLS_PROP_NOVAR(VelocityForce, bChangeAcceleration),
 	NATIVE_CLS_PROP_NOVAR(VelocityForce, bInstantChange),
 };
 
-NativeClassProperty NativeProps_KillParticleForce[] =
+static NativeClassProperty NativeProps_KillParticleForce[] =
 {
 	NATIVE_CLS_PROP_NOVAR(KillParticleForce, LifeTimeDrainAmount),
 };
 
-NativeClassProperty NativeProps_ParticleConcentrateForce[] =
+static NativeClassProperty NativeProps_ParticleConcentrateForce[] =
 {
 	NATIVE_CLS_PROP_NOVAR(ParticleConcentrateForce, CenterPointOffset),
 	NATIVE_CLS_PROP_NOVAR(ParticleConcentrateForce, DrainSpeed),
@@ -9549,7 +9550,7 @@ NativeClassProperty NativeProps_ParticleConcentrateForce[] =
 	NATIVE_CLS_PROP_NOVAR(ParticleConcentrateForce, MaxDistance),
 };
 
-NativeClassProperty NativeProps_XBeamEmitter[] =
+static NativeClassProperty NativeProps_XBeamEmitter[] =
 {
 	NATIVE_CLS_PROP_NOVAR(XBeamEmitter, BeamTarget),
 	NATIVE_CLS_PROP_NOVAR(XBeamEmitter, NoiseTimeScale),
@@ -9567,7 +9568,7 @@ NativeClassProperty NativeProps_XBeamEmitter[] =
 	NATIVE_CLS_PROP_NOVAR(XBeamEmitter, bDoBeamNoise),
 };
 
-NativeClassProperty NativeProps_XMeshEmitter[] =
+static NativeClassProperty NativeProps_XMeshEmitter[] =
 {
 	NATIVE_CLS_PROP_NOVAR(XMeshEmitter, ParticleMesh),
 	NATIVE_CLS_PROP_NOVAR(XMeshEmitter, ParticleFatness),
@@ -9587,7 +9588,7 @@ NativeClassProperty NativeProps_XMeshEmitter[] =
 	NATIVE_CLS_PROP_NOVAR(XMeshEmitter, bAnimateParticles),
 };
 
-NativeClassProperty NativeProps_XSpriteEmitter[] =
+static NativeClassProperty NativeProps_XSpriteEmitter[] =
 {
 	NATIVE_CLS_PROP_NOVAR(XSpriteEmitter, RotationsPerSec),
 	NATIVE_CLS_PROP_NOVAR(XSpriteEmitter, InitialRot),
@@ -9596,7 +9597,7 @@ NativeClassProperty NativeProps_XSpriteEmitter[] =
 	NATIVE_CLS_PROP_NOVAR(XSpriteEmitter, RotateByVelocityScale),
 };
 
-NativeClassProperty NativeProps_XWeatherEmitter[] =
+static NativeClassProperty NativeProps_XWeatherEmitter[] =
 {
 	NATIVE_CLS_PROP_NOVAR(XWeatherEmitter, NextParticleTime),
 	NATIVE_CLS_PROP_NOVAR(XWeatherEmitter, SpawnInterval),
@@ -9631,7 +9632,7 @@ NativeClassProperty NativeProps_XWeatherEmitter[] =
 	NATIVE_CLS_PROP_NOVAR(XWeatherEmitter, bIsEnabled),
 };
 
-NativeClassProperty NativeProps_XTrailEmitter[] =
+static NativeClassProperty NativeProps_XTrailEmitter[] =
 {
 	NATIVE_CLS_PROP_NOVAR(XTrailEmitter, ParticleData),
 	NATIVE_CLS_PROP_NOVAR(XTrailEmitter, TrailType),
@@ -9647,18 +9648,18 @@ NativeClassProperty NativeProps_XTrailEmitter[] =
 	NATIVE_CLS_PROP_NOVAR(XTrailEmitter, bSettingTrail),
 };
 
-NativeClassProperty NativeProps_XRainRestrictionVolume[] =
+static NativeClassProperty NativeProps_XRainRestrictionVolume[] =
 {
 	NATIVE_CLS_PROP_NOVAR(XRainRestrictionVolume, BoundsMin),
 	NATIVE_CLS_PROP_NOVAR(XRainRestrictionVolume, BoundsMax),
 };
 
-NativeClassProperty NativeProps_DistantLightActor[] =
+static NativeClassProperty NativeProps_DistantLightActor[] =
 {
 	NATIVE_CLS_PROP_NOVAR(DistantLightActor, NewLightRadius),
 };
 
-NativeClassProperty NativeProps_DynamicZoneInfo[] =
+static NativeClassProperty NativeProps_DynamicZoneInfo[] =
 {
 	NATIVE_CLS_PROP_NOVAR(DynamicZoneInfo, NextDynamicZone),
 	NATIVE_CLS_PROP_NOVAR(DynamicZoneInfo, ZoneAreaType),
@@ -9673,7 +9674,7 @@ NativeClassProperty NativeProps_DynamicZoneInfo[] =
 	NATIVE_CLS_PROP_NOVAR(DynamicZoneInfo, OldPose),
 };
 
-NativeClassProperty NativeProps_Projector[] =
+static NativeClassProperty NativeProps_Projector[] =
 {
 	NATIVE_CLS_PROP_NOVAR(Projector, FrustumPlanes),
 	NATIVE_CLS_PROP_NOVAR(Projector, DecalActors),
@@ -9698,7 +9699,7 @@ NativeClassProperty NativeProps_Projector[] =
 	NATIVE_CLS_PROP_NOVAR(Projector, bProjecting),
 };
 
-NativeClassProperty NativeProps_DynamicCorona[] =
+static NativeClassProperty NativeProps_DynamicCorona[] =
 {
 	NATIVE_CLS_PROP_NOVAR(DynamicCorona, bEnabled),
 	NATIVE_CLS_PROP_NOVAR(DynamicCorona, bDirectionalCorona),
@@ -9724,7 +9725,7 @@ NativeClassProperty NativeProps_DynamicCorona[] =
 	NATIVE_CLS_PROP_NOVAR(DynamicCorona, LensFlares),
 };
 
-NativeClassProperty NativeProps_WeaponMuzzleFlash[] =
+static NativeClassProperty NativeProps_WeaponMuzzleFlash[] =
 {
 	NATIVE_CLS_PROP_NOVAR(WeaponMuzzleFlash, bConstantMuzzle),
 	NATIVE_CLS_PROP_NOVAR(WeaponMuzzleFlash, bStrobeMuzzle),
@@ -9732,7 +9733,7 @@ NativeClassProperty NativeProps_WeaponMuzzleFlash[] =
 	NATIVE_CLS_PROP_NOVAR(WeaponMuzzleFlash, bCurrentlyVisible),
 };
 
-NativeClassProperty NativeProps_WeaponAttachment[] =
+static NativeClassProperty NativeProps_WeaponAttachment[] =
 {
 	NATIVE_CLS_PROP_NOVAR(WeaponAttachment, bCopyDisplay),
 	NATIVE_CLS_PROP_NOVAR(WeaponAttachment, WeaponOwner),
@@ -9740,7 +9741,7 @@ NativeClassProperty NativeProps_WeaponAttachment[] =
 	NATIVE_CLS_PROP_NOVAR(WeaponAttachment, LastUpdateTime),
 };
 
-NativeClassProperty NativeProps_SkeletalMeshInstance[] =
+static NativeClassProperty NativeProps_SkeletalMeshInstance[] =
 {
 	NATIVE_CLS_PROP_NOVAR(SkeletalMeshInstance, SpaceBases),
 	NATIVE_CLS_PROP_NOVAR(SkeletalMeshInstance, CachedLinks),
@@ -9764,7 +9765,7 @@ NativeClassProperty NativeProps_SkeletalMeshInstance[] =
 	NATIVE_CLS_PROP_NOVAR(SkeletalMeshInstance, HardAttachFlags),
 };
 
-NativeClassProperty NativeProps_AnimationNotify[] =
+static NativeClassProperty NativeProps_AnimationNotify[] =
 {
 	NATIVE_CLS_PROP_NOVAR(AnimationNotify, AnimationNotify),
 	NATIVE_CLS_PROP_NOVAR(AnimationNotify, NumNotifies),
@@ -9773,19 +9774,19 @@ NativeClassProperty NativeProps_AnimationNotify[] =
 	NATIVE_CLS_PROP_NOVAR(AnimationNotify, bErrorOccured),
 };
 
-NativeClassProperty NativeProps_StaticLightData[] =
+static NativeClassProperty NativeProps_StaticLightData[] =
 {
 	NATIVE_CLS_PROP_NOVAR(StaticLightData, HasLightmap),
 };
 
-NativeClassProperty NativeProps_StaticMeshActor[] =
+static NativeClassProperty NativeProps_StaticMeshActor[] =
 {
 	NATIVE_CLS_PROP_NOVAR(StaticMeshActor, StaticLightD),
 	NATIVE_CLS_PROP_NOVAR(StaticMeshActor, bBuildStaticLights),
 	NATIVE_CLS_PROP_NOVAR(StaticMeshActor, bComputeUnlitColor),
 };
 
-NativeClassProperty NativeProps_RMusic_Player[] =
+static NativeClassProperty NativeProps_RMusic_Player[] =
 {
 	NATIVE_CLS_PROP_NOVAR(RMusic_Player, RMusic_Volume),
 	NATIVE_CLS_PROP_NOVAR(RMusic_Player, bAlwaysLoadCodecs),
@@ -9807,14 +9808,44 @@ NativeClassProperty NativeProps_RMusic_Player[] =
 	NATIVE_CLS_PROP_NOVAR(RMusic_Player, nextEvent),
 };
 
+static std::map<NameString, std::vector<std::pair<NameString, PropertyDataOffset>>>& GetNatPropList()
+{
+	static std::map<NameString, std::vector<std::pair<NameString, PropertyDataOffset>>> list;
+	return list;
+}
+
+PropertyDataOffset FindNativePropertyOffset(UStruct* cls, const NameString& propName)
+{
+	const auto& list = GetNatPropList();
+
+	// Find the property
+	const auto it = list.find(propName);
+	if (it != list.end())
+	{
+		// Search the class and its base classes
+		for (UStruct* cur = cls; cur; cur = cur->BaseStruct)
+		{
+			// Check if the property matches the class
+			for (const auto& prop : it->second)
+			{
+				if (prop.first == cur->Name)
+				{
+					// It matched, return the offset
+					return prop.second;
+				}
+			}
+		}
+	}
+	// This property is not a native property
+	return {};
+}
+
 template<typename T>
-void RegisterNativeProps(const T& list)
+static void RegisterNativeProps(const T& list)
 {
 	for (const NativeClassProperty& prop : list)
 	{
-		prop.className;
-		prop.propName;
-		prop.offset;
+		GetNatPropList()[prop.propName].push_back({ prop.className, prop.offset });
 	}
 }
 

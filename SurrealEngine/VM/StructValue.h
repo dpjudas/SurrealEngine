@@ -7,6 +7,7 @@
 #include "Math/quaternion.h"
 #include "Math/coords.h"
 #include <optional>
+#include <cassert>
 
 class UProperty;
 
@@ -20,7 +21,7 @@ public:
 		Load(other.Struct, other.Ptr);
 	}
 
-	StructValue(StructValue&& other)
+	StructValue(StructValue&& other) noexcept
 	{
 		*this = std::move(other);
 	}
@@ -35,9 +36,12 @@ public:
 		if (Struct)
 		{
 			for (UProperty* prop : Struct->Properties)
+			{
+				assert(prop->DataOffset.DataOffset >= 0);
 				prop->CopyArray(
 					static_cast<uint8_t*>(dest) + prop->DataOffset.DataOffset,
 					static_cast<uint8_t*>(Ptr) + prop->DataOffset.DataOffset);
+			}
 		}
 	}
 
@@ -49,9 +53,12 @@ public:
 		{
 			Ptr = AlignedAlloc(Struct->StructAlignment, Struct->StructSize);
 			for (UProperty* prop : Struct->Properties)
+			{
+				assert(prop->DataOffset.DataOffset >= 0);
 				prop->CopyConstructArray(
 					static_cast<uint8_t*>(Ptr) + prop->DataOffset.DataOffset,
 					static_cast<uint8_t*>(src) + prop->DataOffset.DataOffset);
+			}
 		}
 	}
 
@@ -63,7 +70,10 @@ public:
 		{
 			Ptr = AlignedAlloc(Struct->StructAlignment, Struct->StructSize);
 			for (UProperty* prop : Struct->Properties)
+			{
+				assert(prop->DataOffset.DataOffset >= 0);
 				prop->ConstructArray(static_cast<uint8_t*>(Ptr) + prop->DataOffset.DataOffset);
+			}
 		}
 	}
 
@@ -72,7 +82,10 @@ public:
 		if (Struct)
 		{
 			for (UProperty* prop : Struct->Properties)
+			{
+				assert(prop->DataOffset.DataOffset >= 0);
 				prop->DestructArray(static_cast<uint8_t*>(Ptr) + prop->DataOffset.DataOffset);
+			}
 			AlignedFree(Ptr);
 			Struct = nullptr;
 		}
@@ -87,7 +100,7 @@ public:
 		return *this;
 	}
 
-	StructValue& operator=(StructValue&& other)
+	StructValue& operator=(StructValue&& other) noexcept
 	{
 		if (this != &other)
 		{
