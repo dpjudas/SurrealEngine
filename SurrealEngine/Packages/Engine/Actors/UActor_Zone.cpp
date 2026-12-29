@@ -9,7 +9,7 @@
 
 PointRegion UActor::FindRegion(const vec3& offset)
 {
-	return XLevel()->Model->FindRegion(Location() + offset, Level());
+	return XLevel()->Model->FindRegion(Location() + offset, Level);
 }
 
 void UActor::InitActorZone()

@@ -301,7 +301,7 @@ TraceActorsIterator::TraceActorsIterator(UActor* SelfActor, UObject* BaseClass, 
 
 	for (auto& hit : SelfActor->XLevel()->Collision.Trace(traceStart, traceEnd, Extent.z, Extent.x, flags.traceActors(), flags.traceWorld(), false))
 	{
-		if (hit.Actor != SelfActor->Level() && hit.Actor != SelfActor && hit.Actor->IsA(BaseClass->Name))
+		if (hit.Actor != SelfActor->Level && hit.Actor != SelfActor && hit.Actor->IsA(BaseClass->Name))
 		{
 			vec3 hitNormal = hit.Normal;
 			vec3 hitLocation = traceStart + (traceEnd - traceStart) * hit.Fraction;

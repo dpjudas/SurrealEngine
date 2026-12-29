@@ -252,6 +252,7 @@ public:
 	template<typename T>
 	T& Value(ptrdiff_t offset);
 
+	void* NativeData = nullptr;
 	void* Data = nullptr;
 	size_t Size = 0;
 	UClass* Class = nullptr;

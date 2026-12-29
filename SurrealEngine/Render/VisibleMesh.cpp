@@ -271,9 +271,9 @@ void VisibleMesh::SetupTextures(UActor* actor, UMesh* mesh, bool isLodMesh)
 	{
 		engine->render->Mesh.envmap = actor->Region().Zone->EnvironmentMap();
 	}
-	else if (actor->Level()->EnvironmentMap())
+	else if (actor->Level->EnvironmentMap())
 	{
-		engine->render->Mesh.envmap = actor->Level()->EnvironmentMap();
+		engine->render->Mesh.envmap = actor->Level->EnvironmentMap();
 	}
 }
 

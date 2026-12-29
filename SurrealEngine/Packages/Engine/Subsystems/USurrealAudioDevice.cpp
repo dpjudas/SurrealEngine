@@ -226,7 +226,7 @@ void USurrealAudioDevice::StartAmbience()
 	if (!m_Viewport || !m_Viewport->Actor())
 		return;
 
-	bool realtime = m_Viewport->IsRealtime() && m_Viewport->Actor()->Level()->Pauser() == "";
+	bool realtime = m_Viewport->IsRealtime() && m_Viewport->Actor()->Level->Pauser() == "";
 	if (realtime)
 	{
 		UActor* viewActor = m_Viewport->Actor()->ViewTarget() ? m_Viewport->Actor()->ViewTarget() : m_Viewport->Actor();
@@ -257,7 +257,7 @@ void USurrealAudioDevice::UpdateAmbience()
 		return;
 
 	UActor* ViewActor = m_Viewport->Actor()->ViewTarget() ? m_Viewport->Actor()->ViewTarget() : m_Viewport->Actor();
-	bool Realtime = m_Viewport->IsRealtime() && m_Viewport->Actor()->Level()->Pauser() == "";
+	bool Realtime = m_Viewport->IsRealtime() && m_Viewport->Actor()->Level->Pauser() == "";
 	for (size_t i = 0; i < PlayingSounds.size(); i++)
 	{
 		PlayingSound& Playing = PlayingSounds[i];

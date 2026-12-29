@@ -68,10 +68,10 @@ void LightSystem::BeginFrame()
 
 		// Flicker lights flickered randomly every frame in UE1 but this looks terrible at higher refresh rates.
 		// Use an upper cap on how often it will flicker that roughly matches what was probably intended.
-		if (lightType == LT_Flicker && actor->Light.NextFlickerTime < actor->Level()->TimeSeconds())
+		if (lightType == LT_Flicker && actor->Light.NextFlickerTime < actor->Level->TimeSeconds())
 		{
 			constexpr float flickerFrameRate = 25.0f;
-			actor->Light.NextFlickerTime = actor->Level()->TimeSeconds() + 1.0f / flickerFrameRate;
+			actor->Light.NextFlickerTime = actor->Level->TimeSeconds() + 1.0f / flickerFrameRate;
 			actor->Light.FlickerRandom = (RandInt(1) != 0);
 		}
 

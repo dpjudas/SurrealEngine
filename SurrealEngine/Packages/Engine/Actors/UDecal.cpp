@@ -145,7 +145,7 @@ UObject* UDecal::AttachDecal(float traceDistance, vec3 decalDir)
 		polynode = &model->Nodes[polynode->Plane];
 	}
 
-	return Level();
+	return Level;
 }
 
 void UDecal::DetachDecal()

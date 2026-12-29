@@ -63,7 +63,7 @@ bool UActor::SetLocation(const vec3& newLocation)
 	Location() = result.second;
 	XLevel()->Collision.AddToCollision(this);
 
-	if (Level()->bBegunPlay())
+	if (Level->bBegunPlay())
 	{
 		// Send touch notifications for anything at the new location
 		for (UActor* actor : XLevel()->Collision.CollidingActors(Location(), CollisionHeight(), CollisionRadius()))
@@ -143,7 +143,7 @@ bool UActor::SetCollisionSize(float newRadius, float newHeight)
 void UActor::PhysLanded(UActor* hitActor, const vec3& hitNormal)
 {
 	if (!hitActor)
-		hitActor = Level();
+		hitActor = Level;
 
 	// Set the new base before calling the Landed event
 	SetBase(hitActor, true);
@@ -226,7 +226,7 @@ UPawn* UActor::PreparePawnMovementTick()
 
 void UActor::FireHitWall(const CollisionHit& hit)
 {
-	CallEvent(this, EventName::HitWall, { ExpressionValue::VectorValue(hit.Normal), ExpressionValue::ObjectValue(hit.Actor ? hit.Actor : Level()) });
+	CallEvent(this, EventName::HitWall, { ExpressionValue::VectorValue(hit.Normal), ExpressionValue::ObjectValue(hit.Actor ? hit.Actor : Level) });
 }
 
 bool UActor::TryStepToGround(vec3 stepDownDelta)
@@ -425,7 +425,7 @@ CollisionHit UActor::TryMove(vec3 delta, bool dryRun, bool isOwnBaseBlocking)
 		{
 			for (auto& hit : hits)
 			{
-				if (hit.Actor != Level())
+				if (hit.Actor != Level)
 				{
 					bool isBlocking;
 					if (useBlockPlayers || UObject::TryCast<UPlayerPawn>(hit.Actor) || UObject::TryCast<UProjectile>(hit.Actor))
@@ -516,7 +516,7 @@ CollisionHit UActor::TryMove(vec3 delta, bool dryRun, bool isOwnBaseBlocking)
 	}
 
 	// Send bump notification if we hit an actor
-	if (blockingHit.Actor && blockingHit.Actor != Level())
+	if (blockingHit.Actor && blockingHit.Actor != Level)
 	{
 		if (!blockingHit.Actor->IsBasedOn(this))
 		{
@@ -531,7 +531,7 @@ CollisionHit UActor::TryMove(vec3 delta, bool dryRun, bool isOwnBaseBlocking)
 		if (hit.Fraction >= blockingHit.Fraction)
 			break;
 
-		if (hit.Actor != Level() && !hit.Actor->IsBasedOn(this) && !IsBasedOn(hit.Actor) && bCollideActors() && hit.Actor->bCollideActors())
+		if (hit.Actor != Level && !hit.Actor->IsBasedOn(this) && !IsBasedOn(hit.Actor) && bCollideActors() && hit.Actor->bCollideActors())
 		{
 			// We can't touch stuff we are blocked by
 			bool isBlocking;

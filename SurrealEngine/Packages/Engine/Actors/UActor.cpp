@@ -49,7 +49,7 @@ UActor* UActor::Spawn(UClass* SpawnClass, std::optional<UActor*> SpawnOwner, std
 
 	actor->Outer = XLevel()->Outer;
 	actor->XLevel() = XLevel();
-	actor->Level() = Level();
+	actor->Level = Level;
 	actor->Tag() = (SpawnTag && !SpawnTag->IsNone()) ? *SpawnTag : SpawnClass->Name;
 	actor->bTicked() = bTicked(); // To do: should it tick in the same world tick it was spawned in or wait until the next one?
 	actor->Instigator() = Instigator();
@@ -57,14 +57,14 @@ UActor* UActor::Spawn(UClass* SpawnClass, std::optional<UActor*> SpawnOwner, std
 	actor->Location() = location;
 	actor->OldLocation() = location;
 	actor->Rotation() = rotation;
-	actor->Region().Zone = actor->Level();
+	actor->Region().Zone = actor->Level;
 	actor->Index = (int)XLevel()->Actors.size();
 	XLevel()->Actors.push_back(actor);
 	XLevel()->Collision.AddToCollision(actor);
 
 	actor->SetOwner(SpawnOwner.has_value() && SpawnOwner.value() ? *SpawnOwner : nullptr);
 
-	if (Level()->bBegunPlay())
+	if (Level->bBegunPlay())
 	{
 		CallEvent(actor, EventName::Spawned);
 		CallEvent(actor, EventName::PreBeginPlay);
@@ -98,7 +98,7 @@ UActor* UActor::Spawn(UClass* SpawnClass, std::optional<UActor*> SpawnOwner, std
 					~NotificationLockGuard() { spawnNotificationLocked = false; }
 				} lockGuard;
 
-				for (USpawnNotify* notifyObj = Level()->SpawnNotify(); notifyObj != nullptr; notifyObj = notifyObj->Next())
+				for (USpawnNotify* notifyObj = Level->SpawnNotify(); notifyObj != nullptr; notifyObj = notifyObj->Next())
 				{
 					UClass* cls = notifyObj->ActorClass();
 					if (cls && actor->IsA(cls->Name))
@@ -234,10 +234,10 @@ void UActor::MakeNoise(float loudness)
 {
 	UPawn* noisePawn = UObject::Cast<UPawn>(Instigator());
 
-	if (!noisePawn || Level()->NetMode() == NM_Client)
+	if (!noisePawn || Level->NetMode() == NM_Client)
 		return;
 
-	float currentTime = Level()->TimeSeconds();
+	float currentTime = Level->TimeSeconds();
 	vec3 delta1 = noisePawn->noise1spot() - Location();
 	vec3 delta2 = noisePawn->noise2spot() - Location();
 	if ((noisePawn->noise1time() > currentTime - 0.2f && dot(delta1, delta1) < 2500.0f && noisePawn->noise1loudness() >= 0.9f * loudness) ||
@@ -271,7 +271,7 @@ void UActor::MakeNoise(float loudness)
 		noisePawn->noise2loudness() = loudness;
 	}
 
-	for (UPawn* pawn = Level()->PawnList(); pawn != nullptr; pawn = pawn->nextPawn())
+	for (UPawn* pawn = Level->PawnList(); pawn != nullptr; pawn = pawn->nextPawn())
 	{
 		if (pawn != noisePawn && pawn->CanHearNoise(this, loudness))
 		{
@@ -282,7 +282,7 @@ void UActor::MakeNoise(float loudness)
 
 bool UActor::PlayerCanSeeMe()
 {
-	for (UPawn* pawn = Level()->PawnList(); pawn != nullptr; pawn = pawn->nextPawn())
+	for (UPawn* pawn = Level->PawnList(); pawn != nullptr; pawn = pawn->nextPawn())
 	{
 		if (pawn == this)
 			continue;

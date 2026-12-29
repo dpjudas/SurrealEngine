@@ -40,7 +40,7 @@ bool UPawn::ActorReachable(UActor* anActor, bool checkNavpoint)
 			bool couldBeReachable = false;
 			float radius = CollisionRadius();
 			float height = CollisionHeight();
-			for (UNavigationPoint* cur = Level()->NavigationPointList(); cur != nullptr; cur = cur->nextNavigationPoint())
+			for (UNavigationPoint* cur = Level->NavigationPointList(); cur != nullptr; cur = cur->nextNavigationPoint())
 			{
 				const auto& specs = XLevel()->ReachSpecs;
 				for (int index : cur->Paths())
@@ -153,7 +153,7 @@ bool UPawn::ActorReachable(UActor* anActor, bool checkNavpoint)
 
 bool UPawn::PointReachable(vec3 aPoint)
 {
-	PointRegion pointRegion = XLevel()->Model->FindRegion(aPoint, Level());
+	PointRegion pointRegion = XLevel()->Model->FindRegion(aPoint, Level);
 
 	if (!Region().Zone->bWaterZone() && !bCanSwim() && pointRegion.Zone->bWaterZone())
 		return false;

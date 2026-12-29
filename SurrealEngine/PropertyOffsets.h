@@ -4,7 +4,7 @@
 
 class PackageManager;
 class UStruct;
-class NameString;
+class UProperty;
 
 void InitPropertyOffsets(PackageManager* packages);
 void InitNativeClassProperties(PackageManager* packages);
@@ -15,7 +15,7 @@ struct PropertyDataOffset
 	uint32_t BitfieldMask = 1;
 };
 
-PropertyDataOffset FindNativePropertyOffset(UStruct* cls, const NameString& propName);
+PropertyDataOffset FindNativePropertyOffset(UStruct* cls, UProperty* prop);
 
 struct PropertyOffsets_Object
 {

@@ -747,7 +747,7 @@ void Engine::LoadMap(const UnrealURL& url, const std::map<std::string, std::stri
 	// Spawn GameInfo actor
 	GameInfo = UObject::Cast<UGameInfo>(LevelPackage->NewObject("gameinfo", gameInfoClass, ObjectFlags::NoFlags));
 	GameInfo->XLevel() = Level;
-	GameInfo->Level() = LevelInfo;
+	GameInfo->Level = LevelInfo;
 	Level->Collision.AddToCollision(GameInfo);
 	GameInfo->Tag() = gameInfoClass->Name;
 	GameInfo->bTicked() = false;

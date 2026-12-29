@@ -46,7 +46,8 @@ void UObject::LoadNow()
 
 			if (auto c = UObject::TryCast<UClass>(this))
 			{
-				PropertyData.Init(c, this);
+				c->NativeInstanceSize = sizeof(UObject);
+				PropertyData.Init(c, nullptr);
 				Outer = info->Outer;
 			}
 		}
@@ -572,12 +573,14 @@ void PropertyDataBlock::Reset()
 		for (auto& it : Class->Properties)
 		{
 			UProperty* prop = it.second;
-			if (prop->DataOffset.DataOffset >= 0)
+			if (prop->DataOffset.DataOffset >= 0 || NativeData)
 				prop->Destruct(Ptr(prop));
 		}
 	}*/
 	AlignedFree(Data);
+	AlignedFree(NativeData);
 	Data = nullptr;
+	NativeData = nullptr;
 	Class = nullptr;
 }
 
@@ -585,14 +588,21 @@ void PropertyDataBlock::Init(UClass* cls, UObject* instance)
 {
 	Reset();
 
-	bool isDefaultBlock = (&cls->PropertyData == this);
-
 	Class = cls;
 	Size = cls->StructSize;
 	Data = AlignedAlloc(cls->StructAlignment, cls->StructSize);
 
-	// Place the pointer to the c++ instance of the object where ObjectInternal is located
-	*static_cast<UObject**>(Data) = instance;
+	if (instance)
+	{
+		// Place the pointer to the c++ instance of the object where ObjectInternal is located
+		*static_cast<UObject**>(Data) = instance;
+	}
+	else
+	{
+		// For a default block we don't have a real C++ class instance. Allocate memory for a fake one so negative DataOffsets still works.
+		NativeData = AlignedAlloc(alignof(UObject), cls->NativeInstanceSize);
+		*static_cast<void**>(Data) = NativeData;
+	}
 
 	for (UProperty* prop : cls->Properties)
 	{
@@ -604,7 +614,7 @@ void PropertyDataBlock::Init(UClass* cls, UObject* instance)
 			Exception::Throw("Memory corruption detected!");
 #endif
 
-		if (!isDefaultBlock)
+		if (instance)
 		{
 			// This is an object instance.
 			// Copy all properties over from the class default block, except those we already initialized.
@@ -623,10 +633,11 @@ void PropertyDataBlock::Init(UClass* cls, UObject* instance)
 			// Otherwise this is a new property for this class, which we default (zero) initialize.
 			if (prop->DataOffset.DataOffset < 0)
 			{
-				// Native property
-				// To do: we don't know if it comes from the base class
-				//if (cls->BaseStruct/* && -prop->DataOffset.DataOffset < (ptrdiff_t)cls->BaseStruct->PropertyData.Size*/)
-				//	prop->CopyArray(Ptr(prop), cls->BaseStruct->PropertyData.Ptr(prop));
+				// Native property. We always construct it here as the native property wasn't initialized by c++
+				if (cls->BaseStruct && (-prop->DataOffset.DataOffset) < (ptrdiff_t)static_cast<UClass*>(cls->BaseStruct)->NativeInstanceSize)
+					prop->CopyConstructArray(Ptr(prop), cls->BaseStruct->PropertyData.Ptr(prop));
+				else
+					prop->ConstructArray(Ptr(prop));
 			}
 			else
 			{

@@ -15,5 +15,5 @@ PointRegion ULevelInfo::GetLocZone(const vec3& pos, std::optional<UActor*> InAct
 {
 	if (InActor)
 		LogUnimplemented("ULevelInfo.GetLocZone() - U227k optional parameter InActor");
-	return XLevel()->Model->FindRegion(pos, Level());
+	return XLevel()->Model->FindRegion(pos, Level);
 }

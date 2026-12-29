@@ -78,7 +78,7 @@ void UStruct::Load(ObjectStream* stream)
 
 		if (UProperty* prop = UObject::TryCast<UProperty>(child))
 		{
-			PropertyDataOffset nativeOffset = FindNativePropertyOffset(this, prop->Name);
+			PropertyDataOffset nativeOffset = FindNativePropertyOffset(this, prop);
 			if (nativeOffset.DataOffset != 0x7fff'ffff)
 			{
 				prop->DataOffset = nativeOffset;

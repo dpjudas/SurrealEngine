@@ -73,8 +73,8 @@ void NPawn::RegisterFunctions()
 void NPawn::AddPawn(UObject* Self)
 {
 	UPawn* SelfPawn = UObject::Cast<UPawn>(Self);
-	SelfPawn->nextPawn() = SelfPawn->Level()->PawnList();
-	SelfPawn->Level()->PawnList() = SelfPawn;
+	SelfPawn->nextPawn() = SelfPawn->Level->PawnList();
+	SelfPawn->Level->PawnList() = SelfPawn;
 }
 
 void NPawn::CanSee(UObject* Self, UObject* Other, BitfieldBool& ReturnValue)
@@ -180,7 +180,7 @@ void NPawn::AIPickRandomDestination(UObject* Self, float minDist, float maxDist,
 	selfPawn->ClearPaths();  
   
 	Array<UNavigationPoint*> candidates;  
-	for (UNavigationPoint* nav = selfPawn->Level()->NavigationPointList(); nav; nav = nav->nextNavigationPoint())  
+	for (UNavigationPoint* nav = selfPawn->Level->NavigationPointList(); nav; nav = nav->nextNavigationPoint())  
 	{  
 		if (!selfPawn->ActorReachable(nav)) continue;  
 		vec3 toPoint = nav->Location() - selfPawn->Location();  
@@ -219,15 +219,15 @@ void NPawn::RemovePawn(UObject* Self)
 {
 	UPawn* SelfPawn = UObject::Cast<UPawn>(Self);
 
-	if (SelfPawn->Level()->PawnList() == SelfPawn)
+	if (SelfPawn->Level->PawnList() == SelfPawn)
 	{
-		SelfPawn->Level()->PawnList() = SelfPawn->nextPawn();
+		SelfPawn->Level->PawnList() = SelfPawn->nextPawn();
 		SelfPawn->nextPawn() = nullptr;
 	}
 	else
 	{
 		UPawn* prevPawn = nullptr;
-		for (UPawn* cur = SelfPawn->Level()->PawnList(); cur != nullptr; cur = cur->nextPawn())
+		for (UPawn* cur = SelfPawn->Level->PawnList(); cur != nullptr; cur = cur->nextPawn())
 		{
 			if (cur->nextPawn() == SelfPawn)
 			{

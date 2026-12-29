@@ -106,7 +106,7 @@ void NPlayerPawn::ResetKeyboard(UObject* Self)
 void NPlayerPawn::UpdateURL(UObject* Self, const std::string& NewOption, const std::string& NewValue, bool bSaveDefault)
 {
 	UPlayerPawn* SelfPlayerPawn = UObject::Cast<UPlayerPawn>(Self);
-	SelfPlayerPawn->Level()->URL.AddOrReplaceOption(NewOption + "=" + NewValue);
+	SelfPlayerPawn->Level->URL.AddOrReplaceOption(NewOption + "=" + NewValue);
 	if (bSaveDefault)
 	{
 		// Save the setting to DefaultUser section in User.ini
@@ -117,5 +117,5 @@ void NPlayerPawn::UpdateURL(UObject* Self, const std::string& NewOption, const s
 void NPlayerPawn::UpdateURL_219(UObject* Self, const std::string& NewOption)
 {
 	UPlayerPawn* SelfPlayerPawn = UObject::Cast<UPlayerPawn>(Self);
-	SelfPlayerPawn->Level()->URL.AddOrReplaceOption(NewOption);
+	SelfPlayerPawn->Level->URL.AddOrReplaceOption(NewOption);
 }

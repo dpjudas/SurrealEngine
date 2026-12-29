@@ -148,7 +148,7 @@ void UPawn::Tick(float elapsed)
 			if (IsEventEnabled(EventName::SeePlayer))
 			{
 				//search every pawn in the map, if they are visible fire the related event
-				for (UPawn* other = Level()->PawnList(); other; other = other->nextPawn())
+				for (UPawn* other = Level->PawnList(); other; other = other->nextPawn())
 				{
 					//skip self, dead pawns and the currenty chosen enemy (handeld by the if(Enemy()) branch)
 					if (other == this || other == Enemy() || other->Health() <= 0)
@@ -167,7 +167,7 @@ void UPawn::Tick(float elapsed)
 					LastSeenPos() = Enemy()->Location();
 					LastSeeingPos() = Location();
 					if (engine->LaunchInfo.ue1Version > 219)
-						LastSeenTime() = Level()->TimeSeconds();
+						LastSeenTime() = Level->TimeSeconds();
 				}
 				else if (IsEventEnabled(EventName::EnemyNotVisible))
 				{

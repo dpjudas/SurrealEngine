@@ -1485,5 +1485,6 @@ void PackageManager::RegisterNativeClass(const NameString& packageName, const Na
 	nativeClass.Name = className;
 	nativeClass.Base = baseClass;
 	nativeClass.CreateFunc = [](const NameString& name, UClass* cls, ObjectFlags flags) -> UObject* { return GC::Alloc<T>(name, cls, flags); };
+	nativeClass.NativeClassSize = sizeof(T);
 	NativeClasses[className] = std::move(nativeClass);
 }

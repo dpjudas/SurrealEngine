@@ -4,6 +4,7 @@
 #include "Package/PackageManager.h"
 #include "Packages/Core/UClass.h"
 #include "Packages/Core/Properties/UProperty.h"
+#include "Packages/Engine/Actors/UActor.h"
 
 PropertyOffsets_Object PropOffsets_Object;
 
@@ -5857,7 +5858,7 @@ static NativeClassProperty NativeProps_Actor[] =
 	NATIVE_CLS_PROP_NOVAR(Actor, LatentByte),
 	NATIVE_CLS_PROP_NOVAR(Actor, LatentFloat),
 	NATIVE_CLS_PROP_NOVAR(Actor, LatentInt),
-	NATIVE_CLS_PROP_NOVAR(Actor, Level),
+	NATIVE_CLS_PROP(Actor, Level),
 	NATIVE_CLS_PROP_NOVAR(Actor, LifeSpan),
 	NATIVE_CLS_PROP_NOVAR(Actor, LightBrightness),
 	NATIVE_CLS_PROP_NOVAR(Actor, LightCone),
@@ -9814,25 +9815,21 @@ static std::map<NameString, std::vector<std::pair<NameString, PropertyDataOffset
 	return list;
 }
 
-PropertyDataOffset FindNativePropertyOffset(UStruct* cls, const NameString& propName)
+PropertyDataOffset FindNativePropertyOffset(UStruct* cls, UProperty* prop)
 {
 	const auto& list = GetNatPropList();
 
 	// Find the property
-	const auto it = list.find(propName);
+	const auto it = list.find(prop->Name);
 	if (it != list.end())
 	{
-		// Search the class and its base classes
-		for (UStruct* cur = cls; cur; cur = cur->BaseStruct)
+		// Check if the property also matches a class
+		for (const auto& candidate : it->second)
 		{
-			// Check if the property matches the class
-			for (const auto& prop : it->second)
+			if (candidate.first == prop->Outer->Name)
 			{
-				if (prop.first == cur->Name)
-				{
-					// It matched, return the offset
-					return prop.second;
-				}
+				// It matched, return the offset
+				return candidate.second;
 			}
 		}
 	}

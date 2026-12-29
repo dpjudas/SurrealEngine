@@ -42,7 +42,7 @@ void UActor::InitBase()
 
 	if (engine->LaunchInfo.ue1Version < 400 && !ActorBase()) // Unreal expects a base to always exist. What about UT? TournamentPlayer seems to indicate not.
 	{
-		SetBase(Level(), false);
+		SetBase(Level, false);
 	}
 }
 
@@ -77,7 +77,7 @@ void UActor::SetBase(UActor* newBase, bool sendBaseChangeEvent)
 		if (this->IsBasedOn(newBase))
 			return; // don't allow any cycles in the tree
 
-		if (ActorBase() && ActorBase() != Level())
+		if (ActorBase() && ActorBase() != Level)
 		{
 			ActorBase()->RemoveBasedActor(this);
 			ActorBase()->StandingCount() = (uint8_t)std::min<size_t>(ActorBase()->BasedActors.size(), 0xff);
@@ -86,7 +86,7 @@ void UActor::SetBase(UActor* newBase, bool sendBaseChangeEvent)
 
 		ActorBase() = newBase;
 
-		if (ActorBase() && ActorBase() != Level())
+		if (ActorBase() && ActorBase() != Level)
 		{
 			ActorBase()->AddBasedActor(this);
 			ActorBase()->StandingCount() = (uint8_t)std::min<size_t>(ActorBase()->BasedActors.size(), 0xff);
@@ -101,7 +101,7 @@ void UActor::SetBase(UActor* newBase, bool sendBaseChangeEvent)
 
 void UActor::RelinkBasedActor()
 {
-	if (ActorBase() && ActorBase() != Level())
+	if (ActorBase() && ActorBase() != Level)
 	{
 		ActorBase()->AddBasedActor(this);
 		ActorBase()->StandingCount() = (uint8_t)std::min<size_t>(ActorBase()->BasedActors.size(), 0xff);

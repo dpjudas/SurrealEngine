@@ -435,7 +435,7 @@ void NActor::GetSoundDuration(UObject* Self, UObject* Sound, float& ReturnValue)
 
 void NActor::GetURLMap(UObject* Self, std::string& ReturnValue)
 {
-	ReturnValue = UObject::Cast<UActor>(Self)->Level()->URL.Map;
+	ReturnValue = UObject::Cast<UActor>(Self)->Level->URL.Map;
 }
 
 void NActor::HasAnim(UObject* Self, const NameString& Sequence, BitfieldBool& ReturnValue)

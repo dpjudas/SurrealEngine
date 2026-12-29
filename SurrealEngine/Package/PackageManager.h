@@ -27,6 +27,7 @@ struct NativeClass
 	NameString Name;
 	NameString Base;
 	std::function<UObject* (const NameString& name, UClass* cls, ObjectFlags flags)> CreateFunc;
+	size_t NativeClassSize;
 };
 
 class PackageManager
@@ -95,6 +96,14 @@ public:
 	bool MissingSESystemIni() const { return missing_se_system_ini; }
 
 	Package* GetTransientPackage() { return GetPackage("Transient"); }
+
+	size_t GetNativeInstanceSize(const NameString& name) const
+	{
+		auto it = NativeClasses.find(name);
+		if (it == NativeClasses.end())
+			return 0;
+		return it->second.NativeClassSize;
+	}
 
 private:
 	void CreateTransientPackage();

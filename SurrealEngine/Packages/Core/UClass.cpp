@@ -49,12 +49,14 @@ UClass::UClass(NameString name, UClass* base, ObjectFlags flags) : UState(std::m
 		Properties.push_back(GC::Alloc<UIntProperty>("ObjectFlags", nullptr, ObjectFlags::Native));
 		Properties.push_back(GC::Alloc<UNameProperty>("Name", nullptr, ObjectFlags::Native));
 		Properties.push_back(GC::Alloc<UClassProperty>("Class", nullptr, ObjectFlags::Native));
+		for (auto& prop : Properties)
+			prop->Outer = this;
 
 		size_t offset = 0;
 		size_t structAlignment = 1;
 		for (UProperty* prop : Properties)
 		{
-			PropertyDataOffset nativeOffset = FindNativePropertyOffset(this, prop->Name);
+			PropertyDataOffset nativeOffset = FindNativePropertyOffset(this, prop);
 			if (nativeOffset.DataOffset != 0x7fff'ffff)
 			{
 				prop->DataOffset = nativeOffset;
@@ -106,7 +108,15 @@ void UClass::Load(ObjectStream* stream)
 		ClassConfigName = stream->ReadName();
 	}
 
-	PropertyData.Init(this, this); // TO DO: this may be wrong! Perhaps we need to allocate memory for the native part of class default object
+	// Figure out how much C++ memory is used for instances of this class
+	for (UStruct* cur = this; cur; cur = cur->BaseStruct)
+	{
+		NativeInstanceSize = package->GetPackageManager()->GetNativeInstanceSize(cur->Name);
+		if (NativeInstanceSize != 0)
+			break;
+	}
+
+	PropertyData.Init(this, nullptr);
 	PropertyData.Load(stream);
 
 	// Copy native UObject properties into the VM

@@ -70,6 +70,8 @@ public:
 	std::map<NameString, UState*> States;
 	std::map<NameString, UFunction*> Functions;
 
+	size_t NativeInstanceSize = 0;
+
 private:
 	std::map<NameString, std::string> ParseStructValue(const std::string& text);
 };

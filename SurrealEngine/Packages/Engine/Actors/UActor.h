@@ -678,7 +678,8 @@ public:
 	uint8_t& LatentByte() { return Value<uint8_t>(PropOffsets_Actor.LatentByte); }
 	float& LatentFloat() { return Value<float>(PropOffsets_Actor.LatentFloat); }
 	int& LatentInt() { return Value<int>(PropOffsets_Actor.LatentInt); }
-	ULevelInfo*& Level() { return Value<ULevelInfo*>(PropOffsets_Actor.Level); }
+	//ULevelInfo*& Level() { return Value<ULevelInfo*>(PropOffsets_Actor.Level); }
+	ULevelInfo* Level = nullptr;
 	float& LifeSpan() { return Value<float>(PropOffsets_Actor.LifeSpan); }
 	uint8_t& LightBrightness() { return Value<uint8_t>(PropOffsets_Actor.LightBrightness); }
 	uint8_t& LightCone() { return Value<uint8_t>(PropOffsets_Actor.LightCone); }
