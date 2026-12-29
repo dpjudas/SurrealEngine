@@ -73,23 +73,28 @@ void Frame::InitVariables()
 	if (Func)
 	{
 		if (IsStateFrame)
-			Variables = AlignedAlloc(Func->StructAlignment, Func->StructSize);
-		else
-			Variables = VMVariableStackAlloc(Func->StructAlignment, Func->StructSize);
-
-		if (!Func->IsNativeFunc)
 		{
-			for (UProperty* prop : Func->Properties)
-			{
-				prop->ConstructArray(prop->Ptr(Variables));
-			}
+			// State blocks can't have their own variables; the object itself is the frame for the state
+			Variables = Object->PropertyData.Data;
 		}
 		else
 		{
-			auto v = (char*)Variables;
-			for (size_t i = 0, count = Func->Properties.size(); i < count; i++)
+			Variables = VMVariableStackAlloc(Func->StructAlignment, Func->StructSize);
+
+			if (!Func->IsNativeFunc)
 			{
-				new(v + i * sizeof(ExpressionValue)) ExpressionValue();
+				for (UProperty* prop : Func->Properties)
+				{
+					prop->ConstructArray(prop->Ptr(Variables));
+				}
+			}
+			else
+			{
+				auto v = (char*)Variables;
+				for (size_t i = 0, count = Func->Properties.size(); i < count; i++)
+				{
+					new(v + i * sizeof(ExpressionValue)) ExpressionValue();
+				}
 			}
 		}
 	}
@@ -99,25 +104,25 @@ void Frame::DeinitVariables()
 {
 	if (Variables)
 	{
-		if (!Func->IsNativeFunc)
+		if (!IsStateFrame)
 		{
-			for (UProperty* prop : Func->Properties)
+			if (!Func->IsNativeFunc)
 			{
-				prop->DestructArray(prop->Ptr(Variables));
+				for (UProperty* prop : Func->Properties)
+				{
+					prop->DestructArray(prop->Ptr(Variables));
+				}
 			}
-		}
-		else
-		{
-			auto v = (ExpressionValue*)Variables;
-			for (size_t i = 0, count = Func->Properties.size(); i < count; i++)
+			else
 			{
-				v[i].~ExpressionValue();
+				auto v = (ExpressionValue*)Variables;
+				for (size_t i = 0, count = Func->Properties.size(); i < count; i++)
+				{
+					v[i].~ExpressionValue();
+				}
 			}
-		}
-		if (IsStateFrame)
-			AlignedFree(Variables);
-		else
 			VMFreeVariables();
+		}
 		Variables = nullptr;
 	}
 }

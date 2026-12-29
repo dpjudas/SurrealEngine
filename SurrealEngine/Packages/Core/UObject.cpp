@@ -32,7 +32,7 @@ void UObject::LoadNow()
 		if (!stream->IsEmptyStream())
 		{
 			Load(stream.get());
-			SetObject("Outer", info->Outer);
+			Outer = info->Outer;
 		}
 		else if (auto s = UObject::TryCast<UStruct>(this))
 		{
@@ -47,10 +47,7 @@ void UObject::LoadNow()
 			if (auto c = UObject::TryCast<UClass>(this))
 			{
 				PropertyData.Init(c, this);
-				SetObject("Outer", info->Outer);
-				SetObject("Class", Class);
-				SetName("Name", Name);
-				SetInt("ObjectFlags", (int)Flags);
+				Outer = info->Outer;
 			}
 		}
 	}
