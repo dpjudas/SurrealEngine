@@ -2,11 +2,14 @@ import { Project, Target, File, FilePath, Directory, Environment } from "cppbuil
 
 Project.setName("SurrealEngine");
 
+Project.addPackageRepository("SurrealGPU", "https://github.com/dpjudas/SurrealGPU/archive/refs/heads/master.zip");
+// Project.addPackageRepository("SurrealWidgets", "https://github.com/dpjudas/SurrealWidgets/archive/refs/heads/master.zip");
+
 Project.addConfiguration("Debug");
 Project.addConfiguration("Release");
 
 Project.addSubdirectory("SurrealWidgets");
-Project.addSubdirectory("SurrealGPU");
+// Project.addSubdirectory("SurrealGPU");
 Project.addSubdirectory("Thirdparty/openal-soft");
 Project.addSubdirectory("Thirdparty/openmpt");
 
@@ -938,10 +941,14 @@ var thirdPartySources = [
 ];
 
 var commonLibs = [
-	"surrealgpu",
+	//"surrealgpu",
 	"surrealwidgets",
 	"SurrealVideo",
 	"openmpt",
+];
+
+var commonPackages = [
+	"SurrealGPU",
 ];
 
 var win32Libs = [
@@ -1012,7 +1019,7 @@ var videoSources = [
 var includePaths = [
 	"SurrealEngine",
 	"SurrealWidgets/include",
-	"SurrealGPU/include",
+//	"SurrealGPU/include",
 	"Thirdparty",
 	"Thirdparty/openmpt",
 	"Thirdparty/openal-soft/include",
@@ -1048,10 +1055,12 @@ var surrealCommon = Target.addStaticLibrary("SurrealCommon");
 surrealCommon.addFiles(commonSources);
 surrealCommon.addFiles(thirdPartySources);
 surrealCommon.addIncludePaths(includePaths);
+surrealCommon.addPackages(commonPackages);
 
 var surrealEngine = Target.addApplication("SurrealEngine");
 surrealEngine.addFiles(engineSources);
 surrealEngine.addLinkLibraries(commonLibs);
+surrealEngine.addPackages(commonPackages);
 surrealEngine.addLinkLibraries(["SurrealCommon"]);
 surrealEngine.addIncludePaths(includePaths);
 surrealEngine.addCopyFiles(engineArtifacts);
@@ -1059,12 +1068,14 @@ surrealEngine.addCopyFiles(engineArtifacts);
 var surrealEditor = Target.addApplication("SurrealEditor");
 surrealEditor.addFiles(editorSources);
 surrealEditor.addLinkLibraries(commonLibs);
+surrealEditor.addPackages(commonPackages);
 surrealEditor.addLinkLibraries(["SurrealCommon"]);
 surrealEditor.addIncludePaths(includePaths);
 
 var surrealDebugger = Target.addConsole("SurrealDebugger");
 surrealDebugger.addFiles(debuggerSources);
 surrealDebugger.addLinkLibraries(commonLibs);
+surrealDebugger.addPackages(commonPackages);
 surrealDebugger.addLinkLibraries(["SurrealCommon"]);
 surrealDebugger.addIncludePaths(includePaths);
 
