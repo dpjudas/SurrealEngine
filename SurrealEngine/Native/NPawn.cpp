@@ -73,7 +73,7 @@ void NPawn::RegisterFunctions()
 void NPawn::AddPawn(UObject* Self)
 {
 	UPawn* SelfPawn = UObject::Cast<UPawn>(Self);
-	SelfPawn->nextPawn() = SelfPawn->Level->PawnList();
+	SelfPawn->nextPawn = SelfPawn->Level->PawnList();
 	SelfPawn->Level->PawnList() = SelfPawn;
 }
 
@@ -221,18 +221,18 @@ void NPawn::RemovePawn(UObject* Self)
 
 	if (SelfPawn->Level->PawnList() == SelfPawn)
 	{
-		SelfPawn->Level->PawnList() = SelfPawn->nextPawn();
-		SelfPawn->nextPawn() = nullptr;
+		SelfPawn->Level->PawnList() = SelfPawn->nextPawn;
+		SelfPawn->nextPawn = nullptr;
 	}
 	else
 	{
 		UPawn* prevPawn = nullptr;
-		for (UPawn* cur = SelfPawn->Level->PawnList(); cur != nullptr; cur = cur->nextPawn())
+		for (UPawn* cur = SelfPawn->Level->PawnList(); cur != nullptr; cur = cur->nextPawn)
 		{
-			if (cur->nextPawn() == SelfPawn)
+			if (cur->nextPawn == SelfPawn)
 			{
-				cur->nextPawn() = SelfPawn->nextPawn();
-				SelfPawn->nextPawn() = nullptr;
+				cur->nextPawn = SelfPawn->nextPawn;
+				SelfPawn->nextPawn = nullptr;
 				break;
 			}
 		}

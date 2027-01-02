@@ -85,7 +85,7 @@ bool UActor::SetLocation(const vec3& newLocation)
 		}
 		else
 		{
-			for (const auto actor : Touching())
+			for (UActor* actor : Touching)
 			{
 				if (actor && !IsOverlapping(actor))
 					UnTouch(actor);
@@ -122,7 +122,7 @@ void UActor::TurnBasedActors(const Rotator& deltaRotation)
 		basedActor->TryMove((baseLoc + rotatedOffset) - basedLoc, false, false);
 		basedActor->SetRotation(basedActor->Rotation + deltaRotation);
 		if (UPawn* pawn = UObject::TryCast<UPawn>(basedActor))
-			pawn->ViewRotation().Yaw += deltaRotation.Yaw;
+			pawn->ViewRotation.Yaw += deltaRotation.Yaw;
 		// UnrealScript events triggered in TryMove can call methods such as SetBase or Destroy, so need to guard while iterating.
 		if (i < BasedActors.size() && BasedActors[i] == basedActor)
 			i++;
@@ -553,7 +553,7 @@ CollisionHit UActor::TryMove(vec3 delta, bool dryRun, bool isOwnBaseBlocking)
 	}
 	else
 	{
-		for (const auto actor : Touching())
+		for (UActor* actor : Touching)
 			if (actor && !IsOverlapping(actor))
 				UnTouch(actor);
 	}

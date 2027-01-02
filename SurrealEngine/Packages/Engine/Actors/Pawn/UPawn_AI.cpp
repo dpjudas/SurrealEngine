@@ -17,15 +17,15 @@ bool UPawn::LineOfSightTo(UActor* other, bool ignoreDistance)
 		return false;
 
 	if (engine->LaunchInfo.IsUnreal1_227() &&
-		(SightCheckType() == EPawnSightCheck::SEE_None ||
-		(SightCheckType() == EPawnSightCheck::SEE_PlayersOnly && !Cast<UPawn>(other)->bIsPlayer())))
+		(SightCheckType == EPawnSightCheck::SEE_None ||
+		(SightCheckType == EPawnSightCheck::SEE_PlayersOnly && !Cast<UPawn>(other)->bIsPlayer())))
 		return false;
 
-	if (!ignoreDistance && length(Location - other->Location) > SightRadius())
+	if (!ignoreDistance && length(Location - other->Location) > SightRadius)
 		return false;
 
 	vec3 eye_pos = Location;
-	eye_pos.z += BaseEyeHeight();
+	eye_pos.z += BaseEyeHeight;
 
 	auto& origin = other->Location;
 	auto top = origin + vec3{ 0.f, 0.f, other->CollisionHeight / 2 };
@@ -48,10 +48,10 @@ bool UPawn::CanSee(UActor* other)
 	auto bottom = origin - vec3{ 0.f, 0.f, other->CollisionHeight / 2 };
 
 	vec3 eye_pos = Location;
-	eye_pos.z += BaseEyeHeight();
+	eye_pos.z += BaseEyeHeight;
 
 	// Cannot see if the actor is too far away from the sight radius
-	if (length(origin - eye_pos) > SightRadius())
+	if (length(origin - eye_pos) > SightRadius)
 		return false;
 
 	// Cannot see if the actor is outside of the peripheral vision angles
@@ -60,7 +60,7 @@ bool UPawn::CanSee(UActor* other)
 	// Calculate the cosine of the vectors
 	// which is basically A dot B / (|A| * |B|), or just the dot products of the normalized versions of A and B
 	float cosine = dot(normalize(orientation), normalize(origin - eye_pos));
-	float peripheralVision = PeripheralVision();
+	float peripheralVision = PeripheralVision;
 	if (cosine < peripheralVision)
 		return false;
 
@@ -70,7 +70,7 @@ bool UPawn::CanSee(UActor* other)
 bool UPawn::CanHearNoise(UActor* source, float loudness)
 {
 	UPawn* noisePawn = UObject::Cast<UPawn>(source->Instigator);
-	if (!noisePawn->bIsPlayer() && (!noisePawn->Enemy() || !noisePawn->Enemy()->bIsPlayer()))
+	if (!noisePawn->bIsPlayer() && (!noisePawn->Enemy || !noisePawn->Enemy->bIsPlayer()))
 	{
 		if (!IsA(source->Class->Name) && !source->IsA(Class->Name))
 			return false;
@@ -84,14 +84,14 @@ bool UPawn::CanHearNoise(UActor* source, float loudness)
 	float dist2 = dot(delta, delta);
 
 	if (!bIsPlayer() || !Level->Game()->bTeamGame() || !noisePawn->bIsPlayer() ||
-		(engine->LaunchInfo.ue1Version > 219 && (!PlayerReplicationInfo() || !noisePawn->PlayerReplicationInfo() || (PlayerReplicationInfo()->Team() != noisePawn->PlayerReplicationInfo()->Team()))))
+		(engine->LaunchInfo.ue1Version > 219 && (!PlayerReplicationInfo || !noisePawn->PlayerReplicationInfo || (PlayerReplicationInfo->Team() != noisePawn->PlayerReplicationInfo->Team()))))
 	{
 		if (dist2 > (4000.0f * 4000.0f) * (loudness * loudness))
 			return false;
 
 		float perceived = std::min(1200000.f / dist2, 2.0f);
-		Stimulus() = loudness * perceived + Alertness() * std::min(0.5f, perceived);
-		if (Stimulus() < HearingThreshold())
+		Stimulus = loudness * perceived + Alertness * std::min(0.5f, perceived);
+		if (Stimulus < HearingThreshold)
 			return false;
 	}
 	else if (dist2 > (4000.0f * 4000.0f) * (loudness * loudness))
@@ -125,18 +125,18 @@ UActor* UPawn::PickAnyTarget(float& bestAim, float& bestDist, const vec3& FireDi
 UActor* UPawn::PickTarget(float& bestAim, float& bestDist, const vec3& FireDir, const vec3& projStart)
 {
 	UActor* bestActor = nullptr;
-	UPlayerReplicationInfo* ourPlayerInfo = engine->LaunchInfo.ue1Version > 219 ? PlayerReplicationInfo() : nullptr;
+	UPlayerReplicationInfo* ourPlayerInfo = engine->LaunchInfo.ue1Version > 219 ? PlayerReplicationInfo : nullptr;
 	bool teamGame = ourPlayerInfo && Level->Game()->bTeamGame();
-	for (UPawn* pawn = Level->PawnList(); pawn != nullptr; pawn = pawn->nextPawn())
+	for (UPawn* pawn = Level->PawnList(); pawn != nullptr; pawn = pawn->nextPawn)
 	{
 		// Skip dead pawns or ourselves
-		if (pawn == this || pawn->Health() <= 0)
+		if (pawn == this || pawn->Health <= 0)
 			continue;
 
 		// Skip team mates
 		if (engine->LaunchInfo.ue1Version > 219)
 		{
-			auto pawnPlayerInfo = pawn->PlayerReplicationInfo();
+			auto pawnPlayerInfo = pawn->PlayerReplicationInfo;
 			if (teamGame && pawnPlayerInfo && ourPlayerInfo->Team() == pawnPlayerInfo->Team())
 				continue;
 		}
@@ -205,23 +205,23 @@ bool UPawn::PickWallAdjust()
 	{
 		// Obstacle can be jumped over. Attempt jumping.
 		bFromWall() = false;
-		Velocity.z = JumpZ();
+		Velocity.z = JumpZ;
 		SetPhysics(PHYS_Falling);
-		Destination() = Location + vec3(forwards, kneeHeight);
+		Destination = Location + vec3(forwards, kneeHeight);
 
 		return true;
 	}
 
 	// Obstacle cannot be jumped over. Try another direction
-	auto direction = Focus() - Location;
+	auto direction = Focus - Location;
 	auto rightSideVec = normalize(cross(direction, vec3(0, 0, 1)));
 	auto rightSideTest = TryMove(rightSideVec, true);
 	if (rightSideTest.Fraction == 1)
 	{
 		// We can move to right instead
 		bFromWall() = true;
-		Destination() = Location + rightSideVec;
-		// Focus() = Location + rightSideVec;
+		Destination = Location + rightSideVec;
+		// Focus = Location + rightSideVec;
 
 		return true;
 	}
@@ -232,8 +232,8 @@ bool UPawn::PickWallAdjust()
 	{
 		// We can move to left instead
 		bFromWall() = true;
-		Destination() = Location + leftSideVec;
-		// Focus() = Location + leftSideVec;
+		Destination = Location + leftSideVec;
+		// Focus = Location + leftSideVec;
 
 		return true;
 	}
@@ -244,11 +244,11 @@ bool UPawn::PickWallAdjust()
 
 vec3 UPawn::EAdjustJump()
 {
-	UZoneInfo* zone = FootRegion().Zone;
+	UZoneInfo* zone = FootRegion.Zone;
 	vec3 gravity = zone ? zone->ZoneGravity() : vec3(0.0f, 0.0f, -980.0f);
 
 	const float dt = 0.05f;
-	const float jumpZ = JumpZ();
+	const float jumpZ = JumpZ;
 	vec3 pos = Location;
 	vec3 vel = vec3(0.0f, 0.0f, jumpZ);
 	float time = 0.0f;
@@ -262,15 +262,15 @@ vec3 UPawn::EAdjustJump()
 		if (pos.z >= targetZ) break;
 	}
 
-	vec3 target = Focus();
+	vec3 target = Focus;
 	if (dot(target - Location, target - Location) < 0.001f)
-		target = Destination();
+		target = Destination;
 	vec3 horizontalDir = normalize(target - Location);
 	horizontalDir.z = 0.0f;
 
 	vec3 horizontalVel = horizontalDir * (length(target - Location) / std::max(time, 0.001f));
 
-	float groundSpeed = GroundSpeed();
+	float groundSpeed = GroundSpeed;
 	float horizSpeed = length(horizontalVel);
 	if (horizSpeed > groundSpeed)
 		horizontalVel = horizontalVel * (groundSpeed / horizSpeed);

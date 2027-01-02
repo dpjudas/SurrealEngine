@@ -102,7 +102,7 @@ void RenderSubsystem::RenderOverlays()
 		}
 		else
 		{
-			UWeapon* weapon = engine->viewport->Actor()->Weapon();
+			UWeapon* weapon = engine->viewport->Actor()->Weapon;
 			if (weapon)
 			{
 				CallEvent(weapon, "InvCalcView", {});

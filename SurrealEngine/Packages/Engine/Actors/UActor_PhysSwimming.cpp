@@ -23,8 +23,8 @@ void UActor::TickSwimming(float elapsed)
 	// UDecoration* decor = UObject::TryCast<UDecoration>(this);
 	UPlayerPawn* player = UObject::TryCast<UPlayerPawn>(this);
 
-	float maxSpeed = player ? player->WaterSpeed() : pawn->WaterSpeed() * pawn->DesiredSpeed();
-	ApplyMovementAcceleration(elapsed, pawn->AccelRate() * 0.3f, zone->ZoneFluidFriction(), maxSpeed);
+	float maxSpeed = player ? player->WaterSpeed : pawn->WaterSpeed * pawn->DesiredSpeed;
+	ApplyMovementAcceleration(elapsed, pawn->AccelRate * 0.3f, zone->ZoneFluidFriction(), maxSpeed);
 
 	//float gravityDirection = zone->ZoneGravity().z > 0.0f ? 1.0f : -1.0f;
 
@@ -36,7 +36,7 @@ void UActor::TickSwimming(float elapsed)
 
 	//required for "stepping out of water"
 	float gravityDirection = zone->ZoneGravity().z > 0.0f ? 1.0f : -1.0f;
-	vec3 stepUpDelta(0.0f, 0.0f, -gravityDirection * pawn->MaxStepHeight());
+	vec3 stepUpDelta(0.0f, 0.0f, -gravityDirection * pawn->MaxStepHeight);
 
 	//same as tick walking, having any velosity at all should probably enable this branch
 	if (length(vel))

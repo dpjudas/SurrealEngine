@@ -2,6 +2,7 @@
 
 #include "Packages/Core/UObject.h"
 #include "Math/bbox.h"
+#include <array>
 
 class UActor;
 class UZoneInfo;
@@ -694,7 +695,7 @@ public:
 	float Mass = 0.0f;
 	UMesh* Mesh = nullptr;
 	uint8_t MiscNumber = 0;
-	FixedArrayView<UTexture*, 8> MultiSkins() { return FixedArray<UTexture*, 8>(PropOffsets_Actor.MultiSkins); }
+	std::array<UTexture*, 8> MultiSkins = {};
 	float NetPriority = 0.0f;
 	int NetTag = 0;
 	float NetUpdateFrequency = 0.0f;
@@ -734,7 +735,7 @@ public:
 	UTexture* Texture = nullptr;
 	float TimerCounter = 0.0f;
 	float TimerRate = 0.0f;
-	FixedArrayView<UActor*, 4> Touching() { return FixedArray<UActor*, 4>(PropOffsets_Actor.Touching); }
+	std::array<UActor*, 4> Touching = {};
 	TypedScriptArray<UActor*> Touching_UT469() { return DynamicArray<UActor*>(PropOffsets_Actor.Touching); }
 	float TransientSoundRadius = 0.0f;
 	float TransientSoundVolume = 0.0f;
@@ -841,10 +842,10 @@ public:
 	std::string BindName;
 	std::string BarkBindName;
 
-	FixedArrayView<float, 4> BlendAnimLast() { return FixedArray<float, 4>(PropOffsets_Actor.BlendAnimLast); }
-	FixedArrayView<float, 4> BlendAnimMinRate() { return FixedArray<float, 4>(PropOffsets_Actor.BlendAnimMinRate); }
-	FixedArrayView<float, 4> OldBlendAnimRate() { return FixedArray<float, 4>(PropOffsets_Actor.OldBlendAnimRate); }
-	FixedArrayView<vec4, 4> SimBlendAnim() { return FixedArray<vec4, 4>(PropOffsets_Actor.SimBlendAnim); }
+	std::array<float, 4> BlendAnimLast = {};
+	std::array<float, 4> BlendAnimMinRate = {};
+	std::array<float, 4> OldBlendAnimRate = {};
+	std::array<vec4, 4> SimBlendAnim = { vec4(0.0f), vec4(0.0f), vec4(0.0f), vec4(0.0f) };
 
 	std::string FamiliarName;
 	std::string UnfamiliarName;
@@ -857,14 +858,14 @@ public:
 	float LastVisibility = 0.0f;
 
 	UClass* SmellClass = nullptr;
-	// SmellNode*& LastSmellNode() { return Value<SmellNode*>(PropOffsets_Actor.LastSmellNode); } // SmellNode is not a native class
+	// SmellNode* LastSmellNode = nullptr; // SmellNode is not a native class
 
 	BitfieldBool bOwned() { return BoolValue(PropOffsets_Actor.bOwned); }
 
-	FixedArrayView<NameString, 4> BlendAnimSequence() { return FixedArray<NameString, 4>(PropOffsets_Actor.BlendAnimSequence); }
-	FixedArrayView<float, 4> BlendAnimFrame() { return FixedArray<float, 4>(PropOffsets_Actor.BlendAnimFrame); }
-	FixedArrayView<float, 4> BlendAnimRate() { return FixedArray<float, 4>(PropOffsets_Actor.BlendAnimRate); }
-	FixedArrayView<float, 4> BlendTweenRate() { return FixedArray<float, 4>(PropOffsets_Actor.BlendTweenRate); }
+	std::array<NameString, 4> BlendAnimSequence = {};
+	std::array<float, 4> BlendAnimFrame = {};
+	std::array<float, 4> BlendAnimRate = {};
+	std::array<float, 4> BlendTweenRate = {};
 
 	// Unreal 227 exclusive Properties
 	BitfieldBool bNetNotify() { return BoolValue(PropOffsets_Actor.bNetNotify); }

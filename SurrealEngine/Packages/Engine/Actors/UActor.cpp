@@ -142,7 +142,7 @@ bool UActor::Destroy()
 	}
 	else
 	{
-		for (const auto actor : Touching())
+		for (UActor* actor : Touching)
 			if (actor)
 				UnTouch(actor);
 	}
@@ -238,40 +238,40 @@ void UActor::MakeNoise(float loudness)
 		return;
 
 	float currentTime = Level->TimeSeconds();
-	vec3 delta1 = noisePawn->noise1spot() - Location;
-	vec3 delta2 = noisePawn->noise2spot() - Location;
-	if ((noisePawn->noise1time() > currentTime - 0.2f && dot(delta1, delta1) < 2500.0f && noisePawn->noise1loudness() >= 0.9f * loudness) ||
-		(noisePawn->noise2time() > currentTime - 0.2f && dot(delta2, delta2) < 2500.0f && noisePawn->noise2loudness() >= 0.9f * loudness))
+	vec3 delta1 = noisePawn->noise1spot - Location;
+	vec3 delta2 = noisePawn->noise2spot - Location;
+	if ((noisePawn->noise1time > currentTime - 0.2f && dot(delta1, delta1) < 2500.0f && noisePawn->noise1loudness >= 0.9f * loudness) ||
+		(noisePawn->noise2time > currentTime - 0.2f && dot(delta2, delta2) < 2500.0f && noisePawn->noise2loudness >= 0.9f * loudness))
 	{
 		return;
 	}
 
-	if (noisePawn->noise1time() < currentTime - 0.18f)
+	if (noisePawn->noise1time < currentTime - 0.18f)
 	{
-		noisePawn->noise1time() = currentTime;
-		noisePawn->noise1spot() = Location;
-		noisePawn->noise1loudness() = loudness;
+		noisePawn->noise1time = currentTime;
+		noisePawn->noise1spot = Location;
+		noisePawn->noise1loudness = loudness;
 	}
-	else if (noisePawn->noise2time() < currentTime - 0.18f)
+	else if (noisePawn->noise2time < currentTime - 0.18f)
 	{
-		noisePawn->noise2time() = currentTime;
-		noisePawn->noise2spot() = Location;
-		noisePawn->noise2loudness() = loudness;
+		noisePawn->noise2time = currentTime;
+		noisePawn->noise2spot = Location;
+		noisePawn->noise2loudness = loudness;
 	}
 	else if (dot(delta1, delta1) < 2500.0f)
 	{
-		noisePawn->noise1time() = currentTime;
-		noisePawn->noise1spot() = Location;
-		noisePawn->noise1loudness() = loudness;
+		noisePawn->noise1time = currentTime;
+		noisePawn->noise1spot = Location;
+		noisePawn->noise1loudness = loudness;
 	}
-	else if (noisePawn->noise2loudness() <= loudness)
+	else if (noisePawn->noise2loudness <= loudness)
 	{
-		noisePawn->noise2time() = currentTime;
-		noisePawn->noise2spot() = Location;
-		noisePawn->noise2loudness() = loudness;
+		noisePawn->noise2time = currentTime;
+		noisePawn->noise2spot = Location;
+		noisePawn->noise2loudness = loudness;
 	}
 
-	for (UPawn* pawn = Level->PawnList(); pawn != nullptr; pawn = pawn->nextPawn())
+	for (UPawn* pawn = Level->PawnList(); pawn != nullptr; pawn = pawn->nextPawn)
 	{
 		if (pawn != noisePawn && pawn->CanHearNoise(this, loudness))
 		{
@@ -282,7 +282,7 @@ void UActor::MakeNoise(float loudness)
 
 bool UActor::PlayerCanSeeMe()
 {
-	for (UPawn* pawn = Level->PawnList(); pawn != nullptr; pawn = pawn->nextPawn())
+	for (UPawn* pawn = Level->PawnList(); pawn != nullptr; pawn = pawn->nextPawn)
 	{
 		if (pawn == this)
 			continue;
@@ -297,14 +297,14 @@ bool UActor::PlayerCanSeeMe()
 		// Without behind view the pawn can only see in a 75 degree cone in front of them
 		if (!pawn->bBehindView())
 		{
-			vec3 viewDirection = Coords::Rotation(pawn->ViewRotation()).XAxis;
+			vec3 viewDirection = Coords::Rotation(pawn->ViewRotation).XAxis;
 			if (dot(viewDirection, L) < 0.2588190451f * dist2)
 				continue;
 		}
 
 		// Try check for line of sight
 		vec3 eyePos = pawn->Location;
-		eyePos.z += pawn->BaseEyeHeight();
+		eyePos.z += pawn->BaseEyeHeight;
 		if (pawn->FastTrace(Location, eyePos))
 			return true;
 	}

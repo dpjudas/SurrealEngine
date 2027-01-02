@@ -100,12 +100,12 @@ bool UPawn::ActorReachable(UActor* anActor, bool checkNavpoint)
 	// If the actor is in a pain zone and we don't like pain we can't go there
 	if (aPawn)
 	{
-		if (aPawn->FootRegion().Zone->bPainZone() && aPawn->FootRegion().Zone->DamageType() != ReducedDamageType())
+		if (aPawn->FootRegion.Zone->bPainZone() && aPawn->FootRegion.Zone->DamageType() != ReducedDamageType)
 			return false;
 	}
 	else
 	{
-		if (anActor->Region.Zone->bPainZone() && anActor->Region.Zone->DamageType() != ReducedDamageType())
+		if (anActor->Region.Zone->bPainZone() && anActor->Region.Zone->DamageType() != ReducedDamageType)
 			return false;
 	}
 
@@ -114,7 +114,7 @@ bool UPawn::ActorReachable(UActor* anActor, bool checkNavpoint)
 		return false;
 
 	vec3 eyePos = Location;
-	eyePos.z += BaseEyeHeight();
+	eyePos.z += BaseEyeHeight;
 
 	// If we can't see the actor we can't go there
 	if (!FastTrace(anActor->Location, eyePos))
@@ -157,11 +157,11 @@ bool UPawn::PointReachable(vec3 aPoint)
 
 	if (!Region.Zone->bWaterZone() && !bCanSwim() && pointRegion.Zone->bWaterZone())
 		return false;
-	if (!FootRegion().Zone->bPainZone() && pointRegion.Zone->bPainZone() && pointRegion.Zone->DamageType() != ReducedDamageType())
+	if (!FootRegion.Zone->bPainZone() && pointRegion.Zone->bPainZone() && pointRegion.Zone->DamageType() != ReducedDamageType)
 		return false;
 
 	vec3 eyePos = Location;
-	eyePos.z += BaseEyeHeight();
+	eyePos.z += BaseEyeHeight;
 	if (!FastTrace(aPoint, eyePos))
 		return false;
 

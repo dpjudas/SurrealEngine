@@ -299,7 +299,7 @@ void USurrealAudioDevice::UpdateLipSync(PlayingSound& Playing)
 		return;
 
 	pawn->bIsSpeaking() = true;
-	pawn->nextPhoneme() = std::string(1, letter);
+	pawn->nextPhoneme = std::string(1, letter);
 }
 
 // Called wherever a slot is torn down, so the mouth does not freeze mid-vowel.
@@ -315,7 +315,7 @@ void USurrealAudioDevice::ClearLipSync(PlayingSound& Playing)
 	if (UPawn* pawn = UObject::TryCast<UPawn>(Playing.Actor))
 	{
 		pawn->bIsSpeaking() = false;
-		pawn->nextPhoneme() = "X";   // X == MouthClosed
+		pawn->nextPhoneme = "X";   // X == MouthClosed
 	}
 }
 

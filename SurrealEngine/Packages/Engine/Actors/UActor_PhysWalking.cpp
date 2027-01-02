@@ -50,8 +50,8 @@ void UActor::TickLadder(float elapsed)
 	UPlayerPawn* player = UObject::TryCast<UPlayerPawn>(this);
 
 	bool isCrouching = player && player->bIsWalking();
-	float accelRate = pawn->AccelRate() * (isCrouching ? 0.3f : 1.0f);
-	float maxSpeed = (player ? player->GroundSpeed() : pawn->GroundSpeed() * pawn->DesiredSpeed()) * (isCrouching ? 0.3f : 1.0f);
+	float accelRate = pawn->AccelRate * (isCrouching ? 0.3f : 1.0f);
+	float maxSpeed = (player ? player->GroundSpeed : pawn->GroundSpeed * pawn->DesiredSpeed) * (isCrouching ? 0.3f : 1.0f);
 	ApplyMovementAcceleration(elapsed, accelRate, zone->ZoneGroundFriction(), maxSpeed);
 
 	float timeLeft = elapsed;
@@ -139,8 +139,8 @@ void UActor::TickWalking(float elapsed)
 
 	Velocity.z = 0.0f;
 
-	float accelRate = pawn->AccelRate() * (isCrouching ? 0.3f : 1.0f);
-	float maxSpeed = (player ? player->GroundSpeed() : pawn->GroundSpeed() * pawn->DesiredSpeed()) * (isCrouching ? 0.3f : 1.0f);
+	float accelRate = pawn->AccelRate * (isCrouching ? 0.3f : 1.0f);
+	float maxSpeed = (player ? player->GroundSpeed : pawn->GroundSpeed * pawn->DesiredSpeed) * (isCrouching ? 0.3f : 1.0f);
 	ApplyMovementAcceleration(elapsed, accelRate, zone->ZoneGroundFriction(), maxSpeed);
 
 	Velocity.z = 0.0f;
@@ -148,8 +148,8 @@ void UActor::TickWalking(float elapsed)
 	// The classic step up, move and step down algorithm:
 
 	float gravityDirection = zone->ZoneGravity().z > 0.0f ? 1.0f : -1.0f;
-	vec3 stepUpDelta(0.0f, 0.0f, -gravityDirection * pawn->MaxStepHeight());
-	vec3 stepDownDelta(0.0f, 0.0f, gravityDirection * pawn->MaxStepHeight() * stepDownDeltaFactor);
+	vec3 stepUpDelta(0.0f, 0.0f, -gravityDirection * pawn->MaxStepHeight);
+	vec3 stepDownDelta(0.0f, 0.0f, gravityDirection * pawn->MaxStepHeight * stepDownDeltaFactor);
 
 	// "Step up and move" as long as we have time left and only hitting surfaces with low enough slope that it could be walked
 	float timeLeft = elapsed;

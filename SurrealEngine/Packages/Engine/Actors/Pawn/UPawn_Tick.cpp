@@ -10,24 +10,24 @@
 
 void UPawn::Tick(float elapsed)
 {
-	MoveTimer() = std::max(MoveTimer() - elapsed, 0.0f);
+	MoveTimer = std::max(MoveTimer - elapsed, 0.0f);
 
 	if (StateFrame)
 	{
 		LatentRunState latentState = StateFrame->GetLatentState();
 		if (latentState == LatentRunState::MoveTo)
 		{
-			TickRotateTo(Focus());
-			if (TickMoveTo(Destination()))
+			TickRotateTo(Focus);
+			if (TickMoveTo(Destination))
 				StateFrame->SetLatentState(LatentRunState::Continue);
 		}
 		else if (latentState == LatentRunState::MoveToward)
 		{
-			if (MoveTarget())
+			if (MoveTarget)
 			{
-				Focus() = MoveTarget()->Location;
-				TickRotateTo(Focus());
-				if (TickMoveTo(MoveTarget()->Location))
+				Focus = MoveTarget->Location;
+				TickRotateTo(Focus);
+				if (TickMoveTo(MoveTarget->Location))
 					StateFrame->SetLatentState(LatentRunState::Continue);
 			}
 			else
@@ -37,20 +37,20 @@ void UPawn::Tick(float elapsed)
 		}
 		else if (latentState == LatentRunState::StrafeTo)
 		{
-			TickRotateTo(Focus());
-			if (TickMoveTo(Destination()))
+			TickRotateTo(Focus);
+			if (TickMoveTo(Destination))
 				StateFrame->SetLatentState(LatentRunState::Continue);
 		}
 		else if (latentState == LatentRunState::StrafeFacing)
 		{
-			if (engine->LaunchInfo.ue1Version > 219 && FaceTarget())
+			if (engine->LaunchInfo.ue1Version > 219 && FaceTarget)
 			{
-				Focus() = FaceTarget()->Location;
-				TickRotateTo(Focus());
-				vec3 oldDest = Destination();
-				if (TickMoveTo(Destination()))
+				Focus = FaceTarget->Location;
+				TickRotateTo(Focus);
+				vec3 oldDest = Destination;
+				if (TickMoveTo(Destination))
 					StateFrame->SetLatentState(LatentRunState::Continue);
-				Destination() = oldDest;
+				Destination = oldDest;
 			}
 			else if (engine->LaunchInfo.ue1Version <= 219)
 			{
@@ -65,15 +65,15 @@ void UPawn::Tick(float elapsed)
 		}
 		else if (latentState == LatentRunState::TurnTo)
 		{
-			if (TickRotateTo(Focus()))
+			if (TickRotateTo(Focus))
 				StateFrame->SetLatentState(LatentRunState::Continue);
 		}
 		else if (latentState == LatentRunState::TurnToward)
 		{
-			if (engine->LaunchInfo.ue1Version > 219 && FaceTarget())
+			if (engine->LaunchInfo.ue1Version > 219 && FaceTarget)
 			{
-				Focus() = FaceTarget()->Location;
-				if (TickRotateTo(FaceTarget()->Location))
+				Focus = FaceTarget->Location;
+				if (TickRotateTo(FaceTarget->Location))
 					StateFrame->SetLatentState(LatentRunState::Continue);
 			}
 			else if (engine->LaunchInfo.ue1Version <= 219)
@@ -107,51 +107,51 @@ void UPawn::Tick(float elapsed)
 		if (engine->LaunchInfo.ue1Version < 400 || bViewTarget())
 			CallEvent(this, EventName::UpdateEyeHeight, { ExpressionValue::FloatValue(elapsed) });
 		else
-			ViewRotation() = Rotation;
+			ViewRotation = Rotation;
 	}
 
-	if (Weapon())
+	if (Weapon)
 	{
-		Weapon()->Location = Location;
-		Weapon()->UpdateActorZone();
+		Weapon->Location = Location;
+		Weapon->UpdateActorZone();
 	}
 
 	if (Role == ROLE_Authority)
 	{
-		if (PainTime() > 0.0f)
+		if (PainTime > 0.0f)
 		{
-			PainTime() = std::max(PainTime() - elapsed, 0.0f);
-			if (PainTime() == 0.0f)
+			PainTime = std::max(PainTime - elapsed, 0.0f);
+			if (PainTime == 0.0f)
 				CallEvent(this, EventName::PainTimer);
 		}
-		if (SpeechTime() > 0.0f)
+		if (SpeechTime > 0.0f)
 		{
-			SpeechTime() = std::max(SpeechTime() - elapsed, 0.0f);
-			if (SpeechTime() == 0.0f)
+			SpeechTime = std::max(SpeechTime - elapsed, 0.0f);
+			if (SpeechTime == 0.0f)
 				CallEvent(this, EventName::SpeechTimer);
 		}
 		if (engine->LaunchInfo.ue1Version >= 436 && bAdvancedTactics())
 			CallEvent(this, EventName::UpdateTactics, { ExpressionValue::FloatValue(elapsed) });
 
 
-		SightCounter() -= elapsed;
-		if (SightCounter() <= 0.0f)
+		SightCounter -= elapsed;
+		if (SightCounter <= 0.0f)
 		{
 			//apply random offest to pawns sight counter so not all
 			//pawns get evaluated at the same frame 
 			//numbers are arbitrarily picked -> if it causes perf. problems, 
 			//maybe switch to using some limit of how many pawns can be evaluated 
 			//every frame
-			SightCounter() += 0.4f - 0.2f * (static_cast <float> (rand()) / static_cast <float> (RAND_MAX));
+			SightCounter += 0.4f - 0.2f * (static_cast <float> (rand()) / static_cast <float> (RAND_MAX));
 
 			//search for target, if the pawn has an event to see them
 			if (IsEventEnabled(EventName::SeePlayer))
 			{
 				//search every pawn in the map, if they are visible fire the related event
-				for (UPawn* other = Level->PawnList(); other; other = other->nextPawn())
+				for (UPawn* other = Level->PawnList(); other; other = other->nextPawn)
 				{
 					//skip self, dead pawns and the currenty chosen enemy (handeld by the if(Enemy()) branch)
-					if (other == this || other == Enemy() || other->Health() <= 0)
+					if (other == this || other == Enemy || other->Health <= 0)
 						continue;
 					//if the enemy pawn is visible, notify the Unreal scrip about it
 					if (CanSee(other))
@@ -160,14 +160,14 @@ void UPawn::Tick(float elapsed)
 			}
 
 			//if the pawn already has an enemy, update its tracking data
-			if (Enemy())
+			if (Enemy)
 			{
-				if (CanSee(Enemy()))
+				if (CanSee(Enemy))
 				{
-					LastSeenPos() = Enemy()->Location;
-					LastSeeingPos() = Location;
+					LastSeenPos = Enemy->Location;
+					LastSeeingPos = Location;
 					if (engine->LaunchInfo.ue1Version > 219)
-						LastSeenTime() = Level->TimeSeconds();
+						LastSeenTime = Level->TimeSeconds();
 				}
 				else if (IsEventEnabled(EventName::EnemyNotVisible))
 				{
@@ -226,7 +226,7 @@ bool UPawn::TickRotateTo(const vec3& target)
 
 	DesiredRotation = Rotator::FromVector(target - Location);
 
-	if (Physics == PHYS_Walking && (!MoveTarget() || !MoveTarget()->IsA("Pawn")))
+	if (Physics == PHYS_Walking && (!MoveTarget || !MoveTarget->IsA("Pawn")))
 	{
 		DesiredRotation.Pitch = 0;
 	}
@@ -237,7 +237,7 @@ bool UPawn::TickRotateTo(const vec3& target)
 
 bool UPawn::TickMoveTo(const vec3& target)
 {
-	if (MoveTimer() <= 0.0f)
+	if (MoveTimer <= 0.0f)
 		return true;
 
 	if (Physics == PHYS_Walking)
@@ -248,7 +248,7 @@ bool UPawn::TickMoveTo(const vec3& target)
 		if (distSqr < 1.0f || distSqr < velocitySqr * 0.05f)
 			return true;
 
-		Acceleration = vec3(normalize(delta) * AccelRate(), 0.0f);
+		Acceleration = vec3(normalize(delta) * AccelRate, 0.0f);
 	}
 	else
 	{
@@ -258,7 +258,7 @@ bool UPawn::TickMoveTo(const vec3& target)
 		if (distSqr < 1.0f || distSqr < velocitySqr * 0.05f)
 			return true;
 
-		Acceleration = normalize(delta) * AccelRate();
+		Acceleration = normalize(delta) * AccelRate;
 	}
 
 	return false;
@@ -266,11 +266,11 @@ bool UPawn::TickMoveTo(const vec3& target)
 
 void UPawn::MoveTo(const vec3& newDestination, float speed)
 {
-	MoveTarget() = nullptr;
+	MoveTarget = nullptr;
 	bReducedSpeed() = false;
-	DesiredSpeed() = clamp(speed, 0.0f, MaxDesiredSpeed());
-	Destination() = newDestination;
-	Focus() = newDestination;
+	DesiredSpeed = clamp(speed, 0.0f, MaxDesiredSpeed);
+	Destination = newDestination;
+	Focus = newDestination;
 	SetMoveDuration(newDestination - Location);
 	if (StateFrame)
 		StateFrame->SetLatentState(LatentRunState::MoveTo);
@@ -281,13 +281,13 @@ void UPawn::MoveToward(UActor* newTarget, float speed)
 	if (!newTarget)
 		return;
 
-	MoveTarget() = newTarget;
-	Destination() = newTarget->Location;
-	Focus() = newTarget->Location;
+	MoveTarget = newTarget;
+	Destination = newTarget->Location;
+	Focus = newTarget->Location;
 	bReducedSpeed() = false;
-	DesiredSpeed() = clamp(speed, 0.0f, MaxDesiredSpeed());
+	DesiredSpeed = clamp(speed, 0.0f, MaxDesiredSpeed);
 	if (UObject::TryCast<UPawn>(newTarget))
-		MoveTimer() = 1.0f;
+		MoveTimer = 1.0f;
 	else
 		SetMoveDuration(newTarget->Location - Location);
 	if (StateFrame)
@@ -299,9 +299,9 @@ void UPawn::StrafeFacing(const vec3& newDestination, UActor* newTarget)
 	if (!newTarget)
 		return;
 
-	Destination() = newDestination;
+	Destination = newDestination;
 	if (engine->LaunchInfo.ue1Version > 219)
-		FaceTarget() = newTarget;
+		FaceTarget = newTarget;
 	SetMoveDuration(newDestination - Location);
 	if (StateFrame)
 		StateFrame->SetLatentState(LatentRunState::StrafeFacing);
@@ -309,11 +309,11 @@ void UPawn::StrafeFacing(const vec3& newDestination, UActor* newTarget)
 
 void UPawn::StrafeTo(const vec3& newDestination, const vec3& newFocus)
 {
-	MoveTarget() = nullptr;
+	MoveTarget = nullptr;
 	bReducedSpeed() = false;
-	DesiredSpeed() = bIsPlayer() ? MaxDesiredSpeed() : 0.8f * MaxDesiredSpeed();
-	Destination() = newDestination;
-	Focus() = newFocus;
+	DesiredSpeed = bIsPlayer() ? MaxDesiredSpeed : 0.8f * MaxDesiredSpeed;
+	Destination = newDestination;
+	Focus = newFocus;
 	SetMoveDuration(newDestination - Location);
 	if (StateFrame)
 		StateFrame->SetLatentState(LatentRunState::StrafeTo);
@@ -321,8 +321,8 @@ void UPawn::StrafeTo(const vec3& newDestination, const vec3& newFocus)
 
 void UPawn::TurnTo(const vec3& newFocus)
 {
-	MoveTarget() = nullptr;
-	Focus() = newFocus;
+	MoveTarget = nullptr;
+	Focus = newFocus;
 	if (StateFrame)
 		StateFrame->SetLatentState(LatentRunState::TurnTo);
 }
@@ -333,8 +333,8 @@ void UPawn::TurnToward(UActor* newTarget)
 		return;
 
 	if (engine->LaunchInfo.ue1Version > 219)
-		FaceTarget() = newTarget;
-	Focus() = newTarget->Location;
+		FaceTarget = newTarget;
+	Focus = newTarget->Location;
 	if (StateFrame)
 		StateFrame->SetLatentState(LatentRunState::TurnToward);
 }
@@ -347,8 +347,8 @@ void UPawn::WaitForLanding()
 
 void UPawn::SetMoveDuration(const vec3& deltaMove)
 {
-	float scale = DesiredSpeed() * GetSpeed();
-	MoveTimer() = scale > 0.0f ? 1.0f + 1.3f * length(deltaMove) / scale : 0.5f;
+	float scale = DesiredSpeed * GetSpeed();
+	MoveTimer = scale > 0.0f ? 1.0f + 1.3f * length(deltaMove) / scale : 0.5f;
 }
 
 float UPawn::GetSpeed()
@@ -358,11 +358,11 @@ float UPawn::GetSpeed()
 	case PHYS_Walking:
 	case PHYS_Falling:
 	case PHYS_Spider:
-		return GroundSpeed();
+		return GroundSpeed;
 	case PHYS_Flying:
-		return AirSpeed();
+		return AirSpeed;
 	case PHYS_Swimming:
-		return WaterSpeed();
+		return WaterSpeed;
 	default:
 		return 0.0f;
 	}

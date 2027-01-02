@@ -26,8 +26,8 @@ void UActor::TickFalling(float elapsed)
 
 	if (pawn)
 	{
-		groundSpeed = pawn->GroundSpeed();
-		float maxAccel = engine->LaunchInfo.ue1Version > 219 ? pawn->AirControl() * pawn->AccelRate() : 0.0f;
+		groundSpeed = pawn->GroundSpeed;
+		float maxAccel = engine->LaunchInfo.ue1Version > 219 ? pawn->AirControl * pawn->AccelRate : 0.0f;
 		float accel = length(acceleration);
 		if (accel > maxAccel)
 			acceleration = normalize(acceleration) * maxAccel;
@@ -40,9 +40,9 @@ void UActor::TickFalling(float elapsed)
 	{
 		gravityScale = 1.0f;
 	}
-	else if (pawn && pawn->FootRegion().Zone->bWaterZone() && velocity.z < 0.0f)
+	else if (pawn && pawn->FootRegion.Zone->bWaterZone() && velocity.z < 0.0f)
 	{
-		fluidFriction = pawn->FootRegion().Zone->ZoneFluidFriction();
+		fluidFriction = pawn->FootRegion.Zone->ZoneFluidFriction();
 	}
 
 	OldLocation = Location;

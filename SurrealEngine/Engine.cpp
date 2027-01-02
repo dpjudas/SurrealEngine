@@ -172,7 +172,7 @@ void Engine::Run()
 
 		// Tick everything
 		if (LaunchInfo.IsUnreal1_227() && viewport->Actor())
-			currentZoneTimeDilation = viewport->Actor()->PlayerReplicationInfo()->PlayerZone()->ZoneTimeDilation();
+			currentZoneTimeDilation = viewport->Actor()->PlayerReplicationInfo->PlayerZone()->ZoneTimeDilation();
 
 		float realTimeElapsed = CalcTimeElapsed();
 		float entryLevelElapsed = EntryLevel ? realTimeElapsed * clamp(EntryLevelInfo->TimeDilation() * currentZoneTimeDilation, 0.0025f, 25.0f) : 0.0f;
@@ -230,7 +230,7 @@ void Engine::Run()
 			CameraActor = viewport->Actor();
 			CameraLocation = viewport->Actor()->Location;
 			CameraRotation = viewport->Actor()->Rotation;
-			CameraFovAngle = viewport->Actor()->FovAngle();
+			CameraFovAngle = viewport->Actor()->FovAngle;
 			CallEvent(viewport->Actor(), EventName::PlayerCalcView, {
 				ExpressionValue::Variable(&CameraActor, objprop),
 				ExpressionValue::Variable(&CameraLocation, vecprop),
@@ -945,7 +945,7 @@ std::map<std::string, std::string> Engine::CreateTravelInfo(bool transferItems)
 		UPlayerPawn* pawn = UObject::TryCast<UPlayerPawn>(actor);
 		if (pawn && pawn->Player())
 		{
-			std::string playerName = engine->LaunchInfo.ue1Version > 219 ? pawn->PlayerReplicationInfo()->PlayerName() : std::string("Player"); // To do: how to get the travel player name?
+			std::string playerName = engine->LaunchInfo.ue1Version > 219 ? pawn->PlayerReplicationInfo->PlayerName() : std::string("Player"); // To do: how to get the travel player name?
 			travelInfo[playerName] = ActorTravelInfo::Create(pawn, transferItems);
 		}
 	}

@@ -54,7 +54,7 @@ void RenderSubsystem::DrawViewport(UViewportWindow* viewport)
 		if (viewport->bUseEyeHeight())
 		{
 			if (auto pawn = UObject::TryCast<UPawn>(originActor))
-				location.z += pawn->BaseEyeHeight();
+				location.z += pawn->BaseEyeHeight;
 		}
 		rotation = originActor->Rotation;
 	}
@@ -74,7 +74,7 @@ void RenderSubsystem::DrawViewport(UViewportWindow* viewport)
 		if (viewport->bWatchEyeHeight())
 		{
 			if (auto pawn = UObject::TryCast<UPawn>(watchActor))
-				lookAt.z += pawn->BaseEyeHeight();
+				lookAt.z += pawn->BaseEyeHeight;
 		}
 		rotation = Rotator::FromVector(lookAt - location);
 	}

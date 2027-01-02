@@ -35,7 +35,7 @@ void UActor::TickInterpolating(float elapsed)
 			{
 				pawn->DesiredFlashScale() = mix(target->ScreenFlashScale(), next->ScreenFlashScale(), physAlpha);
 				pawn->DesiredFlashFog() = mix(target->ScreenFlashFog(), next->ScreenFlashFog(), physAlpha);
-				pawn->FovAngle() = mix(target->FovModifier(), next->FovModifier(), physAlpha) * Class->GetDefaultObject<UPlayerPawn>()->FovAngle();
+				pawn->FovAngle = mix(target->FovModifier(), next->FovModifier(), physAlpha) * Class->GetDefaultObject<UPlayerPawn>()->FovAngle;
 				pawn->FlashScale() = vec3(pawn->DesiredFlashScale());
 				pawn->FlashFog() = pawn->DesiredFlashFog();
 			}
@@ -89,7 +89,7 @@ void UActor::TickInterpolating(float elapsed)
 
 		if (auto pawn = UObject::TryCast<UPawn>(this))
 		{
-			pawn->ViewRotation() = Rotation;
+			pawn->ViewRotation = Rotation;
 		}
 
 		if (interpolateStart)

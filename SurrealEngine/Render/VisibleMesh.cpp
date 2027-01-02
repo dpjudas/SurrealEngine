@@ -36,7 +36,7 @@ bool VisibleMesh::DrawMesh(VisibleFrame* frame, UActor* actor, bool wireframe, b
 	if (UPawn* pawn = UObject::TryCast<UPawn>(actor))
 	{
 		ULodMesh* pawnLodMesh = UObject::TryCast<ULodMesh>(mesh);
-		UWeapon* weapon = pawn ? pawn->Weapon() : nullptr;
+		UWeapon* weapon = pawn ? pawn->Weapon : nullptr;
 		UMesh* weaponMesh = weapon ? weapon->ThirdPersonMesh() : nullptr;
 		if (weaponMesh && pawnLodMesh && attachmentTris.size() >= 3)
 		{
@@ -133,14 +133,14 @@ bool VisibleMesh::DrawMesh(VisibleFrame* frame, UActor* actor, UActor* lightLoca
 	{
 		for (int i = 0; i < 4; i++)
 		{
-			if (animSource->BlendAnimSequence()[i].IsNone())
+			if (animSource->BlendAnimSequence[i].IsNone())
 				continue;
 
-			MeshAnimSeq* seq = mesh->GetSequence(animSource->BlendAnimSequence()[i]);
-			if (!seq || seq->Name != animSource->BlendAnimSequence()[i])
+			MeshAnimSeq* seq = mesh->GetSequence(animSource->BlendAnimSequence[i]);
+			if (!seq || seq->Name != animSource->BlendAnimSequence[i])
 				continue;
 
-			float frame = animSource->BlendAnimFrame()[i] * seq->NumFrames;
+			float frame = animSource->BlendAnimFrame[i] * seq->NumFrames;
 
 			/*static bool loggedBlend[4] = {};
 			if (!loggedBlend[i])
@@ -452,19 +452,19 @@ void VisibleMesh::DrawDebugInfo(VisibleFrame* frame, UActor* actor)
 		LatentRunState latentState = pawn->StateFrame->GetLatentState();
 		if (latentState == LatentRunState::MoveTo)
 		{
-			end = pawn->Destination();
+			end = pawn->Destination;
 		}
-		else if (latentState == LatentRunState::MoveToward && pawn->MoveTarget())
+		else if (latentState == LatentRunState::MoveToward && pawn->MoveTarget)
 		{
-			end = pawn->MoveTarget()->Location;
+			end = pawn->MoveTarget->Location;
 		}
 		else if (latentState == LatentRunState::StrafeTo)
 		{
-			end = pawn->Destination();
+			end = pawn->Destination;
 		}
 		else if (latentState == LatentRunState::StrafeFacing)
 		{
-			end = pawn->Destination();
+			end = pawn->Destination;
 		}
 		else
 		{
@@ -472,8 +472,8 @@ void VisibleMesh::DrawDebugInfo(VisibleFrame* frame, UActor* actor)
 		}
 
 		vec3 start = pawn->Location;
-		start.z += pawn->BaseEyeHeight();
-		end.z += pawn->BaseEyeHeight();
+		start.z += pawn->BaseEyeHeight;
+		end.z += pawn->BaseEyeHeight;
 
 		bool visible = pawn->FastTrace(end, start);
 		engine->render->Device->Draw3DLine(
@@ -486,7 +486,7 @@ void VisibleMesh::DrawDebugInfo(VisibleFrame* frame, UActor* actor)
 	// Draw desired rotation:
 	{
 		vec3 start = pawn->Location;
-		start.z += pawn->BaseEyeHeight() * 0.5f;
+		start.z += pawn->BaseEyeHeight * 0.5f;
 		vec3 end = start + (Coords::Rotation(pawn->DesiredRotation).ToMatrix() * vec4(1.0f, 0.0f, 0.0f, 1.0f)).xyz() * 100.0f;
 		engine->render->Device->Draw3DLine(
 			vec4(0.6f, 0.6f, 1.0f, 1.0f),
@@ -494,7 +494,7 @@ void VisibleMesh::DrawDebugInfo(VisibleFrame* frame, UActor* actor)
 			start,
 			end);
 
-		end = pawn->Focus();
+		end = pawn->Focus;
 		engine->render->Device->Draw3DLine(
 			vec4(0.6f, 1.0f, 0.6f, 1.0f),
 			0,
@@ -506,14 +506,14 @@ void VisibleMesh::DrawDebugInfo(VisibleFrame* frame, UActor* actor)
 	if (engine->LaunchInfo.ue1Version > 219)
 	{
 		vec3 start = pawn->Location;
-		start.z += pawn->BaseEyeHeight();
+		start.z += pawn->BaseEyeHeight;
 
-		for (UNavigationPoint* p : pawn->RouteCache())
+		for (UNavigationPoint* p : pawn->RouteCache)
 		{
 			if (!p)
 				break;
 			vec3 end = p->Location;
-			end.z += pawn->BaseEyeHeight();
+			end.z += pawn->BaseEyeHeight;
 			engine->render->Device->Draw3DLine(
 				vec4(1.0f, 1.0f, 0.0f, 1.0f),
 				0,

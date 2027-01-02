@@ -15,8 +15,8 @@ bool UPawn::ReachableWalking(UActor* anActor)
 
 	auto zone = Region.Zone;
 	float gravityDirection = zone->ZoneGravity().z > 0.0f ? 1.0f : -1.0f;
-	vec3 stepUpDelta(0.0f, 0.0f, -gravityDirection * MaxStepHeight());
-	vec3 stepDownDelta(0.0f, 0.0f, gravityDirection * MaxStepHeight() * stepDownDeltaFactor);
+	vec3 stepUpDelta(0.0f, 0.0f, -gravityDirection * MaxStepHeight);
+	vec3 stepDownDelta(0.0f, 0.0f, gravityDirection * MaxStepHeight * stepDownDeltaFactor);
 
 	vec3 oldLocation = Location;
 	bool reached = false;

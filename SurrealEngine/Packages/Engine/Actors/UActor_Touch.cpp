@@ -77,13 +77,10 @@ void UActor::Touch(UActor* actor)
 	}
 	else
 	{
-		auto TouchingArray = Touching();
-		auto TouchingArray2 = actor->Touching();
-
 		// Do nothing if actors are already touching
 		for (int i = 0; i < TouchingArraySize; i++)
 		{
-			if (TouchingArray[i] == actor)
+			if (Touching[i] == actor)
 				return;
 		}
 
@@ -91,18 +88,18 @@ void UActor::Touch(UActor* actor)
 		int slot1 = -1, slot2 = -1;
 		for (int i = 0; i < TouchingArraySize; i++)
 		{
-			if (slot1 == -1 && TouchingArray[i] == nullptr)
+			if (slot1 == -1 && Touching[i] == nullptr)
 				slot1 = i;
-			if (slot2 == -1 && TouchingArray2[i] == nullptr)
+			if (slot2 == -1 && actor->Touching[i] == nullptr)
 				slot2 = i;
 		}
 		if (slot1 == -1 || slot2 == -1)
 			return;
 
 		// Setup links first so Destroy or recursive Touch calls always finds the touch binding
-		TouchingArray[slot1] = actor;
+		Touching[slot1] = actor;
 		TouchEventSent[slot1] = true;
-		TouchingArray2[slot2] = this;
+		actor->Touching[slot2] = this;
 		actor->TouchEventSent[slot2] = false;
 
 		// Notify unrealscript for first actor
@@ -113,7 +110,7 @@ void UActor::Touch(UActor* actor)
 		{
 			for (int i = 0; i < TouchingArraySize; i++)
 			{
-				if (TouchingArray2[i] == this && !actor->TouchEventSent[i])
+				if (actor->Touching[i] == this && !actor->TouchEventSent[i])
 				{
 					actor->TouchEventSent[i] = true;
 					CallEvent(actor, EventName::Touch, { ExpressionValue::ObjectValue(this) });
@@ -126,16 +123,13 @@ void UActor::Touch(UActor* actor)
 
 void UActor::UnTouch(UActor* actor)
 {
-	auto TouchingArray = Touching();
-	auto TouchingArray2 = actor->Touching();
-
 	if (!bDeleteMe())
 	{
 		for (int i = 0; i < TouchingArraySize; i++)
 		{
-			if (TouchingArray[i] == actor)
+			if (Touching[i] == actor)
 			{
-				TouchingArray[i] = nullptr;
+				Touching[i] = nullptr;
 				if (TouchEventSent[i])
 				{
 					TouchEventSent[i] = false;
@@ -149,9 +143,9 @@ void UActor::UnTouch(UActor* actor)
 	{
 		for (int i = 0; i < TouchingArraySize; i++)
 		{
-			if (TouchingArray2[i] == this)
+			if (actor->Touching[i] == this)
 			{
-				TouchingArray2[i] = nullptr;
+				actor->Touching[i] = nullptr;
 				if (actor->TouchEventSent[i])
 				{
 					actor->TouchEventSent[i] = false;

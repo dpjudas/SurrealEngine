@@ -133,73 +133,70 @@ void UActor::PlayBlendAnim(const NameString& sequenceName, float rate, float twe
 
 	SetTweenFromBlendAnimFrame(blendSlot);
 
-	BlendAnimSequence()[blendSlot] = sequenceName;
+	BlendAnimSequence[blendSlot] = sequenceName;
+	BlendAnimFrame[blendSlot] = -1.0f / numFrames;
+	BlendAnimRate[blendSlot] = (rate * sequenceRate) / numFrames;
+	BlendAnimLast[blendSlot] = 1.0f - (1.0f / numFrames);
 
-	BlendAnimFrame()[blendSlot] = -1.0f / numFrames;
-
-	BlendAnimRate()[blendSlot] = (rate * sequenceRate) / numFrames;
-
-	BlendAnimLast()[blendSlot] = 1.0f - (1.0f / numFrames);
-
-	if (BlendAnimLast()[blendSlot] == 0.0f)
+	if (BlendAnimLast[blendSlot] == 0.0f)
 	{
-		BlendAnimRate()[blendSlot] = 0.0f;
-		BlendAnimFrame()[blendSlot] = 0.0f;
+		BlendAnimRate[blendSlot] = 0.0f;
+		BlendAnimFrame[blendSlot] = 0.0f;
 
-		BlendTweenRate()[blendSlot] = (tweenTime <= 0.0f) ? 10.0f : (1.0f / tweenTime);
+		BlendTweenRate[blendSlot] = (tweenTime <= 0.0f) ? 10.0f : (1.0f / tweenTime);
 	}
 	else if (tweenTime <= 0.0f)
 	{
 		if (tweenTime == -1.0f)
 		{
-			BlendAnimFrame()[blendSlot] = 0.0f;
-			if (BlendAnimMinRate()[blendSlot] <= 0.0f)
+			BlendAnimFrame[blendSlot] = 0.0f;
+			if (BlendAnimMinRate[blendSlot] <= 0.0f)
 			{
-				if (BlendAnimMinRate()[blendSlot] == 0.0f)
+				if (BlendAnimMinRate[blendSlot] == 0.0f)
 				{
-					BlendTweenRate()[blendSlot] = 1.0f / (numFrames * 0.025f);
+					BlendTweenRate[blendSlot] = 1.0f / (numFrames * 0.025f);
 				}
 				else
 				{
 					float speed = length(Velocity);
-					float computed = speed * (-BlendAnimMinRate()[blendSlot]);
-					float minVal = BlendAnimRate()[blendSlot] * 0.5f;
+					float computed = speed * (-BlendAnimMinRate[blendSlot]);
+					float minVal = BlendAnimRate[blendSlot] * 0.5f;
 
-					BlendTweenRate()[blendSlot] = std::max(computed, minVal);
+					BlendTweenRate[blendSlot] = std::max(computed, minVal);
 				}
 			}
 			else
 			{
-				BlendTweenRate()[blendSlot] = BlendAnimMinRate()[blendSlot];
+				BlendTweenRate[blendSlot] = BlendAnimMinRate[blendSlot];
 			}
 		}
 		else
 		{
-			BlendTweenRate()[blendSlot] = 0.0f;
-			BlendAnimFrame()[blendSlot] = 0.001f;
+			BlendTweenRate[blendSlot] = 0.0f;
+			BlendAnimFrame[blendSlot] = 0.001f;
 		}
 	}
 	else
 	{
-		BlendTweenRate()[blendSlot] = 1.0f / (numFrames * tweenTime);
+		BlendTweenRate[blendSlot] = 1.0f / (numFrames * tweenTime);
 	}
 
-	float oldX = SimBlendAnim()[blendSlot].x;
-	float oldY = SimBlendAnim()[blendSlot].y;
-	float oldZ = SimBlendAnim()[blendSlot].z;
-	float oldW = SimBlendAnim()[blendSlot].w;
+	float oldX = SimBlendAnim[blendSlot].x;
+	float oldY = SimBlendAnim[blendSlot].y;
+	float oldZ = SimBlendAnim[blendSlot].z;
+	float oldW = SimBlendAnim[blendSlot].w;
 
-	SimBlendAnim()[blendSlot].z = BlendAnimFrame()[blendSlot] * 10000.0f;
-	SimBlendAnim()[blendSlot].w = BlendAnimRate()[blendSlot] * 10000.0f;
-	SimBlendAnim()[blendSlot].x = BlendTweenRate()[blendSlot] * 1000.0f;
-	SimBlendAnim()[blendSlot].y = BlendAnimLast()[blendSlot] * 10000.0f;
+	SimBlendAnim[blendSlot].z = BlendAnimFrame[blendSlot] * 10000.0f;
+	SimBlendAnim[blendSlot].w = BlendAnimRate[blendSlot] * 10000.0f;
+	SimBlendAnim[blendSlot].x = BlendTweenRate[blendSlot] * 1000.0f;
+	SimBlendAnim[blendSlot].y = BlendAnimLast[blendSlot] * 10000.0f;
 
-	if (oldZ == SimBlendAnim()[blendSlot].z && oldW == SimBlendAnim()[blendSlot].w && oldX == SimBlendAnim()[blendSlot].x && oldY == SimBlendAnim()[blendSlot].y)
+	if (oldZ == SimBlendAnim[blendSlot].z && oldW == SimBlendAnim[blendSlot].w && oldX == SimBlendAnim[blendSlot].x && oldY == SimBlendAnim[blendSlot].y)
 	{
-		SimBlendAnim()[blendSlot].y += 1.0f;
+		SimBlendAnim[blendSlot].y += 1.0f;
 	}
 
-	OldBlendAnimRate()[blendSlot] = BlendAnimRate()[blendSlot];
+	OldBlendAnimRate[blendSlot] = BlendAnimRate[blendSlot];
 }
 
 void UActor::TweenBlendAnim(const NameString& sequenceName, float time, int blendSlot)
@@ -224,20 +221,20 @@ void UActor::TweenBlendAnim(const NameString& sequenceName, float time, int blen
 	int numFrames = sequence->NumFrames;
 	//LogMessage("TweenBlendAnim: seq='" + sequenceName.ToString() + "' slot=" + std::to_string(blendSlot) + " time=" + std::to_string(time) + " numFrames=" + std::to_string(numFrames) + " StartFrame=" + std::to_string(sequence->StartFrame));
 
-	BlendAnimSequence()[blendSlot] = sequenceName;
-	BlendAnimLast()[blendSlot] = 0.0;
-	BlendAnimMinRate()[blendSlot] = 0.0;
-	BlendAnimRate()[blendSlot] = 0.0;
-	OldBlendAnimRate()[blendSlot] = 0.0;
+	BlendAnimSequence[blendSlot] = sequenceName;
+	BlendAnimLast[blendSlot] = 0.0;
+	BlendAnimMinRate[blendSlot] = 0.0;
+	BlendAnimRate[blendSlot] = 0.0;
+	OldBlendAnimRate[blendSlot] = 0.0;
 	if (time <= 0.0)
 	{
-		BlendTweenRate()[blendSlot] = 0.0;
-		BlendAnimFrame()[blendSlot] = 0.0;
+		BlendTweenRate[blendSlot] = 0.0;
+		BlendAnimFrame[blendSlot] = 0.0;
 	}
 	else
 	{
-		BlendTweenRate()[blendSlot] = 1.0f / (numFrames * time);
-		BlendAnimFrame()[blendSlot] = 1.0f / numFrames;
+		BlendTweenRate[blendSlot] = 1.0f / (numFrames * time);
+		BlendAnimFrame[blendSlot] = 1.0f / numFrames;
 	}
 	// Don't worry about simblendanim for now
 	return;
@@ -469,62 +466,62 @@ void UActor::TickBlendAnimation(float elapsed)
 {
 	for (int i = 0; elapsed > 0.0f && i < 4; i++)
 	{
-		if (BlendAnimSequence()[i].IsNone())
+		if (BlendAnimSequence[i].IsNone())
 			continue;
 
-		if (BlendAnimFrame()[i] >= BlendAnimLast()[i])
+		if (BlendAnimFrame[i] >= BlendAnimLast[i])
 			continue;
 
-		float oldFrame = BlendAnimFrame()[i];
+		float oldFrame = BlendAnimFrame[i];
 
-		if (BlendAnimFrame()[i] < 0.0f)
+		if (BlendAnimFrame[i] < 0.0f)
 		{
-			BlendAnimFrame()[i] += elapsed * BlendTweenRate()[i];
+			BlendAnimFrame[i] += elapsed * BlendTweenRate[i];
 
-			if (BlendAnimFrame()[i] < 0.0f)
+			if (BlendAnimFrame[i] < 0.0f)
 				continue;
 
-			BlendAnimFrame()[i] = 0.0f;
+			BlendAnimFrame[i] = 0.0f;
 
-			elapsed = (BlendAnimFrame()[i] * elapsed) / (BlendAnimFrame()[i] - oldFrame);
+			elapsed = (BlendAnimFrame[i] * elapsed) / (BlendAnimFrame[i] - oldFrame);
 			continue;
 		}
 
-		if (BlendAnimRate()[i] < 0.0f)
+		if (BlendAnimRate[i] < 0.0f)
 		{
 			float speed = length(Velocity);
 
-			float adjustedRate = -speed * BlendAnimRate()[i];
+			float adjustedRate = -speed * BlendAnimRate[i];
 
-			float minRate = BlendAnimLast()[i];
+			float minRate = BlendAnimLast[i];
 			if (adjustedRate > minRate)
 				adjustedRate = minRate;
 
-			BlendAnimFrame()[i] += adjustedRate * elapsed;
+			BlendAnimFrame[i] += adjustedRate * elapsed;
 		}
 		else
 		{
-			BlendAnimFrame()[i] += BlendAnimRate()[i] * elapsed;
+			BlendAnimFrame[i] += BlendAnimRate[i] * elapsed;
 		}
 
-		if (BlendAnimFrame()[i] >= BlendAnimLast()[i])
+		if (BlendAnimFrame[i] >= BlendAnimLast[i])
 		{
-			float endFrame = BlendAnimLast()[i];
+			float endFrame = BlendAnimLast[i];
 
-			BlendAnimFrame()[i] = endFrame;
-			BlendAnimRate()[i] = 0.0f;
+			BlendAnimFrame[i] = endFrame;
+			BlendAnimRate[i] = 0.0f;
 
-			elapsed = ((BlendAnimFrame()[i] - endFrame) * elapsed) / (BlendAnimFrame()[i] - oldFrame);
+			elapsed = ((BlendAnimFrame[i] - endFrame) * elapsed) / (BlendAnimFrame[i] - oldFrame);
 
 			if (RemoteRole < ENetRole::ROLE_SimulatedProxy)
 			{
-				SimBlendAnim()[i].z = BlendAnimFrame()[i] * 10000.0f;
+				SimBlendAnim[i].z = BlendAnimFrame[i] * 10000.0f;
 
-				float rate = BlendAnimRate()[i] * 5000.0f;
+				float rate = BlendAnimRate[i] * 5000.0f;
 				if (rate > 32767.0f)
 					rate = 32767.0f;
 
-				SimBlendAnim()[i].w = rate;
+				SimBlendAnim[i].w = rate;
 			}
 		}
 	}
@@ -563,7 +560,7 @@ void UActor::SetTweenFromBlendAnimFrame(int slot)
 	if (!Mesh)
 		return;
 
-	if (BlendAnimSequence()[slot].IsNone())
+	if (BlendAnimSequence[slot].IsNone())
 	{
 		TweenFromBlendAnimFrame[slot].Frame0 = 0;
 		TweenFromBlendAnimFrame[slot].Frame1 = 0;
@@ -571,10 +568,10 @@ void UActor::SetTweenFromBlendAnimFrame(int slot)
 		return;
 	}
 
-	MeshAnimSeq* seq = Mesh->GetSequence(BlendAnimSequence()[slot]);
+	MeshAnimSeq* seq = Mesh->GetSequence(BlendAnimSequence[slot]);
 	if (seq)
 	{
-		float frame = std::max(BlendAnimFrame()[slot], 0.0f) * seq->NumFrames;
+		float frame = std::max(BlendAnimFrame[slot], 0.0f) * seq->NumFrames;
 		int frame0 = (int)frame;
 		int frame1 = frame0 + 1;
 		frame0 = frame0 % seq->NumFrames;
@@ -619,7 +616,7 @@ vec3 UActor::BonePos(const NameString& Bone)
 UTexture* UActor::GetMultiskin(int index)
 {
 	if (engine->LaunchInfo.ue1Version > 219 && index >= 0 && index < 8)
-		return MultiSkins()[index];
+		return MultiSkins[index];
 	else
 		return nullptr;
 }

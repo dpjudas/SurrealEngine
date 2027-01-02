@@ -15,9 +15,8 @@ UNavigationPoint* UPawn::SetRouteCache(const Array<UNavigationPoint*>& points)
 {
 	if (engine->LaunchInfo.ue1Version > 219)
 	{
-		auto cache = RouteCache();
-		for (size_t i = 0; i < cache.size(); i++)
-			cache[i] = (i < points.size()) ? points[i] : nullptr;
+		for (size_t i = 0; i < RouteCache.size(); i++)
+			RouteCache[i] = (i < points.size()) ? points[i] : nullptr;
 	}
 	return !points.empty() ? points.front() : nullptr;
 }
@@ -42,7 +41,7 @@ UActor* UPawn::PathSpecialHandling(const Array<UNavigationPoint*>& bestPath)
 		bestPoint = UObject::Cast<UActor>(CallEvent(oldBestPoint, EventName::SpecialHandling, { ExpressionValue::ObjectValue(this) }).ToObject());
 		if (!bCanDoSpecial())
 			bestPoint = nullptr;
-		SpecialGoal() = bestPoint;
+		SpecialGoal = bestPoint;
 
 		if (bestPoint && bestPoint != oldBestPoint)
 		{
@@ -54,8 +53,8 @@ UActor* UPawn::PathSpecialHandling(const Array<UNavigationPoint*>& bestPath)
 	}
 	else
 	{
-		if (SpecialGoal() == oldBestPoint)
-			SpecialGoal() = nullptr;
+		if (SpecialGoal == oldBestPoint)
+			SpecialGoal = nullptr;
 	}
 
 	IsInPathSpecialHandling = false;
@@ -190,7 +189,7 @@ UObject* UPawn::FindRandomDest()
 	// Find initial navpoints reachable from our location
 	int maxActorReachableCalls = 8; // upper bound for how expensive this can get
 	vec3 eyePos = Location;
-	eyePos.z += BaseEyeHeight();
+	eyePos.z += BaseEyeHeight;
 	std::vector<UNavigationPoint*> reachablePoints;
 	for (UNavigationPoint* navPoint = Level->NavigationPointList(); navPoint && reachablePoints.size() < maxActorReachableCalls; navPoint = navPoint->nextNavigationPoint())
 	{
@@ -329,7 +328,7 @@ UNavigationPoint* UPawn::FindClosestNavPoint(vec3 location)
 	for (auto& p : navPoints)
 	{
 		vec3 eyePos = p.first->Location;
-		eyePos.z += BaseEyeHeight();
+		eyePos.z += BaseEyeHeight;
 		if (FastTrace(location, eyePos))
 			return p.first;
 	}

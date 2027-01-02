@@ -62,13 +62,13 @@ uint8_t UScriptedPawn::GetPawnAllianceType(UPawn* QueryPawn)
 {
 	if (UScriptedPawn* qp = UObject::TryCast<UScriptedPawn>(QueryPawn))
 	{
-		uint8_t othersAlliance = qp->GetAllianceType(Alliance());
+		uint8_t othersAlliance = qp->GetAllianceType(Alliance);
 		if (othersAlliance == (uint8_t)EAllianceType::ALLIANCE_Hostile)
 		{
 			return (uint8_t)EAllianceType::ALLIANCE_Hostile;
 		}
 	}
-	return GetAllianceType(QueryPawn->Alliance());
+	return GetAllianceType(QueryPawn->Alliance);
 }
 
 bool UScriptedPawn::HaveSeenCarcass(const NameString& CarcassName)
@@ -85,7 +85,7 @@ bool UScriptedPawn::HaveSeenCarcass(const NameString& CarcassName)
 
 bool UScriptedPawn::IsValidEnemy(UPawn* TestEnemy, std::optional<bool> bCheckAlliance)
 {
-	if (!UObject::TryCast<UScriptedPawn>(TestEnemy) || TestEnemy == this || !bBlockSight() || bDeleteMe() || UObject::TryCast<UScriptedPawn>(TestEnemy)->KillCount() < 1)
+	if (!UObject::TryCast<UScriptedPawn>(TestEnemy) || TestEnemy == this || !bBlockSight() || bDeleteMe() || UObject::TryCast<UScriptedPawn>(TestEnemy)->KillCount < 1)
 		return false;
 	if (bCheckAlliance)
 	{
