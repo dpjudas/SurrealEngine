@@ -33,11 +33,11 @@ void UActor::TickInterpolating(float elapsed)
 		{
 			if (engine->LaunchInfo.ue1Version > 219)
 			{
-				pawn->DesiredFlashScale() = mix(target->ScreenFlashScale(), next->ScreenFlashScale(), physAlpha);
-				pawn->DesiredFlashFog() = mix(target->ScreenFlashFog(), next->ScreenFlashFog(), physAlpha);
+				pawn->DesiredFlashScale = mix(target->ScreenFlashScale(), next->ScreenFlashScale(), physAlpha);
+				pawn->DesiredFlashFog = mix(target->ScreenFlashFog(), next->ScreenFlashFog(), physAlpha);
 				pawn->FovAngle = mix(target->FovModifier(), next->FovModifier(), physAlpha) * Class->GetDefaultObject<UPlayerPawn>()->FovAngle;
-				pawn->FlashScale() = vec3(pawn->DesiredFlashScale());
-				pawn->FlashFog() = pawn->DesiredFlashFog();
+				pawn->FlashScale = vec3(pawn->DesiredFlashScale);
+				pawn->FlashFog = pawn->DesiredFlashFog;
 			}
 		}
 

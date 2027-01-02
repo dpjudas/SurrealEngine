@@ -176,8 +176,8 @@ void USurrealAudioDevice::SetViewport(UViewport* InViewport)
 
 		if (m_Viewport)
 		{
-			if (m_Viewport->Actor()->Song() && m_Viewport->Actor()->Transition() == MTRAN_None)
-				m_Viewport->Actor()->Transition() = MTRAN_Instant;
+			if (m_Viewport->Actor()->Song && m_Viewport->Actor()->Transition == MTRAN_None)
+				m_Viewport->Actor()->Transition = MTRAN_Instant;
 
 			PlayingSounds.resize(std::min(Channels, m_Device->GetTotalChannels()));
 		}
@@ -229,7 +229,7 @@ void USurrealAudioDevice::StartAmbience()
 	bool realtime = m_Viewport->IsRealtime() && m_Viewport->Actor()->Level->Pauser() == "";
 	if (realtime)
 	{
-		UActor* viewActor = m_Viewport->Actor()->ViewTarget() ? m_Viewport->Actor()->ViewTarget() : m_Viewport->Actor();
+		UActor* viewActor = m_Viewport->Actor()->ViewTarget ? m_Viewport->Actor()->ViewTarget : m_Viewport->Actor();
 		for (UActor* Actor : m_Viewport->Actor()->XLevel->Actors)
 		{
 			if (Actor && Actor->AmbientSound && dist_squared(viewActor->Location, Actor->Location) <= square(Actor->WorldSoundRadius()))
@@ -256,7 +256,7 @@ void USurrealAudioDevice::UpdateAmbience()
 	if (!m_Viewport || !m_Viewport->Actor())
 		return;
 
-	UActor* ViewActor = m_Viewport->Actor()->ViewTarget() ? m_Viewport->Actor()->ViewTarget() : m_Viewport->Actor();
+	UActor* ViewActor = m_Viewport->Actor()->ViewTarget ? m_Viewport->Actor()->ViewTarget : m_Viewport->Actor();
 	bool Realtime = m_Viewport->IsRealtime() && m_Viewport->Actor()->Level->Pauser() == "";
 	for (size_t i = 0; i < PlayingSounds.size(); i++)
 	{
@@ -367,7 +367,7 @@ void USurrealAudioDevice::UpdateMusic()
 {
 	m_Device->SetMusicVolume(MusicVolume / 255.0f);
 
-	if (m_Viewport && m_Viewport->Actor() && m_Viewport->Actor()->Transition() != MTRAN_None)
+	if (m_Viewport && m_Viewport->Actor() && m_Viewport->Actor()->Transition != MTRAN_None)
 	{
 		// To do: this needs to fade out the old song before switching
 
@@ -377,8 +377,8 @@ void USurrealAudioDevice::UpdateMusic()
 			CurrentSong = nullptr;
 		}
 
-		CurrentSong = m_Viewport->Actor()->Song();
-		CurrentSection = m_Viewport->Actor()->SongSection();
+		CurrentSong = m_Viewport->Actor()->Song;
+		CurrentSection = m_Viewport->Actor()->SongSection;
 
 		if (CurrentSong && UseDigitalMusic)
 		{
@@ -398,7 +398,7 @@ void USurrealAudioDevice::UpdateMusic()
 				m_Device->PlayMusic(std::move(source));
 		}
 
-		m_Viewport->Actor()->Transition() = MTRAN_None;
+		m_Viewport->Actor()->Transition = MTRAN_None;
 	}
 }
 
@@ -583,7 +583,7 @@ void USurrealAudioDevice::AddStats(Array<std::string>& lines)
 float USurrealAudioDevice::SoundPriority(UViewport* Viewport, vec3 Location, float Volume, float Radius)
 {
 	UActor* target = Viewport->Actor();
-	if (target && Viewport->Actor()->ViewTarget())
-		target = Viewport->Actor()->ViewTarget();
+	if (target && Viewport->Actor()->ViewTarget)
+		target = Viewport->Actor()->ViewTarget;
 	return target ? std::max(Volume * (1.0f - length(Location - target->Location) / Radius), 0.0f) : 0.0f;
 }

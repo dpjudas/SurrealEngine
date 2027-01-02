@@ -881,7 +881,7 @@ void Engine::PossessSavedPlayer()
 	}
 
 	viewport->Actor() = pawn;
-	viewport->Actor()->Player() = viewport;
+	viewport->Actor()->Player = viewport;
 	CallEvent(viewport->Actor(), EventName::Possess);
 
 	render->OnMapLoaded();
@@ -943,7 +943,7 @@ std::map<std::string, std::string> Engine::CreateTravelInfo(bool transferItems)
 	for (UActor* actor : Level->Actors)
 	{
 		UPlayerPawn* pawn = UObject::TryCast<UPlayerPawn>(actor);
-		if (pawn && pawn->Player())
+		if (pawn && pawn->Player)
 		{
 			std::string playerName = engine->LaunchInfo.ue1Version > 219 ? pawn->PlayerReplicationInfo->PlayerName() : std::string("Player"); // To do: how to get the travel player name?
 			travelInfo[playerName] = ActorTravelInfo::Create(pawn, transferItems);
@@ -1003,7 +1003,7 @@ void Engine::LoginPlayer()
 
 	// Assign the pawn to the viewport
 	viewport->Actor() = pawn;
-	viewport->Actor()->Player() = viewport;
+	viewport->Actor()->Player = viewport;
 	CallEvent(viewport->Actor(), EventName::Possess);
 
 	// Transfer travel actors to the new map

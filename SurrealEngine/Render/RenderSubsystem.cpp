@@ -34,8 +34,8 @@ void RenderSubsystem::DrawGame(float levelTimeElapsed)
 	UPlayerPawn* player = UObject::TryCast<UPlayerPawn>(engine->CameraActor);
 	if (player)
 	{
-		flashScale = player->FlashScale();
-		flashFog = player->FlashFog();
+		flashScale = player->FlashScale;
+		flashFog = player->FlashFog;
 	}
 
 	Device->Brightness = engine->client->Brightness;

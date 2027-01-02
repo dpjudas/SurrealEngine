@@ -788,7 +788,7 @@ void NActor::GetPlayerPawn(UObject* Self, UObject*& ReturnValue)
 		for (UActor* actor : engine->Level->Actors)  
 		{  
 			UPlayerPawn* pawn = UObject::TryCast<UPlayerPawn>(actor);  
-			if (pawn && pawn->Player())  
+			if (pawn && pawn->Player)  
 			{  
 				ReturnValue = pawn;  
 				return;  
