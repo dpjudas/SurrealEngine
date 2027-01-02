@@ -189,7 +189,7 @@ void VisibleFrame::ProcessNodeSurface(BspNode* node, bool front)
 	uint32_t PolyFlags = surface.PolyFlags;
 	UTexture* texture = surface.Material;
 	if (!texture)
-		texture = engine->LevelInfo->DefaultTexture();
+		texture = engine->LevelInfo->DefaultTexture;
 
 	if (surface.Material)
 		PolyFlags |= surface.Material->PolyFlags();

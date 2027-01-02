@@ -23,48 +23,48 @@ public:
 
 	UnrealURL URL;
 
-	FixedArrayView<int, 8> AIProfile() { return FixedArray<int, 8>(PropOffsets_LevelInfo.AIProfile); }
-	std::string& Author() { return Value<std::string>(PropOffsets_LevelInfo.Author); }
-	float& AvgAITime() { return Value<float>(PropOffsets_LevelInfo.AvgAITime); }
-	float& Brightness() { return Value<float>(PropOffsets_LevelInfo.Brightness); }
-	uint8_t& CdTrack() { return Value<uint8_t>(PropOffsets_LevelInfo.CdTrack); }
-	std::string& ComputerName() { return Value<std::string>(PropOffsets_LevelInfo.ComputerName); }
-	int& Day() { return Value<int>(PropOffsets_LevelInfo.Day); }
-	int& DayOfWeek() { return Value<int>(PropOffsets_LevelInfo.DayOfWeek); }
-	UClass*& DefaultGameType() { return Value<UClass*>(PropOffsets_LevelInfo.DefaultGameType); }
-	UTexture*& DefaultTexture() { return Value<UTexture*>(PropOffsets_LevelInfo.DefaultTexture); }
-	std::string& EngineVersion() { return Value<std::string>(PropOffsets_LevelInfo.EngineVersion); }
-	UGameInfo*& Game() { return Value<UGameInfo*>(PropOffsets_LevelInfo.Game); }
-	int& Hour() { return Value<int>(PropOffsets_LevelInfo.Hour); }
-	int& HubStackLevel() { return Value<int>(PropOffsets_LevelInfo.HubStackLevel); }
-	std::string& IdealPlayerCount() { return Value<std::string>(PropOffsets_LevelInfo.IdealPlayerCount); }
-	uint8_t& LevelAction() { return Value<uint8_t>(PropOffsets_LevelInfo.LevelAction); }
-	std::string& LevelEnterText() { return Value<std::string>(PropOffsets_LevelInfo.LevelEnterText); }
-	std::string& LocalizedPkg() { return Value<std::string>(PropOffsets_LevelInfo.LocalizedPkg); }
-	int& Millisecond() { return Value<int>(PropOffsets_LevelInfo.Millisecond); }
-	std::string& MinNetVersion() { return Value<std::string>(PropOffsets_LevelInfo.MinNetVersion); }
-	int& Minute() { return Value<int>(PropOffsets_LevelInfo.Minute); }
-	int& Month() { return Value<int>(PropOffsets_LevelInfo.Month); }
-	UNavigationPoint*& NavigationPointList() { return Value<UNavigationPoint*>(PropOffsets_LevelInfo.NavigationPointList); }
-	uint8_t& NetMode() { return Value<uint8_t>(PropOffsets_LevelInfo.NetMode); }
-	float& NextSwitchCountdown() { return Value<float>(PropOffsets_LevelInfo.NextSwitchCountdown); }
-	std::string& NextURL() { return Value<std::string>(PropOffsets_LevelInfo.NextURL); }
-	std::string& Pauser() { return Value<std::string>(PropOffsets_LevelInfo.Pauser); }
-	UPawn*& PawnList() { return Value<UPawn*>(PropOffsets_LevelInfo.PawnList); }
-	float& PlayerDoppler() { return Value<float>(PropOffsets_LevelInfo.PlayerDoppler); }
-	int& RecommendedEnemies() { return Value<int>(PropOffsets_LevelInfo.RecommendedEnemies); }
-	int& RecommendedTeammates() { return Value<int>(PropOffsets_LevelInfo.RecommendedTeammates); }
-	UTexture*& Screenshot() { return Value<UTexture*>(PropOffsets_LevelInfo.Screenshot); }
-	int& Second() { return Value<int>(PropOffsets_LevelInfo.Second); }
-	UMusic*& Song() { return Value<UMusic*>(PropOffsets_LevelInfo.Song); }
-	uint8_t& SongSection() { return Value<uint8_t>(PropOffsets_LevelInfo.SongSection); }
-	USpawnNotify*& SpawnNotify() { return Value<USpawnNotify*>(PropOffsets_LevelInfo.SpawnNotify); }
-	ULevelSummary*& Summary() { return Value<ULevelSummary*>(PropOffsets_LevelInfo.Summary); }
-	float& TimeDilation() { return Value<float>(PropOffsets_LevelInfo.TimeDilation); }
-	float& TimeSeconds() { return Value<float>(PropOffsets_LevelInfo.TimeSeconds); }
-	std::string& Title() { return Value<std::string>(PropOffsets_LevelInfo.Title); }
-	std::string& VisibleGroups() { return Value<std::string>(PropOffsets_LevelInfo.VisibleGroups); }
-	int& Year() { return Value<int>(PropOffsets_LevelInfo.Year); }
+	std::array<int, 8> AIProfile = {};
+	std::string Author;
+	float AvgAITime = 0.0f;
+	float Brightness = 0.0f;
+	uint8_t CdTrack = 0;
+	std::string ComputerName;
+	int Day = 0;
+	int DayOfWeek = 0;
+	UClass* DefaultGameType = nullptr;
+	UTexture* DefaultTexture = nullptr;
+	std::string EngineVersion;
+	UGameInfo* Game = nullptr;
+	int Hour = 0;
+	int HubStackLevel = 0;
+	std::string IdealPlayerCount;
+	uint8_t LevelAction = 0;
+	std::string LevelEnterText;
+	std::string LocalizedPkg;
+	int Millisecond = 0;
+	std::string MinNetVersion;
+	int Minute = 0;
+	int Month = 0;
+	UNavigationPoint* NavigationPointList = nullptr;
+	uint8_t NetMode = 0;
+	float NextSwitchCountdown = 0.0f;
+	std::string NextURL;
+	std::string Pauser;
+	UPawn* PawnList = nullptr;
+	float PlayerDoppler = 0.0f;
+	int RecommendedEnemies = 0;
+	int RecommendedTeammates = 0;
+	UTexture* Screenshot = nullptr;
+	int Second = 0;
+	UMusic* Song = nullptr;
+	uint8_t SongSection = 0;
+	USpawnNotify* SpawnNotify = nullptr;
+	ULevelSummary* Summary = nullptr;
+	float TimeDilation = 0.0f;
+	float TimeSeconds = 0.0f;
+	std::string Title;
+	std::string VisibleGroups;
+	int Year = 0;
 	BitfieldBool bAggressiveLOD() { return BoolValue(PropOffsets_LevelInfo.bAggressiveLOD); }
 	BitfieldBool bAllowFOV() { return BoolValue(PropOffsets_LevelInfo.bAllowFOV); }
 	BitfieldBool bBegunPlay() { return BoolValue(PropOffsets_LevelInfo.bBegunPlay); }
@@ -82,13 +82,13 @@ public:
 
 	// 227 exclusive properties
 	BitfieldBool bSupportsRealCrouching() { return BoolValue(PropOffsets_LevelInfo.bSupportsRealCrouching); }
-	int& EdBuildOpt() { return Value<int>(PropOffsets_LevelInfo.EdBuildOpt); }
-	UMusic*& backup_Song() { return Value<UMusic*>(PropOffsets_LevelInfo.backup_Song); }
-	uint8_t& backup_SongSection() { return Value<uint8_t>(PropOffsets_LevelInfo.backup_SongSection); }
-	UTexture*& WhiteTexture() { return Value<UTexture*>(PropOffsets_LevelInfo.WhiteTexture); }
-	UTexture*& TemplateLightTex() { return Value<UTexture*>(PropOffsets_LevelInfo.TemplateLightTex); }
-	std::string& EngineSubVersion() { return Value<std::string>(PropOffsets_LevelInfo.EngineSubVersion); }
+	int EdBuildOpt = 0;
+	UMusic* backup_Song = nullptr;
+	uint8_t backup_SongSection = 0;
+	UTexture* WhiteTexture = nullptr;
+	UTexture* TemplateLightTex = nullptr;
+	std::string EngineSubVersion;
 	// FootStepManager is not a native class
 	TypedScriptArray<UObject*> ObjList() { return DynamicArray<UObject*>(PropOffsets_LevelInfo.ObjList); }
-	UDynamicZoneInfo*& DynamicZonesList() { return Value<UDynamicZoneInfo*>(PropOffsets_LevelInfo.DynamicZonesList); }
+	UDynamicZoneInfo* DynamicZonesList = nullptr;
 };

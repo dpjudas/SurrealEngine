@@ -70,7 +70,7 @@ bool VisibleBrush::DrawBrushPoly(VisibleFrame* frame, UModel* model, const Poly&
 	SurfaceInfo surfaceinfo;
 	UTexture* polyTex = poly.Texture;
 	if (!polyTex)
-		polyTex = engine->LevelInfo->DefaultTexture();
+		polyTex = engine->LevelInfo->DefaultTexture;
 
 	TextureInfo texture;
 	TextureInfo detailtex;

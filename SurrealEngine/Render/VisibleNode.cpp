@@ -30,7 +30,7 @@ void VisibleNode::Draw(VisibleFrame* frame)
 	if (surface.Material)
 		tex = surface.Material->GetAnimTexture();
 	else
-		tex = engine->LevelInfo->DefaultTexture();
+		tex = engine->LevelInfo->DefaultTexture;
 
 	TextureInfo texture;
 	engine->render->UpdateTexture(tex);

@@ -40,7 +40,7 @@ bool UPawn::ActorReachable(UActor* anActor, bool checkNavpoint)
 			bool couldBeReachable = false;
 			float radius = CollisionRadius;
 			float height = CollisionHeight;
-			for (UNavigationPoint* cur = Level->NavigationPointList(); cur != nullptr; cur = cur->nextNavigationPoint())
+			for (UNavigationPoint* cur = Level->NavigationPointList; cur != nullptr; cur = cur->nextNavigationPoint())
 			{
 				const auto& specs = XLevel->ReachSpecs;
 				for (int index : cur->Paths())

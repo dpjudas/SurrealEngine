@@ -178,25 +178,25 @@ vec3 LightmapBuilder::GetLightColor(UActor* light)
 		return hsbtorgb(light->LightHue, light->LightSaturation, light->LightBrightness);
 	case LT_Pulse:
 	{
-		float pulseTurns = light->LightPhase * phaseScale + light->Level->TimeSeconds() * periodSpeed / std::max(light->LightPeriod, (uint8_t)1);
+		float pulseTurns = light->LightPhase * phaseScale + light->Level->TimeSeconds * periodSpeed / std::max(light->LightPeriod, (uint8_t)1);
 		float pulse = std::sin(pulseTurns * turnsToRadians);
 		float brightness = light->LightBrightness * (0.65f + 0.35f * pulse);
 		return hsbtorgb(light->LightHue, light->LightSaturation, (uint8_t)std::clamp(brightness, 0.0f, 255.0f));
 	}
 	case LT_SubtlePulse:
 	{
-		float pulseTurns = light->LightPhase * phaseScale + light->Level->TimeSeconds() * periodSpeed / std::max(light->LightPeriod, (uint8_t)1);
+		float pulseTurns = light->LightPhase * phaseScale + light->Level->TimeSeconds * periodSpeed / std::max(light->LightPeriod, (uint8_t)1);
 		float pulse = std::sin(pulseTurns * turnsToRadians);
 		float brightness = light->LightBrightness * (0.8f + 0.2f * pulse);
 		return hsbtorgb(light->LightHue, light->LightSaturation, (uint8_t)std::clamp(brightness, 0.0f, 255.0f));
 	}
 	case LT_Blink:
-		if (std::fmod(light->LightPhase * phaseScale + light->Level->TimeSeconds() * periodSpeed / std::max(light->LightPeriod, (uint8_t)1), 2.0f) < 1.0f)
+		if (std::fmod(light->LightPhase * phaseScale + light->Level->TimeSeconds * periodSpeed / std::max(light->LightPeriod, (uint8_t)1), 2.0f) < 1.0f)
 			return hsbtorgb(light->LightHue, light->LightSaturation, light->LightBrightness);
 		else
 			return vec3(0.0f);
 	case LT_Strobe:
-		if (std::fmod(light->Level->TimeSeconds() * strobeSpeed, 2.0f) < 1.0f)
+		if (std::fmod(light->Level->TimeSeconds * strobeSpeed, 2.0f) < 1.0f)
 			return hsbtorgb(light->LightHue, light->LightSaturation, light->LightBrightness);
 		else
 			return vec3(0.0f);
@@ -225,7 +225,7 @@ vec3 LightmapBuilder::GetLightColor(UActor* light)
 		if (light->LifeSpan <= 0.0f || !light->Skin || !light->Skin->Palette())
 			return vec3(0.0f);
 
-		float t = light->LightPhase * phaseScale + light->Level->TimeSeconds() * periodSpeed / std::max(light->LightPeriod, (uint8_t)1);
+		float t = light->LightPhase * phaseScale + light->Level->TimeSeconds * periodSpeed / std::max(light->LightPeriod, (uint8_t)1);
 		t -= std::floor(t);
 
 		UPalette* palette = light->Skin->Palette();

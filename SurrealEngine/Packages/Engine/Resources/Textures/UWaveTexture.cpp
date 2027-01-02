@@ -16,7 +16,7 @@ void UWaveTexture::UpdateFrame()
 		int height = mipmap.Height;
 		uint8_t* pixels = (uint8_t*)mipmap.Data.data();
 
-		float timeOffset = engine->LevelInfo->TimeSeconds() * 3.0f;
+		float timeOffset = engine->LevelInfo->TimeSeconds * 3.0f;
 		const float pi2 = 3.14159265358979323846f * 2.0f;
 
 		// Note: this is completely wrong and is made for nyleve's waterfall.

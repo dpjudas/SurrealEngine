@@ -226,7 +226,7 @@ void USurrealAudioDevice::StartAmbience()
 	if (!m_Viewport || !m_Viewport->Actor())
 		return;
 
-	bool realtime = m_Viewport->IsRealtime() && m_Viewport->Actor()->Level->Pauser() == "";
+	bool realtime = m_Viewport->IsRealtime() && m_Viewport->Actor()->Level->Pauser == "";
 	if (realtime)
 	{
 		UActor* viewActor = m_Viewport->Actor()->ViewTarget ? m_Viewport->Actor()->ViewTarget : m_Viewport->Actor();
@@ -257,7 +257,7 @@ void USurrealAudioDevice::UpdateAmbience()
 		return;
 
 	UActor* ViewActor = m_Viewport->Actor()->ViewTarget ? m_Viewport->Actor()->ViewTarget : m_Viewport->Actor();
-	bool Realtime = m_Viewport->IsRealtime() && m_Viewport->Actor()->Level->Pauser() == "";
+	bool Realtime = m_Viewport->IsRealtime() && m_Viewport->Actor()->Level->Pauser == "";
 	for (size_t i = 0; i < PlayingSounds.size(); i++)
 	{
 		PlayingSound& Playing = PlayingSounds[i];
@@ -292,7 +292,7 @@ void USurrealAudioDevice::UpdateLipSync(PlayingSound& Playing)
 	if (!pawn)
 		return;
 
-	float elapsedTime = engine->LevelInfo->TimeSeconds() - Playing.StartTime;
+	float elapsedTime = engine->LevelInfo->TimeSeconds - Playing.StartTime;
 	uint8_t letter = Playing.Sound->GetLipsyncLetterAt(std::round(elapsedTime * 10.0f) / 10.0f); // Update 10 times per second, DX has a tween time of 0.1 seconds
 
 	if (!letter)
@@ -485,7 +485,7 @@ bool USurrealAudioDevice::PlaySound(UActor* Actor, int Id, USound* Sound, vec3 L
 	// Put the sound on the play-list
 	StopSound(Index);
 	PlayingSounds[Index] = PlayingSound(Actor, Id, Sound, Location, Volume, Radius, Pitch, Priority);
-	PlayingSounds[Index].StartTime = engine->LevelInfo->TimeSeconds();
+	PlayingSounds[Index].StartTime = engine->LevelInfo->TimeSeconds;
 
 	return true;
 }

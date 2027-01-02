@@ -175,30 +175,30 @@ void Engine::Run()
 			currentZoneTimeDilation = viewport->Actor()->PlayerReplicationInfo->PlayerZone()->ZoneTimeDilation();
 
 		float realTimeElapsed = CalcTimeElapsed();
-		float entryLevelElapsed = EntryLevel ? realTimeElapsed * clamp(EntryLevelInfo->TimeDilation() * currentZoneTimeDilation, 0.0025f, 25.0f) : 0.0f;
-		float levelElapsed = realTimeElapsed * clamp(LevelInfo->TimeDilation() * currentZoneTimeDilation, 0.0025f, 25.0f);
+		float entryLevelElapsed = EntryLevel ? realTimeElapsed * clamp(EntryLevelInfo->TimeDilation * currentZoneTimeDilation, 0.0025f, 25.0f) : 0.0f;
+		float levelElapsed = realTimeElapsed * clamp(LevelInfo->TimeDilation * currentZoneTimeDilation, 0.0025f, 25.0f);
 
 		TotalTime += realTimeElapsed;
 
 		if (EntryLevel && EntryLevel != Level)
-			EntryLevelInfo->TimeSeconds() += entryLevelElapsed;
+			EntryLevelInfo->TimeSeconds += entryLevelElapsed;
 		if (Level)
-			LevelInfo->TimeSeconds() += levelElapsed;
+			LevelInfo->TimeSeconds += levelElapsed;
 
-		Logger::Get()->SetTimeSeconds(LevelInfo->TimeSeconds());
+		Logger::Get()->SetTimeSeconds(LevelInfo->TimeSeconds);
 
 		// Update the time fields
 		std::time_t now = std::time(nullptr);
 		std::tm* timedesc = std::localtime(&now);
 
-		LevelInfo->Year() = timedesc->tm_year;
-		LevelInfo->Month() = timedesc->tm_mon;
-		LevelInfo->Day() = timedesc->tm_mday;
-		LevelInfo->DayOfWeek() = timedesc->tm_wday;
-		LevelInfo->Hour() = timedesc->tm_hour;
-		LevelInfo->Minute() = timedesc->tm_min;
-		LevelInfo->Second() = timedesc->tm_sec;
-		LevelInfo->Millisecond() = 0; // No timedesc equivalent for LevelInfo->Millisecond()
+		LevelInfo->Year = timedesc->tm_year;
+		LevelInfo->Month = timedesc->tm_mon;
+		LevelInfo->Day = timedesc->tm_mday;
+		LevelInfo->DayOfWeek = timedesc->tm_wday;
+		LevelInfo->Hour = timedesc->tm_hour;
+		LevelInfo->Minute = timedesc->tm_min;
+		LevelInfo->Second = timedesc->tm_sec;
+		LevelInfo->Millisecond = 0; // No timedesc equivalent for LevelInfo->Millisecond
 
 		// To do: set these to true if the frame rate is too low
 		if (LaunchInfo.ue1Version >= 436)
@@ -209,7 +209,7 @@ void Engine::Run()
 
 		UpdateInput(realTimeElapsed);
 
-		SetPause(!LevelInfo->Pauser().empty());
+		SetPause(!LevelInfo->Pauser.empty());
 
 		// Do NOT pause this Tick event otherwise some messages will stay on screen forever.
 		CallEvent(console, EventName::Tick, { ExpressionValue::FloatValue(levelElapsed) });
@@ -253,10 +253,10 @@ void Engine::Run()
 		}
 
 		// Check if there is a new map to load
-		if (!LevelInfo->NextURL().empty())
+		if (!LevelInfo->NextURL.empty())
 		{
-			LevelInfo->NextSwitchCountdown() -= levelElapsed;
-			if (LevelInfo->NextSwitchCountdown() <= 0.0f)
+			LevelInfo->NextSwitchCountdown -= levelElapsed;
+			if (LevelInfo->NextSwitchCountdown <= 0.0f)
 			{
 				// LoginPlayer only transfers travel actors when ClientTravelInfo.TravelType is
 				// TRAVEL_Relative, and TravelType is otherwise assigned only in ClientTravel. These
@@ -265,7 +265,7 @@ void Engine::Run()
 				// default) - which silently discarded the inventory the bNextItems branch exists
 				// specifically to carry. State the intent explicitly on each branch instead of
 				// depending on leftover state.
-				if (UnrealURL(LevelInfo->NextURL()).HasOption("restart"))
+				if (UnrealURL(LevelInfo->NextURL).HasOption("restart"))
 				{
 					// Passes the level's own TravelInfo back in, so it means to preserve it.
 					ClientTravelInfo.TravelType = ETravelType::TRAVEL_Relative;
@@ -275,14 +275,14 @@ void Engine::Run()
 				else if (LevelInfo->bNextItems())
 				{
 					ClientTravelInfo.TravelType = ETravelType::TRAVEL_Relative;
-					LoadMap(UnrealURL(LevelInfo->URL, LevelInfo->NextURL()), CreateTravelInfo(true));
+					LoadMap(UnrealURL(LevelInfo->URL, LevelInfo->NextURL), CreateTravelInfo(true));
 					LoginPlayer();
 				}
 				else
 				{
 					// Deliberately carries nothing - it passes no travel info at all.
 					ClientTravelInfo.TravelType = ETravelType::TRAVEL_Absolute;
-					LoadMap(UnrealURL(LevelInfo->URL, LevelInfo->NextURL()), {});
+					LoadMap(UnrealURL(LevelInfo->URL, LevelInfo->NextURL), {});
 					LoginPlayer();
 				}
 			}
@@ -706,14 +706,14 @@ void Engine::LoadMap(const UnrealURL& url, const std::map<std::string, std::stri
 
 	GetLevelInfoObject();
 
-	LevelInfo->ComputerName() = "MyComputer";
-	LevelInfo->HubStackLevel() = 0; // To do: handle level hubs
-	LevelInfo->EngineVersion() = LaunchInfo.gameVersionString + " SE";
+	LevelInfo->ComputerName = "MyComputer";
+	LevelInfo->HubStackLevel = 0; // To do: handle level hubs
+	LevelInfo->EngineVersion = LaunchInfo.gameVersionString + " SE";
 	if (LaunchInfo.ue1Version > 219)
-		LevelInfo->MinNetVersion() = LaunchInfo.gameVersionString + " SE";
+		LevelInfo->MinNetVersion = LaunchInfo.gameVersionString + " SE";
 	LevelInfo->bHighDetailMode() = true;
-	LevelInfo->NetMode() = 0; // NM_StandAlone
-	LevelInfo->DefaultTexture() = engine->DefaultTexture;
+	LevelInfo->NetMode = 0; // NM_StandAlone
+	LevelInfo->DefaultTexture = engine->DefaultTexture;
 
 	LevelInfo->URL = url;
 
@@ -736,7 +736,7 @@ void Engine::LoadMap(const UnrealURL& url, const std::map<std::string, std::stri
 	// Find the game info class
 	UClass* gameInfoClass = packages->FindClass(LevelInfo->URL.GetOption("game"));
 	if (!gameInfoClass)
-		gameInfoClass = LevelInfo->DefaultGameType();
+		gameInfoClass = LevelInfo->DefaultGameType;
 	if (!gameInfoClass)
 		gameInfoClass = packages->FindClass(packages->GetIniValue("system", "Engine.Engine", "DefaultGame"));
 	if (!gameInfoClass)
@@ -755,11 +755,11 @@ void Engine::LoadMap(const UnrealURL& url, const std::map<std::string, std::stri
 	GameInfo->Index = (int)Level->Actors.size();
 	Level->Actors.push_back(GameInfo);
 
-	LevelInfo->Game() = GameInfo;
+	LevelInfo->Game = GameInfo;
 
 	if (!LevelInfo->bBegunPlay())
 	{
-		LevelInfo->TimeSeconds() = 0.0f;
+		LevelInfo->TimeSeconds = 0.0f;
 		LevelInfo->bBegunPlay() = true;
 
 		std::string options = url.GetOptions();
@@ -789,8 +789,8 @@ void Engine::LoadMap(const UnrealURL& url, const std::map<std::string, std::stri
 		LevelInfo->bStartup() = false;
 	}
 
-	if (LevelInfo->Game())
-		CallEvent(LevelInfo->Game(), "DetailChange", {});
+	if (LevelInfo->Game)
+		CallEvent(LevelInfo->Game, "DetailChange", {});
 }
 
 void Engine::LoadFromSaveFile(const UnrealURL& url)
@@ -821,14 +821,14 @@ void Engine::LoadFromSaveFile(const UnrealURL& url)
 
 	// Same as LoadMap: these are session/engine identity, not save data, and must be
 	// re-established on every load regardless of what the package/save file contains.
-	LevelInfo->ComputerName() = "MyComputer";
-	LevelInfo->HubStackLevel() = 0; // To do: handle level hubs
-	LevelInfo->EngineVersion() = LaunchInfo.gameVersionString + " SE";
+	LevelInfo->ComputerName = "MyComputer";
+	LevelInfo->HubStackLevel = 0; // To do: handle level hubs
+	LevelInfo->EngineVersion = LaunchInfo.gameVersionString + " SE";
 	if (LaunchInfo.ue1Version > 219)
-		LevelInfo->MinNetVersion() = LaunchInfo.gameVersionString + " SE";
+		LevelInfo->MinNetVersion = LaunchInfo.gameVersionString + " SE";
 	LevelInfo->bHighDetailMode() = true;
-	LevelInfo->NetMode() = 0; // NM_StandAlone
-	LevelInfo->DefaultTexture() = engine->DefaultTexture;
+	LevelInfo->NetMode = 0; // NM_StandAlone
+	LevelInfo->DefaultTexture = engine->DefaultTexture;
 
 	// LevelInfo->URL is not serialized, so it is
 	// never restored by loading the save package and must be rebuilt
@@ -844,7 +844,7 @@ void Engine::LoadFromSaveFile(const UnrealURL& url)
 	// engine->GameInfo is otherwise only assigned in LoadMap, so without this it keeps
 	// pointing at the previous, now-unloaded level's GameInfo. LevelInfo->Game() is a normal
 	// script property, so it round-trips through the save correctly; just re-point at it.
-	GameInfo = UObject::Cast<UGameInfo>(LevelInfo->Game());
+	GameInfo = UObject::Cast<UGameInfo>(LevelInfo->Game);
 	if (!GameInfo)
 		Exception::Throw("Save file has no GameInfo actor for " + LevelPackage->GetPackageName().ToString() + "!");
 }
@@ -969,7 +969,7 @@ void Engine::LoginPlayer()
 	UClass* pawnClass = packages->FindClass(playerPawnClass);
 
 	// Perform PreLogin check (used for early rejection in network games)
-	CallEvent(LevelInfo->Game(), EventName::PreLogin, {
+	CallEvent(LevelInfo->Game, EventName::PreLogin, {
 		ExpressionValue::StringValue(options),
 		ExpressionValue::Variable(&error, stringProp),
 		ExpressionValue::Variable(&failcode, stringProp),
@@ -979,7 +979,7 @@ void Engine::LoginPlayer()
 
 	// Create viewport pawn
 	size_t numActors = Level->Actors.size();
-	UPlayerPawn* pawn = UObject::Cast<UPlayerPawn>(CallEvent(LevelInfo->Game(), EventName::Login, {
+	UPlayerPawn* pawn = UObject::Cast<UPlayerPawn>(CallEvent(LevelInfo->Game, EventName::Login, {
 		ExpressionValue::StringValue(portal),
 		ExpressionValue::StringValue(options),
 		ExpressionValue::Variable(&error, stringProp),
@@ -1036,13 +1036,13 @@ void Engine::LoginPlayer()
 	for (UObject* object : acceptedObjects)
 		CallEvent(object, EventName::TravelPreAccept);
 
-	CallEvent(LevelInfo->Game(), EventName::AcceptInventory, { ExpressionValue::ObjectValue(pawn) });
+	CallEvent(LevelInfo->Game, EventName::AcceptInventory, { ExpressionValue::ObjectValue(pawn) });
 
 	for (UObject* object : acceptedObjects)
 		CallEvent(object, EventName::TravelPostAccept);
 
 	CallEvent(pawn, EventName::TravelPostAccept);
-	CallEvent(LevelInfo->Game(), EventName::PostLogin, { ExpressionValue::ObjectValue(pawn) });
+	CallEvent(LevelInfo->Game, EventName::PostLogin, { ExpressionValue::ObjectValue(pawn) });
 
 	render->OnMapLoaded();
 }
@@ -1261,7 +1261,7 @@ std::string Engine::ConsoleCommand(UObject* context, const std::string& commandl
 
 			if (StrTools::equals_ignore_case(mapname, url.Map))
 			{
-				LevelInfo->NextURL() = url.ToString();
+				LevelInfo->NextURL = url.ToString();
 				return {};
 			}
 		}

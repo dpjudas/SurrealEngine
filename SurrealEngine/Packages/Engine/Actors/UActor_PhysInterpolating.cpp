@@ -42,7 +42,7 @@ void UActor::TickInterpolating(float elapsed)
 		}
 
 		if (engine->LaunchInfo.ue1Version > 219)
-			Level->TimeDilation() = mix(target->GameSpeedModifier(), next->GameSpeedModifier(), physAlpha);
+			Level->TimeDilation = mix(target->GameSpeedModifier(), next->GameSpeedModifier(), physAlpha);
 
 		float rateModifier = mix(target->RateModifier(), next->RateModifier(), physAlpha);
 		float physRate = PhysRate * rateModifier;

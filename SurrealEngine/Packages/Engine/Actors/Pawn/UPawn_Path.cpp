@@ -171,7 +171,7 @@ std::pair<Array<UNavigationPoint*>, int32_t> UPawn::FindPathToEndPoint(UNavigati
 
 void UPawn::ClearPaths()
 {
-	for (UNavigationPoint* cur = Level->NavigationPointList(); cur; cur = cur->nextNavigationPoint())
+	for (UNavigationPoint* cur = Level->NavigationPointList; cur; cur = cur->nextNavigationPoint())
 	{
 		cur->bEndPoint() = false;
 		if (!engine->LaunchInfo.IsKlingonHonorGuard())
@@ -191,7 +191,7 @@ UObject* UPawn::FindRandomDest()
 	vec3 eyePos = Location;
 	eyePos.z += BaseEyeHeight;
 	std::vector<UNavigationPoint*> reachablePoints;
-	for (UNavigationPoint* navPoint = Level->NavigationPointList(); navPoint && reachablePoints.size() < maxActorReachableCalls; navPoint = navPoint->nextNavigationPoint())
+	for (UNavigationPoint* navPoint = Level->NavigationPointList; navPoint && reachablePoints.size() < maxActorReachableCalls; navPoint = navPoint->nextNavigationPoint())
 	{
 		if (navPoint->bPlayerOnly() && !bIsPlayer())
 			continue; // Skip nav nodes only for the player if we aren't one
@@ -256,7 +256,7 @@ bool UPawn::MarkReachableNavEndPoints()
 {
 	int maxActorReachableCalls = 8; // upper bound for how expensive this can get
 	int endPointsFound = 0;
-	for (UNavigationPoint* navPoint = Level->NavigationPointList(); navPoint; navPoint = navPoint->nextNavigationPoint())
+	for (UNavigationPoint* navPoint = Level->NavigationPointList; navPoint; navPoint = navPoint->nextNavigationPoint())
 	{
 		navPoint->bEndPoint() = false;
 
@@ -305,7 +305,7 @@ UNavigationPoint* UPawn::FindClosestNavPoint(vec3 location)
 {
 	// Order nav points by distance
 	std::vector<std::pair<UNavigationPoint*, float>> navPoints;
-	for (UNavigationPoint* navPoint = Level->NavigationPointList(); navPoint; navPoint = navPoint->nextNavigationPoint())
+	for (UNavigationPoint* navPoint = Level->NavigationPointList; navPoint; navPoint = navPoint->nextNavigationPoint())
 	{
 		if (navPoint->bPlayerOnly() && !bIsPlayer())
 			continue; // Skip nav nodes only for the player if we aren't one
@@ -347,7 +347,7 @@ UObject* UPawn::FindBestInventoryPath(bool predictRespawns, float& outBestWeight
 	UInventorySpot* bestSpot = nullptr;
 	Array<UNavigationPoint*> bestPath;
 
-	for (UNavigationPoint* navPoint = Level->NavigationPointList(); navPoint; navPoint = navPoint->nextNavigationPoint())
+	for (UNavigationPoint* navPoint = Level->NavigationPointList; navPoint; navPoint = navPoint->nextNavigationPoint())
 	{
 		auto invSpot = UObject::TryCast<UInventorySpot>(navPoint);
 		if (!invSpot)

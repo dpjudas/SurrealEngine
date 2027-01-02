@@ -271,7 +271,7 @@ void LightEffect::SlowWaveEffect(LightEffectArgs* args)
 	const vec3* locations = args->locations;
 	const float* shadowmap = args->shadowmap;
 	float* result = args->result;
-	float timeOffset = args->light->Level->TimeSeconds() * 2.0f;
+	float timeOffset = args->light->Level->TimeSeconds * 2.0f;
 	for (int i = 0; i < size; i++)
 	{
 		vec3 L = lightLocation - locations[i];
@@ -306,7 +306,7 @@ void LightEffect::FastWaveEffect(LightEffectArgs* args)
 	const vec3* locations = args->locations;
 	const float* shadowmap = args->shadowmap;
 	float* result = args->result;
-	float timeOffset = args->light->Level->TimeSeconds() * 4.0f;
+	float timeOffset = args->light->Level->TimeSeconds * 4.0f;
 	for (int i = 0; i < size; i++)
 	{
 		vec3 L = lightLocation - locations[i];
@@ -420,7 +420,7 @@ void LightEffect::SearchlightEffect(LightEffectArgs* args)
 	constexpr float periodSpeed = 40.0f;
 	float turns = args->light->LightPhase * phaseScale;
 	if (args->light->LightPeriod != 0)
-		turns += args->light->Level->TimeSeconds() * periodSpeed / args->light->LightPeriod;
+		turns += args->light->Level->TimeSeconds * periodSpeed / args->light->LightPeriod;
 	float spotAngle = turns * (2.0f * 3.14159265359f);
 	float lightCone = 0.5f;
 
