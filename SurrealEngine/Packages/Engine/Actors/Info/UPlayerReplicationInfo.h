@@ -11,23 +11,23 @@ class UPlayerReplicationInfo : public UReplicationInfo
 public:
 	using UReplicationInfo::UReplicationInfo;
 
-	float& Deaths() { return Value<float>(PropOffsets_PlayerReplicationInfo.Deaths); }
-	UDecoration*& HasFlag() { return Value<UDecoration*>(PropOffsets_PlayerReplicationInfo.HasFlag); }
-	std::string& OldName() { return Value<std::string>(PropOffsets_PlayerReplicationInfo.OldName); }
-	uint8_t& PacketLoss() { return Value<uint8_t>(PropOffsets_PlayerReplicationInfo.PacketLoss); }
-	int& Ping() { return Value<int>(PropOffsets_PlayerReplicationInfo.Ping); }
-	int& PlayerID() { return Value<int>(PropOffsets_PlayerReplicationInfo.PlayerID); }
-	Ulocationid*& PlayerLocation() { return Value<Ulocationid*>(PropOffsets_PlayerReplicationInfo.PlayerLocation); }
-	std::string& PlayerName() { return Value<std::string>(PropOffsets_PlayerReplicationInfo.PlayerName); }
-	UZoneInfo*& PlayerZone() { return Value<UZoneInfo*>(PropOffsets_PlayerReplicationInfo.PlayerZone); }
-	float& Score() { return Value<float>(PropOffsets_PlayerReplicationInfo.Score); }
-	int& StartTime() { return Value<int>(PropOffsets_PlayerReplicationInfo.StartTime); }
-	UTexture*& TalkTexture() { return Value<UTexture*>(PropOffsets_PlayerReplicationInfo.TalkTexture); }
-	uint8_t& Team() { return Value<uint8_t>(PropOffsets_PlayerReplicationInfo.Team); }
-	int& TeamID() { return Value<int>(PropOffsets_PlayerReplicationInfo.TeamID); }
-	std::string& TeamName() { return Value<std::string>(PropOffsets_PlayerReplicationInfo.TeamName); }
-	int& TimeAcc() { return Value<int>(PropOffsets_PlayerReplicationInfo.TimeAcc); }
-	UClass*& VoiceType() { return Value<UClass*>(PropOffsets_PlayerReplicationInfo.VoiceType); }
+	float Deaths = 0.0f;
+	UDecoration* HasFlag = nullptr;
+	std::string OldName;
+	uint8_t PacketLoss = 0;
+	int Ping = 0;
+	int PlayerID = 0;
+	Ulocationid* PlayerLocation = nullptr;
+	std::string PlayerName;
+	UZoneInfo* PlayerZone = nullptr;
+	float Score = 0.0f;
+	int StartTime = 0;
+	UTexture* TalkTexture = nullptr;
+	uint8_t Team = 0;
+	int TeamID = 0;
+	std::string TeamName;
+	int TimeAcc = 0;
+	UClass* VoiceType = nullptr;
 	BitfieldBool bAdmin() { return BoolValue(PropOffsets_PlayerReplicationInfo.bAdmin); }
 	BitfieldBool bFeigningDeath() { return BoolValue(PropOffsets_PlayerReplicationInfo.bFeigningDeath); }
 	BitfieldBool bIsABot() { return BoolValue(PropOffsets_PlayerReplicationInfo.bIsABot); }

@@ -15,7 +15,7 @@ void UPawn::InitActorZone()
 	HeadRegion = FindRegion({ 0.0f, 0.0f, EyeHeight });
 
 	if (engine->LaunchInfo.ue1Version > 219 && PlayerReplicationInfo)
-		PlayerReplicationInfo->PlayerZone() = Region.Zone;
+		PlayerReplicationInfo->PlayerZone = Region.Zone;
 }
 
 void UPawn::UpdateActorZone()
@@ -55,5 +55,5 @@ void UPawn::UpdateActorZone()
 	HeadRegion = newheadregion;
 
 	if (engine->LaunchInfo.ue1Version > 219 && PlayerReplicationInfo)
-		PlayerReplicationInfo->PlayerZone() = Region.Zone;
+		PlayerReplicationInfo->PlayerZone = Region.Zone;
 }

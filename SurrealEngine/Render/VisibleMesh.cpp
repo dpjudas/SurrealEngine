@@ -37,7 +37,7 @@ bool VisibleMesh::DrawMesh(VisibleFrame* frame, UActor* actor, bool wireframe, b
 	{
 		ULodMesh* pawnLodMesh = UObject::TryCast<ULodMesh>(mesh);
 		UWeapon* weapon = pawn ? pawn->Weapon : nullptr;
-		UMesh* weaponMesh = weapon ? weapon->ThirdPersonMesh() : nullptr;
+		UMesh* weaponMesh = weapon ? weapon->ThirdPersonMesh : nullptr;
 		if (weaponMesh && pawnLodMesh && attachmentTris.size() >= 3)
 		{
 			// Find attachment triangle location in the world:
@@ -53,9 +53,9 @@ bool VisibleMesh::DrawMesh(VisibleFrame* frame, UActor* actor, bool wireframe, b
 			attachment.Origin = -(v0 + v2) * 0.5f;
 
 			// Place the weapon in this coordinate space:
-			mat4 weaponMeshToWorld = attachment.ToMatrix() * mat4::scale(weapon->ThirdPersonScale()) * weaponMesh->meshToObject;
+			mat4 weaponMeshToWorld = attachment.ToMatrix() * mat4::scale(weapon->ThirdPersonScale) * weaponMesh->meshToObject;
 			mat3 weaponNormalToWorld = mat3::transpose(mat3(weaponMeshToWorld));
-			needsTranslucentPass = DrawMeshAtLocation(frame, weapon, actor, weaponMesh, weaponMeshToWorld, weaponNormalToWorld, weapon->ThirdPersonScale(), translucentPass) || needsTranslucentPass;
+			needsTranslucentPass = DrawMeshAtLocation(frame, weapon, actor, weaponMesh, weaponMeshToWorld, weaponNormalToWorld, weapon->ThirdPersonScale, translucentPass) || needsTranslucentPass;
 		}
 	}
 
@@ -267,13 +267,13 @@ void VisibleMesh::SetupTextures(UActor* actor, UMesh* mesh, bool isLodMesh)
 	{
 		engine->render->Mesh.envmap = actor->Texture;
 	}
-	else if (actor->Region.Zone && actor->Region.Zone->EnvironmentMap())
+	else if (actor->Region.Zone && actor->Region.Zone->EnvironmentMap)
 	{
-		engine->render->Mesh.envmap = actor->Region.Zone->EnvironmentMap();
+		engine->render->Mesh.envmap = actor->Region.Zone->EnvironmentMap;
 	}
-	else if (actor->Level->EnvironmentMap())
+	else if (actor->Level->EnvironmentMap)
 	{
-		engine->render->Mesh.envmap = actor->Level->EnvironmentMap();
+		engine->render->Mesh.envmap = actor->Level->EnvironmentMap;
 	}
 }
 

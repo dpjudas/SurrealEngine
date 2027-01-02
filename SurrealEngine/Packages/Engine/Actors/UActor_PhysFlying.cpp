@@ -23,10 +23,10 @@ void UActor::TickFlying(float elapsed)
 	UPlayerPawn* player = UObject::TryCast<UPlayerPawn>(this);
 
 	float maxSpeed = player ? player->AirSpeed : pawn->AirSpeed * pawn->DesiredSpeed;
-	ApplyMovementAcceleration(elapsed, pawn->AccelRate, zone->ZoneFluidFriction(), maxSpeed);
+	ApplyMovementAcceleration(elapsed, pawn->AccelRate, zone->ZoneFluidFriction, maxSpeed);
 
 	float timeLeft = elapsed;
-	vec3 vel = Velocity + zone->ZoneVelocity() * elapsed * 25.0f;
+	vec3 vel = Velocity + zone->ZoneVelocity * elapsed * 25.0f;
 	if (length(vel))
 	{
 		for (int iteration = 0; timeLeft > 0.0f && iteration < 5; iteration++)

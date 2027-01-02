@@ -902,7 +902,7 @@ void NActor::ParabolicTrace(UObject* Self, vec3& finalLocation, std::optional<ve
 	while(!bHit && timeElapsed < *maxTime)  
 	{  
 		pos += velocity * *granularity;  
-		velocity.z -= SelfActor->Region.Zone->ZoneGravity().z * *granularity;  
+		velocity.z -= SelfActor->Region.Zone->ZoneGravity.z * *granularity;  
 		  
 		if (SelfActor->Trace(hitLocation, hitNormal, pos, *startLocation, *bCheckActors, Cylinder ? *Cylinder : vec3(0, 0, 0)))  
 		{  

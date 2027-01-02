@@ -12,47 +12,47 @@ class UZoneInfo : public UInfo
 public:
 	using UInfo::UInfo;
 
-	uint8_t& AmbientBrightness() { return Value<uint8_t>(PropOffsets_ZoneInfo.AmbientBrightness); }
-	uint8_t& AmbientHue() { return Value<uint8_t>(PropOffsets_ZoneInfo.AmbientHue); }
-	uint8_t& AmbientSaturation() { return Value<uint8_t>(PropOffsets_ZoneInfo.AmbientSaturation); }
-	int& CutoffHz() { return Value<int>(PropOffsets_ZoneInfo.CutoffHz); }
-	int& DamagePerSec() { return Value<int>(PropOffsets_ZoneInfo.DamagePerSec); }
-	std::string& DamageString() { return Value<std::string>(PropOffsets_ZoneInfo.DamageString); }
-	NameString& DamageType() { return Value<NameString>(PropOffsets_ZoneInfo.DamageType); }
-	FixedArrayView<uint8_t, 6> Delay() { return FixedArray<uint8_t, 6>(PropOffsets_ZoneInfo.Delay); }
-	UClass*& EntryActor() { return Value<UClass*>(PropOffsets_ZoneInfo.EntryActor); }
-	USound*& EntrySound() { return Value<USound*>(PropOffsets_ZoneInfo.EntrySound); }
-	UTexture*& EnvironmentMap() { return Value<UTexture*>(PropOffsets_ZoneInfo.EnvironmentMap); }
-	UClass*& ExitActor() { return Value<UClass*>(PropOffsets_ZoneInfo.ExitActor); }
-	USound*& ExitSound() { return Value<USound*>(PropOffsets_ZoneInfo.ExitSound); }
-	Color& FogColor() { return Value<Color>(PropOffsets_ZoneInfo.FogColor); }
-	float& FogDistance() { return Value<float>(PropOffsets_ZoneInfo.FogDistance); }
-	FixedArrayView<uint8_t, 6> Gain() { return FixedArray<uint8_t, 6>(PropOffsets_ZoneInfo.Gain); }
-	FixedArrayView<UTexture*, 12> LensFlare() { return FixedArray<UTexture*, 12>(PropOffsets_ZoneInfo.LensFlare); }
-	FixedArrayView<float, 12> LensFlareOffset() { return FixedArray<float, 12>(PropOffsets_ZoneInfo.LensFlareOffset); }
-	FixedArrayView<float, 12> LensFlareScale() { return FixedArray<float, 12>(PropOffsets_ZoneInfo.LensFlareScale); }
-	uint8_t& MasterGain() { return Value<uint8_t>(PropOffsets_ZoneInfo.MasterGain); }
-	int& MaxCarcasses() { return Value<int>(PropOffsets_ZoneInfo.MaxCarcasses); }
-	uint8_t& MaxLightCount() { return Value<uint8_t>(PropOffsets_ZoneInfo.MaxLightCount); }
-	int& MaxLightingPolyCount() { return Value<int>(PropOffsets_ZoneInfo.MaxLightingPolyCount); }
-	uint8_t& MinLightCount() { return Value<uint8_t>(PropOffsets_ZoneInfo.MinLightCount); }
-	int& MinLightingPolyCount() { return Value<int>(PropOffsets_ZoneInfo.MinLightingPolyCount); }
-	int& NumCarcasses() { return Value<int>(PropOffsets_ZoneInfo.NumCarcasses); }
-	USkyZoneInfo*& SkyZone() { return Value<USkyZoneInfo*>(PropOffsets_ZoneInfo.SkyZone); }
-	float& SpeedOfSound() { return Value<float>(PropOffsets_ZoneInfo.SpeedOfSound); }
-	float& TexUPanSpeed() { return Value<float>(PropOffsets_ZoneInfo.TexUPanSpeed); }
-	float& TexVPanSpeed() { return Value<float>(PropOffsets_ZoneInfo.TexVPanSpeed); }
-	vec3& ViewFlash() { return Value<vec3>(PropOffsets_ZoneInfo.ViewFlash); }
-	vec3& ViewFog() { return Value<vec3>(PropOffsets_ZoneInfo.ViewFog); }
-	float& ZoneFluidFriction() { return Value<float>(PropOffsets_ZoneInfo.ZoneFluidFriction); }
-	vec3& ZoneGravity() { return Value<vec3>(PropOffsets_ZoneInfo.ZoneGravity); }
-	float& ZoneGroundFriction() { return Value<float>(PropOffsets_ZoneInfo.ZoneGroundFriction); }
-	std::string& ZoneName() { return Value<std::string>(PropOffsets_ZoneInfo.ZoneName); }
-	int& ZonePlayerCount() { return Value<int>(PropOffsets_ZoneInfo.ZonePlayerCount); }
-	NameString& ZonePlayerEvent() { return Value<NameString>(PropOffsets_ZoneInfo.ZonePlayerEvent); }
-	NameString& ZoneTag() { return Value<NameString>(PropOffsets_ZoneInfo.ZoneTag); }
-	float& ZoneTerminalVelocity() { return Value<float>(PropOffsets_ZoneInfo.ZoneTerminalVelocity); }
-	vec3& ZoneVelocity() { return Value<vec3>(PropOffsets_ZoneInfo.ZoneVelocity); }
+	uint8_t AmbientBrightness = 0;
+	uint8_t AmbientHue = 0;
+	uint8_t AmbientSaturation = 0;
+	int CutoffHz = 0;
+	int DamagePerSec = 0;
+	std::string DamageString;
+	NameString DamageType;
+	std::array<uint8_t, 6> Delay = {};
+	UClass* EntryActor = nullptr;
+	USound* EntrySound = nullptr;
+	UTexture* EnvironmentMap = nullptr;
+	UClass* ExitActor = nullptr;
+	USound* ExitSound = nullptr;
+	Color FogColor = {};
+	float FogDistance = 0.0f;
+	std::array<uint8_t, 6> Gain = {};
+	std::array<UTexture*, 12> LensFlare = {};
+	std::array<float, 12> LensFlareOffset = {};
+	std::array<float, 12> LensFlareScale = {};
+	uint8_t MasterGain = 0;
+	int MaxCarcasses = 0;
+	uint8_t MaxLightCount = 0;
+	int MaxLightingPolyCount = 0;
+	uint8_t MinLightCount = 0;
+	int MinLightingPolyCount = 0;
+	int NumCarcasses = 0;
+	USkyZoneInfo* SkyZone = nullptr;
+	float SpeedOfSound = 0.0f;
+	float TexUPanSpeed = 0.0f;
+	float TexVPanSpeed = 0.0f;
+	vec3 ViewFlash = vec3(0.0f);
+	vec3 ViewFog = vec3(0.0f);
+	float ZoneFluidFriction = 0.0f;
+	vec3 ZoneGravity = vec3(0.0f);
+	float ZoneGroundFriction = 0.0f;
+	std::string ZoneName;
+	int ZonePlayerCount = 0;
+	NameString ZonePlayerEvent;
+	NameString ZoneTag;
+	float ZoneTerminalVelocity = 0.0f;
+	vec3 ZoneVelocity = vec3(0.0f);
 	BitfieldBool bBounceVelocity() { return BoolValue(PropOffsets_ZoneInfo.bBounceVelocity); }
 	BitfieldBool bDestructive() { return BoolValue(PropOffsets_ZoneInfo.bDestructive); }
 	BitfieldBool bFogZone() { return BoolValue(PropOffsets_ZoneInfo.bFogZone); }
@@ -65,23 +65,24 @@ public:
 	BitfieldBool bRaytraceReverb() { return BoolValue(PropOffsets_ZoneInfo.bRaytraceReverb); }
 	BitfieldBool bReverbZone() { return BoolValue(PropOffsets_ZoneInfo.bReverbZone); }
 	BitfieldBool bWaterZone() { return BoolValue(PropOffsets_ZoneInfo.bWaterZone); }
-	Ulocationid*& locationid() { return Value<Ulocationid*>(PropOffsets_ZoneInfo.locationid); }
+	Ulocationid* locationid = nullptr;
+
 	// 227 additions
-	NameString& SkyZoneInfoTag() { return Value<NameString>(PropOffsets_ZoneInfo.SkyZoneInfoTag); }
-	NameString& SkyZoneInfoLevelID() { return Value<NameString>(PropOffsets_ZoneInfo.SkyZoneInfoLevelID); }
-	float& MinWalkableZ() { return Value<float>(PropOffsets_ZoneInfo.MinWalkableZ); }
+	NameString SkyZoneInfoTag;
+	NameString SkyZoneInfoLevelID;
+	float MinWalkableZ = 0.0f;
 	BitfieldBool bDistanceFog() { return BoolValue(PropOffsets_ZoneInfo.bDistanceFog); }
 	BitfieldBool bDistanceFogClips() { return BoolValue(PropOffsets_ZoneInfo.bDistanceFogClips); }
 	BitfieldBool bRepZoneProperties() { return BoolValue(PropOffsets_ZoneInfo.bRepZoneProperties); }
 	BitfieldBool bZoneBasedFog() { return BoolValue(PropOffsets_ZoneInfo.bZoneBasedFog); }
-	float& DirtyShadowLevel() { return Value<float>(PropOffsets_ZoneInfo.DirtyShadowLevel); }
-	EAmbients EFXAmbients() { return static_cast<EAmbients>(Value<uint8_t>(PropOffsets_ZoneInfo.EFXAmbients)); }
-	vec3& EnvironmentColor() { return Value<vec3>(PropOffsets_ZoneInfo.EnvironmentColor); }
-	float& EnvironmentUScale() { return Value<float>(PropOffsets_ZoneInfo.EnvironmentUScale); }
-	float& EnvironmentVScale() { return Value<float>(PropOffsets_ZoneInfo.EnvironmentVScale); }
-	float& FadeTime() { return Value<float>(PropOffsets_ZoneInfo.FadeTime); }
-	float& FogDistanceStart() { return Value<float>(PropOffsets_ZoneInfo.FogDistanceStart); }
-	FixedArrayView<uint8_t, 4> LightMapDetailLevels() { return FixedArray<uint8_t, 4>(PropOffsets_ZoneInfo.LightMapDetailLevels); }
-	float& ZoneTimeDilation() { return Value<float>(PropOffsets_ZoneInfo.ZoneTimeDilation); }
-	// VisibilityNotify& VisNotify() { return Value<VisibilityNotify>(PropOffsets_ZoneInfo.VisNotify); }
+	float DirtyShadowLevel = 0.0f;
+	EAmbients EFXAmbients = {};
+	vec3 EnvironmentColor = vec3(0.0f);
+	float EnvironmentUScale = 0.0f;
+	float EnvironmentVScale = 0.0f;
+	float FadeTime = 0.0f;
+	float FogDistanceStart = 0.0f;
+	std::array<uint8_t, 4> LightMapDetailLevels = {};
+	float ZoneTimeDilation = 0.0f;
+	// VisibilityNotify VisNotify;
 };

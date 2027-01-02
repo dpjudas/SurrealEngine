@@ -40,7 +40,7 @@ void LightmapBuilder::SetAmbientLight(UZoneInfo* zoneActor)
 {
 	// Initialize lightmap with the ambient color
 
-	vec3 ambientColor = hsbtorgb(zoneActor->AmbientHue(), zoneActor->AmbientSaturation(), zoneActor->AmbientBrightness()); // To do: is this the correct scale?
+	vec3 ambientColor = hsbtorgb(zoneActor->AmbientHue, zoneActor->AmbientSaturation, zoneActor->AmbientBrightness); // To do: is this the correct scale?
 	// To do: is there more ambient light than just from the zone?
 
 	for (vec3& c : lightcolors)

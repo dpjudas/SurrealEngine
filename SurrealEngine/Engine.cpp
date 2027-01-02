@@ -172,7 +172,7 @@ void Engine::Run()
 
 		// Tick everything
 		if (LaunchInfo.IsUnreal1_227() && viewport->Actor())
-			currentZoneTimeDilation = viewport->Actor()->PlayerReplicationInfo->PlayerZone()->ZoneTimeDilation();
+			currentZoneTimeDilation = viewport->Actor()->PlayerReplicationInfo->PlayerZone->ZoneTimeDilation;
 
 		float realTimeElapsed = CalcTimeElapsed();
 		float entryLevelElapsed = EntryLevel ? realTimeElapsed * clamp(EntryLevelInfo->TimeDilation * currentZoneTimeDilation, 0.0025f, 25.0f) : 0.0f;
@@ -623,7 +623,7 @@ void Engine::ClientTravel(const std::string& newURL, ETravelType travelType, boo
 		// Add difficulty if it isn't there
 		if (ClientTravelInfo.URL.GetOption("Difficulty").empty())
 		{
-			ClientTravelInfo.URL.AddOrReplaceOption("Difficulty=" + std::to_string(GameInfo->Difficulty()));
+			ClientTravelInfo.URL.AddOrReplaceOption("Difficulty=" + std::to_string(GameInfo->Difficulty));
 		}
 	}
 
@@ -945,7 +945,7 @@ std::map<std::string, std::string> Engine::CreateTravelInfo(bool transferItems)
 		UPlayerPawn* pawn = UObject::TryCast<UPlayerPawn>(actor);
 		if (pawn && pawn->Player)
 		{
-			std::string playerName = engine->LaunchInfo.ue1Version > 219 ? pawn->PlayerReplicationInfo->PlayerName() : std::string("Player"); // To do: how to get the travel player name?
+			std::string playerName = engine->LaunchInfo.ue1Version > 219 ? pawn->PlayerReplicationInfo->PlayerName : std::string("Player"); // To do: how to get the travel player name?
 			travelInfo[playerName] = ActorTravelInfo::Create(pawn, transferItems);
 		}
 	}
@@ -1250,7 +1250,7 @@ std::string Engine::ConsoleCommand(UObject* context, const std::string& commandl
 
 		// If there still isn't, refer to GameInfo for difficulty
 		if (difficulty.empty())
-			difficulty = std::to_string(GameInfo->Difficulty());
+			difficulty = std::to_string(GameInfo->Difficulty);
 
 		if (!difficulty.empty())
 			url.AddOrReplaceOption("difficulty=" + difficulty);

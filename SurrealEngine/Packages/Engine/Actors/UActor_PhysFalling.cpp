@@ -42,7 +42,7 @@ void UActor::TickFalling(float elapsed)
 	}
 	else if (pawn && pawn->FootRegion.Zone->bWaterZone() && velocity.z < 0.0f)
 	{
-		fluidFriction = pawn->FootRegion.Zone->ZoneFluidFriction();
+		fluidFriction = pawn->FootRegion.Zone->ZoneFluidFriction;
 	}
 
 	OldLocation = Location;
@@ -50,7 +50,7 @@ void UActor::TickFalling(float elapsed)
 
 	float fluidFactor = 1.0f - fluidFriction * elapsed;
 	vec3 accelVector = acceleration * 1.5f;
-	vec3 gravityVector = gravityScale * zone->ZoneGravity();
+	vec3 gravityVector = gravityScale * zone->ZoneGravity;
 
 	vec3 oldVelocity = velocity;
 	vec3 newVelocity = oldVelocity * fluidFactor + (accelVector + gravityVector) * 0.5f * elapsed;
@@ -72,14 +72,14 @@ void UActor::TickFalling(float elapsed)
 		if (ShouldAbortMovementTick(PHYS_Falling))
 			break;
 
-		float zoneTerminalVelocity = zone->ZoneTerminalVelocity();
+		float zoneTerminalVelocity = zone->ZoneTerminalVelocity;
 		if (dot(velocity, velocity) > zoneTerminalVelocity * zoneTerminalVelocity)
 		{
 			velocity = normalize(velocity) * zoneTerminalVelocity;
 			newVelocity = velocity;
 		}
 
-		vec3 moveDelta = (newVelocity + zone->ZoneVelocity() * elapsed * 25.0f) * timeLeft;
+		vec3 moveDelta = (newVelocity + zone->ZoneVelocity * elapsed * 25.0f) * timeLeft;
 		vec3 dirNormal = normalize(newVelocity);
 
 		CollisionHit hit = TryMove(moveDelta);

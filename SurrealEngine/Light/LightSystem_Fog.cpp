@@ -52,7 +52,7 @@ TextureInfo LightSystem::GetFogmap(UModel* model, int lightmapIndex, const Coord
 	if (!zoneActor || !zoneActor->bFogZone() || lightmapIndex < 0)
 		return {};
 
-	uint32_t ambientID = (((uint32_t)zoneActor->AmbientHue()) << 16) | (((uint32_t)zoneActor->AmbientSaturation()) << 8) | (uint32_t)zoneActor->AmbientBrightness();
+	uint32_t ambientID = (((uint32_t)zoneActor->AmbientHue) << 16) | (((uint32_t)zoneActor->AmbientSaturation) << 8) | (uint32_t)zoneActor->AmbientBrightness;
 	uint64_t cacheID = (((uint64_t)model->LightMap[lightmapIndex].LMCacheID) << 32) | (((uint64_t)ambientID) << 8) | 2;
 
 	const LightMapIndex& lmindex = model->LightMap[lightmapIndex];

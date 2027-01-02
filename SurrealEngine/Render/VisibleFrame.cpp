@@ -205,12 +205,12 @@ void VisibleFrame::ProcessNodeSurface(BspNode* node, bool front)
 		{
 			int zone = front ? node->Zone1 : node->Zone0;
 			UZoneInfo* zoneInfo = engine->GetZoneActor(zone);
-			if (zoneInfo->SkyZone())
+			if (zoneInfo->SkyZone)
 			{
 				Array<PortalSpan> spans = Clipper.CheckPortal(points, numverts);
 				if (!spans.empty())
 				{
-					USkyZoneInfo* skyZone = zoneInfo->SkyZone();
+					USkyZoneInfo* skyZone = zoneInfo->SkyZone;
 					for (auto& p : Portals)
 					{
 						if (p.SkyZone == skyZone)

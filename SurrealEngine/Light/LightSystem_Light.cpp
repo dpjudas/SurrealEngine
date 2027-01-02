@@ -91,7 +91,7 @@ TextureInfo LightSystem::GetLightmap(UModel* model, int lightmapIndex, const Coo
 
 	LightMapIndex& lmindex = model->LightMap[lightmapIndex];
 
-	uint32_t ambientID = (((uint32_t)zoneActor->AmbientHue()) << 16) | (((uint32_t)zoneActor->AmbientSaturation()) << 8) | (uint32_t)zoneActor->AmbientBrightness();
+	uint32_t ambientID = (((uint32_t)zoneActor->AmbientHue) << 16) | (((uint32_t)zoneActor->AmbientSaturation) << 8) | (uint32_t)zoneActor->AmbientBrightness;
 	uint64_t cacheID = (((uint64_t)lmindex.LMCacheID) << 32) | (((uint64_t)ambientID) << 8) | 1;
 
 	if (dynamicMover)
@@ -300,7 +300,7 @@ void LightSystem::InitVertexLight(VertexLight& out, UActor* actor, UZoneInfo* zo
 {
 	// AmbientGlow value 255 is a special pulsating effect used for powerups
 	float ambientGlow = actor->AmbientGlow == 255 ? AmbientGlowAmount : actor->AmbientGlow * (1.0f / 255.0f);
-	out.AmbientColor = ambientGlow + hsbtorgb(zoneActor->AmbientHue(), zoneActor->AmbientSaturation(), zoneActor->AmbientBrightness());
+	out.AmbientColor = ambientGlow + hsbtorgb(zoneActor->AmbientHue, zoneActor->AmbientSaturation, zoneActor->AmbientBrightness);
 	out.ScaleGlow = actor->ScaleGlow * 1.5f;
 
 	int lightIndex = 0;

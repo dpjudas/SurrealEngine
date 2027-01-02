@@ -84,7 +84,7 @@ bool UPawn::CanHearNoise(UActor* source, float loudness)
 	float dist2 = dot(delta, delta);
 
 	if (!bIsPlayer() || !Level->Game->bTeamGame() || !noisePawn->bIsPlayer() ||
-		(engine->LaunchInfo.ue1Version > 219 && (!PlayerReplicationInfo || !noisePawn->PlayerReplicationInfo || (PlayerReplicationInfo->Team() != noisePawn->PlayerReplicationInfo->Team()))))
+		(engine->LaunchInfo.ue1Version > 219 && (!PlayerReplicationInfo || !noisePawn->PlayerReplicationInfo || (PlayerReplicationInfo->Team != noisePawn->PlayerReplicationInfo->Team))))
 	{
 		if (dist2 > (4000.0f * 4000.0f) * (loudness * loudness))
 			return false;
@@ -137,7 +137,7 @@ UActor* UPawn::PickTarget(float& bestAim, float& bestDist, const vec3& FireDir, 
 		if (engine->LaunchInfo.ue1Version > 219)
 		{
 			auto pawnPlayerInfo = pawn->PlayerReplicationInfo;
-			if (teamGame && pawnPlayerInfo && ourPlayerInfo->Team() == pawnPlayerInfo->Team())
+			if (teamGame && pawnPlayerInfo && ourPlayerInfo->Team == pawnPlayerInfo->Team)
 				continue;
 		}
 
@@ -245,7 +245,7 @@ bool UPawn::PickWallAdjust()
 vec3 UPawn::EAdjustJump()
 {
 	UZoneInfo* zone = FootRegion.Zone;
-	vec3 gravity = zone ? zone->ZoneGravity() : vec3(0.0f, 0.0f, -980.0f);
+	vec3 gravity = zone ? zone->ZoneGravity : vec3(0.0f, 0.0f, -980.0f);
 
 	const float dt = 0.05f;
 	const float jumpZ = JumpZ;

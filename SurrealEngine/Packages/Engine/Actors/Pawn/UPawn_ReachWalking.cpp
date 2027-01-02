@@ -14,7 +14,7 @@ bool UPawn::ReachableWalking(UActor* anActor)
 	// To do: take zone changes into account?
 
 	auto zone = Region.Zone;
-	float gravityDirection = zone->ZoneGravity().z > 0.0f ? 1.0f : -1.0f;
+	float gravityDirection = zone->ZoneGravity.z > 0.0f ? 1.0f : -1.0f;
 	vec3 stepUpDelta(0.0f, 0.0f, -gravityDirection * MaxStepHeight);
 	vec3 stepDownDelta(0.0f, 0.0f, gravityDirection * MaxStepHeight * stepDownDeltaFactor);
 

@@ -64,8 +64,8 @@ bool VisibleBrush::DrawBrushPoly(VisibleFrame* frame, UModel* model, const Poly&
 	auto zoneActor = mover->Region.Zone;
 	if (!zoneActor)
 		zoneActor = engine->LevelInfo;
-	float ZoneUPanSpeed = zoneActor->TexUPanSpeed();
-	float ZoneVPanSpeed = zoneActor->TexVPanSpeed();
+	float ZoneUPanSpeed = zoneActor->TexUPanSpeed;
+	float ZoneVPanSpeed = zoneActor->TexVPanSpeed;
 
 	SurfaceInfo surfaceinfo;
 	UTexture* polyTex = poly.Texture;

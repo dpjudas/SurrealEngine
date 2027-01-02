@@ -23,8 +23,8 @@ void VisibleNode::Draw(VisibleFrame* frame)
 	auto zoneActor = engine->GetZoneActor(Front ? Node->Zone0 : Node->Zone1);
 
 	// If no ZoneInfo is found, use the values from LevelInfo instead.
-	float ZoneUPanSpeed = zoneActor->TexUPanSpeed();
-	float ZoneVPanSpeed = zoneActor->TexVPanSpeed();
+	float ZoneUPanSpeed = zoneActor->TexUPanSpeed;
+	float ZoneVPanSpeed = zoneActor->TexVPanSpeed;
 
 	UTexture* tex;
 	if (surface.Material)

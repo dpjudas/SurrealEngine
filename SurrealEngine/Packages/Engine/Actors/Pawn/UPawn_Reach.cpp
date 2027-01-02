@@ -32,7 +32,7 @@ bool UPawn::ActorReachable(UActor* anActor, bool checkNavpoint)
 		// They can also be hiding in an inventory as an inventory (pickup item) can be linked to a navigation point.
 		UNavigationPoint* navPoint = UObject::TryCast<UNavigationPoint>(anActor);
 		if (UInventory* inventory = UObject::TryCast<UInventory>(anActor))
-			navPoint = inventory->myMarker();
+			navPoint = inventory->myMarker;
 
 		if (navPoint)
 		{
@@ -100,12 +100,12 @@ bool UPawn::ActorReachable(UActor* anActor, bool checkNavpoint)
 	// If the actor is in a pain zone and we don't like pain we can't go there
 	if (aPawn)
 	{
-		if (aPawn->FootRegion.Zone->bPainZone() && aPawn->FootRegion.Zone->DamageType() != ReducedDamageType)
+		if (aPawn->FootRegion.Zone->bPainZone() && aPawn->FootRegion.Zone->DamageType != ReducedDamageType)
 			return false;
 	}
 	else
 	{
-		if (anActor->Region.Zone->bPainZone() && anActor->Region.Zone->DamageType() != ReducedDamageType)
+		if (anActor->Region.Zone->bPainZone() && anActor->Region.Zone->DamageType != ReducedDamageType)
 			return false;
 	}
 
@@ -157,7 +157,7 @@ bool UPawn::PointReachable(vec3 aPoint)
 
 	if (!Region.Zone->bWaterZone() && !bCanSwim() && pointRegion.Zone->bWaterZone())
 		return false;
-	if (!FootRegion.Zone->bPainZone() && pointRegion.Zone->bPainZone() && pointRegion.Zone->DamageType() != ReducedDamageType)
+	if (!FootRegion.Zone->bPainZone() && pointRegion.Zone->bPainZone() && pointRegion.Zone->DamageType != ReducedDamageType)
 		return false;
 
 	vec3 eyePos = Location;

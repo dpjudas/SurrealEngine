@@ -25,10 +25,10 @@ void UActor::TickRolling(float elapsed)
 	UZoneInfo* zone = Region.Zone;
 
 	float speed = length(Velocity);
-	Velocity = Velocity - speed * (normalize(Velocity) - normalize(Acceleration)) * zone->ZoneGroundFriction() * elapsed;
-	Velocity = Velocity * (1.0f - zone->ZoneFluidFriction() * elapsed) + Acceleration * elapsed;
+	Velocity = Velocity - speed * (normalize(Velocity) - normalize(Acceleration)) * zone->ZoneGroundFriction * elapsed;
+	Velocity = Velocity * (1.0f - zone->ZoneFluidFriction * elapsed) + Acceleration * elapsed;
 
-	vec3 moveDelta = (Velocity + zone->ZoneVelocity() * elapsed * 25.0f) * elapsed;
+	vec3 moveDelta = (Velocity + zone->ZoneVelocity * elapsed * 25.0f) * elapsed;
 	CollisionHit hit = TryMove(moveDelta);
 
 	if (hit.Fraction < 1.0f && hit.Normal.z < 0.7071f)
@@ -40,7 +40,7 @@ void UActor::TickRolling(float elapsed)
 			TryMove(alignedDelta);
 	}
 
-	float gravityDirection = zone->ZoneGravity().z > 0.0f ? 1.0f : -1.0f;
+	float gravityDirection = zone->ZoneGravity.z > 0.0f ? 1.0f : -1.0f;
 	constexpr float stepHeightRatio = 25.0f / 47.5f; // not sure what this should be. Appears that humans have a step height of 25.0 and collision height of 47.5, so I guess I'll use that ratio
 	vec3 stepDownDelta(0.0f, 0.0f, gravityDirection * stepHeightRatio * CollisionHeight * stepDownDeltaFactor);
 

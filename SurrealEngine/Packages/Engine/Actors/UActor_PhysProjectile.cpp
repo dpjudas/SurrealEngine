@@ -24,7 +24,7 @@ void UActor::TickProjectile(float elapsed)
 	UPawn* pawn = UObject::TryCast<UPawn>(this);
 
 	if (zone->bWaterZone())
-		Velocity = Velocity * std::max(1.0f - zone->ZoneFluidFriction() * 0.2f * elapsed, 0.0f);
+		Velocity = Velocity * std::max(1.0f - zone->ZoneFluidFriction * 0.2f * elapsed, 0.0f);
 
 	Velocity = Velocity + Acceleration * elapsed;
 
