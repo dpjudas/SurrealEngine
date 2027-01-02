@@ -72,9 +72,9 @@ void ULevel::TickActor(float elapsed, UActor* actor)
 	actor->bTicked() = ticked;
 
 	// If we have an owner, tick it first
-	if (!actor->bDeleteMe() && actor->Owner())
+	if (!actor->bDeleteMe() && actor->Owner)
 	{
-		TickActor(elapsed, actor->Owner());
+		TickActor(elapsed, actor->Owner);
 	}
 
 	// Is the actor deleted?
@@ -85,10 +85,10 @@ void ULevel::TickActor(float elapsed, UActor* actor)
 	actor->Tick(elapsed);
 
 	// Destroy the actor if its time
-	if (actor->Role() >= ROLE_SimulatedProxy && actor->LifeSpan() != 0.0f)
+	if (actor->Role >= ROLE_SimulatedProxy && actor->LifeSpan != 0.0f)
 	{
-		actor->LifeSpan() = std::max(actor->LifeSpan() - elapsed, 0.0f);
-		if (actor->LifeSpan() == 0.0f)
+		actor->LifeSpan = std::max(actor->LifeSpan - elapsed, 0.0f);
+		if (actor->LifeSpan == 0.0f)
 		{
 			CallEvent(actor, EventName::Expired);
 			actor->Destroy();

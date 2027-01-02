@@ -230,9 +230,9 @@ void USurrealAudioDevice::StartAmbience()
 	if (realtime)
 	{
 		UActor* viewActor = m_Viewport->Actor()->ViewTarget() ? m_Viewport->Actor()->ViewTarget() : m_Viewport->Actor();
-		for (UActor* Actor : m_Viewport->Actor()->XLevel()->Actors)
+		for (UActor* Actor : m_Viewport->Actor()->XLevel->Actors)
 		{
-			if (Actor && Actor->AmbientSound() && dist_squared(viewActor->Location(), Actor->Location()) <= square(Actor->WorldSoundRadius()))
+			if (Actor && Actor->AmbientSound && dist_squared(viewActor->Location, Actor->Location) <= square(Actor->WorldSoundRadius()))
 			{
 				int id = CreateSoundId(Actor, SLOT_Ambient, false);
 				bool foundSound = false;
@@ -245,7 +245,7 @@ void USurrealAudioDevice::StartAmbience()
 					}
 				}
 				if (!foundSound)
-					PlaySound(Actor, id, Actor->AmbientSound(), Actor->Location(), AmbientFactor * Actor->SoundVolume() / 255.0f, Actor->WorldSoundRadius(), Actor->SoundPitch() / 64.0f);
+					PlaySound(Actor, id, Actor->AmbientSound, Actor->Location, AmbientFactor * Actor->SoundVolume / 255.0f, Actor->WorldSoundRadius(), Actor->SoundPitch / 64.0f);
 			}
 		}
 	}
@@ -263,7 +263,7 @@ void USurrealAudioDevice::UpdateAmbience()
 		PlayingSound& Playing = PlayingSounds[i];
 		if (GetSoundSlot(Playing.Id) == SLOT_Ambient)
 		{
-			if (Playing.Actor->bDeleteMe() || dist_squared(ViewActor->Location(), Playing.Actor->Location()) > square(Playing.Actor->WorldSoundRadius()) || Playing.Actor->AmbientSound() != Playing.Sound || !Realtime)
+			if (Playing.Actor->bDeleteMe() || dist_squared(ViewActor->Location, Playing.Actor->Location) > square(Playing.Actor->WorldSoundRadius()) || Playing.Actor->AmbientSound != Playing.Sound || !Realtime)
 			{
 				// Ambient sound went out of range
 				StopSound(i);
@@ -271,9 +271,9 @@ void USurrealAudioDevice::UpdateAmbience()
 			else
 			{
 				// Update basic sound properties
-				Playing.Volume = 2.0f * (AmbientFactor * Playing.Actor->SoundVolume() / 255.0f);
+				Playing.Volume = 2.0f * (AmbientFactor * Playing.Actor->SoundVolume / 255.0f);
 				Playing.Radius = Playing.Actor->WorldSoundRadius();
-				Playing.Pitch = Playing.Actor->SoundPitch() / 64.0f;
+				Playing.Pitch = Playing.Actor->SoundPitch / 64.0f;
 			}
 		}
 	}
@@ -332,7 +332,7 @@ void USurrealAudioDevice::UpdateSounds()
 		{
 			// Update positioning from actor, if available
 			if (Playing.Actor)
-				Playing.Location = Playing.Actor->Location();
+				Playing.Location = Playing.Actor->Location;
 
 			// Global volume for the sound type
 			float globalVolume = SoundVolume / 255.0f * 0.5f;
@@ -585,5 +585,5 @@ float USurrealAudioDevice::SoundPriority(UViewport* Viewport, vec3 Location, flo
 	UActor* target = Viewport->Actor();
 	if (target && Viewport->Actor()->ViewTarget())
 		target = Viewport->Actor()->ViewTarget();
-	return target ? std::max(Volume * (1.0f - length(Location - target->Location()) / Radius), 0.0f) : 0.0f;
+	return target ? std::max(Volume * (1.0f - length(Location - target->Location) / Radius), 0.0f) : 0.0f;
 }

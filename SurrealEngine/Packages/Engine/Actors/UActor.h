@@ -29,7 +29,7 @@ struct PointRegion
 	uint8_t ZoneNumber;
 };
 
-enum EPhysics
+enum EPhysics : uint8_t
 {
 	PHYS_None,
 	PHYS_Walking,
@@ -45,7 +45,7 @@ enum EPhysics
 	PHYS_Trailer
 };
 
-enum ENetRole
+enum ENetRole : uint8_t
 {
 	ROLE_None,
 	ROLE_DumbProxy,
@@ -54,7 +54,7 @@ enum ENetRole
 	ROLE_Authority,
 };
 
-enum ESoundSlot
+enum ESoundSlot : uint8_t
 {
 	SLOT_None,
 	SLOT_Misc,
@@ -65,7 +65,7 @@ enum ESoundSlot
 	SLOT_Interface
 };
 
-enum EMusicTransition
+enum EMusicTransition : uint8_t
 {
 	MTRAN_None,
 	MTRAN_Instant,
@@ -75,7 +75,7 @@ enum EMusicTransition
 	MTRAN_SlowFade
 };
 
-enum ENetMode
+enum ENetMode : uint8_t
 {
 	NM_Standalone,
 	NM_DedicatedServer,
@@ -83,7 +83,7 @@ enum ENetMode
 	NM_Client
 };
 
-enum ELightType
+enum ELightType : uint8_t
 {
 	LT_None,
 	LT_Steady,
@@ -97,7 +97,7 @@ enum ELightType
 	LT_TexturePaletteLoop
 };
 
-enum ELightEffect
+enum ELightEffect : uint8_t
 {
 	LE_None,
 	LE_TorchWaver,
@@ -121,7 +121,7 @@ enum ELightEffect
 	LE_Unused
 };
 
-enum EDrawType
+enum EDrawType : uint8_t
 {
 	DT_None,
 	DT_Sprite,
@@ -133,7 +133,7 @@ enum EDrawType
 	DT_SpriteAnimOnce
 };
 
-enum ERenderStyle
+enum ERenderStyle : uint8_t
 {
 	STY_None,
 	STY_Normal,
@@ -640,113 +640,112 @@ public:
 
 	void DeusExConBindEvents();
 
-	float WorldSoundRadius() { return ((int)SoundRadius() + 1) * 25.0f; }
-	float WorldVolumetricRadius() { return ((int)VolumeRadius() + 1) * 25.0f; }
-	float WorldLightRadius() { return ((int)LightRadius() + 1) * 25.0f; }
+	float WorldSoundRadius() { return ((int)SoundRadius + 1) * 25.0f; }
+	float WorldVolumetricRadius() { return ((int)VolumeRadius + 1) * 25.0f; }
+	float WorldLightRadius() { return ((int)LightRadius + 1) * 25.0f; }
 
-	vec3& Acceleration() { return Value<vec3>(PropOffsets_Actor.Acceleration); }
-	uint8_t& AmbientGlow() { return Value<uint8_t>(PropOffsets_Actor.AmbientGlow); }
-	USound*& AmbientSound() { return Value<USound*>(PropOffsets_Actor.AmbientSound); }
-	float& AnimFrame() { return Value<float>(PropOffsets_Actor.AnimFrame); }
-	float& AnimLast() { return Value<float>(PropOffsets_Actor.AnimLast); }
-	float& AnimMinRate() { return Value<float>(PropOffsets_Actor.AnimMinRate); }
-	float& AnimRate() { return Value<float>(PropOffsets_Actor.AnimRate); }
-	NameString& AnimSequence() { return Value<NameString>(PropOffsets_Actor.AnimSequence); }
-	NameString& AttachTag() { return Value<NameString>(PropOffsets_Actor.AttachTag); }
-	UActor*& ActorBase() { return Value<UActor*>(PropOffsets_Actor.Base); }
-	UModel*& Brush() { return Value<UModel*>(PropOffsets_Actor.Brush); }
-	float& Buoyancy() { return Value<float>(PropOffsets_Actor.Buoyancy); }
-	vec3& ColLocation() { return Value<vec3>(PropOffsets_Actor.ColLocation); }
-	float& CollisionHeight() { return Value<float>(PropOffsets_Actor.CollisionHeight); }
-	float& CollisionRadius() { return Value<float>(PropOffsets_Actor.CollisionRadius); }
-	int& CollisionTag() { return Value<int>(PropOffsets_Actor.CollisionTag); }
-	UActor*& Deleted() { return Value<UActor*>(PropOffsets_Actor.Deleted); }
-	Rotator& DesiredRotation() { return Value<Rotator>(PropOffsets_Actor.DesiredRotation); }
-	uint8_t& DodgeDir() { return Value<uint8_t>(PropOffsets_Actor.DodgeDir); }
-	float& DrawScale() { return Value<float>(PropOffsets_Actor.DrawScale); }
-	uint8_t& DrawType() { return Value<uint8_t>(PropOffsets_Actor.DrawType); }
-	NameString& Event() { return Value<NameString>(PropOffsets_Actor.Event); }
-	int& ExtraTag() { return Value<int>(PropOffsets_Actor.ExtraTag); }
-	uint8_t& Fatness() { return Value<uint8_t>(PropOffsets_Actor.Fatness); }
-	NameString& Group() { return Value<NameString>(PropOffsets_Actor.Group); }
-	UActor*& HitActor() { return Value<UActor*>(PropOffsets_Actor.HitActor); }
-	NameString& InitialState() { return Value<NameString>(PropOffsets_Actor.InitialState); }
-	UPawn*& Instigator() { return Value<UPawn*>(PropOffsets_Actor.Instigator); }
-	UInventory*& Inventory() { return Value<UInventory*>(PropOffsets_Actor.Inventory); }
-	float& LODBias() { return Value<float>(PropOffsets_Actor.LODBias); }
-	UActor*& LatentActor() { return Value<UActor*>(PropOffsets_Actor.LatentActor); }
-	uint8_t& LatentByte() { return Value<uint8_t>(PropOffsets_Actor.LatentByte); }
-	float& LatentFloat() { return Value<float>(PropOffsets_Actor.LatentFloat); }
-	int& LatentInt() { return Value<int>(PropOffsets_Actor.LatentInt); }
-	//ULevelInfo*& Level() { return Value<ULevelInfo*>(PropOffsets_Actor.Level); }
+	vec3 Acceleration = vec3(0.0f);
+	uint8_t AmbientGlow = 0;
+	USound* AmbientSound = nullptr;
+	float AnimFrame = 0.0f;
+	float AnimLast = 0.0f;
+	float AnimMinRate = 0.0f;
+	float AnimRate = 0.0f;
+	NameString AnimSequence;
+	NameString AttachTag;
+	UActor* ActorBase = nullptr;
+	UModel* Brush = nullptr;
+	float Buoyancy = 0.0f;
+	vec3 ColLocation = vec3(0.0f);
+	float CollisionHeight = 0.0f;
+	float CollisionRadius = 0.0f;
+	int CollisionTag = 0;
+	UActor* Deleted = nullptr;
+	Rotator DesiredRotation = Rotator(0, 0, 0);
+	uint8_t DodgeDir = 0;
+	float DrawScale = 0.0f;
+	uint8_t DrawType = 0;
+	NameString Event;
+	int ExtraTag = 0;
+	uint8_t Fatness = 0;
+	NameString Group;
+	UActor* HitActor = nullptr;
+	NameString InitialState;
+	UPawn* Instigator = nullptr;
+	UInventory* Inventory = nullptr;
+	float LODBias = 0.0f;
+	UActor* LatentActor = nullptr;
+	uint8_t LatentByte = 0;
+	float LatentFloat = 0.0f;
+	int LatentInt = 0;
 	ULevelInfo* Level = nullptr;
-	float& LifeSpan() { return Value<float>(PropOffsets_Actor.LifeSpan); }
-	uint8_t& LightBrightness() { return Value<uint8_t>(PropOffsets_Actor.LightBrightness); }
-	uint8_t& LightCone() { return Value<uint8_t>(PropOffsets_Actor.LightCone); }
-	uint8_t& LightEffect() { return Value<uint8_t>(PropOffsets_Actor.LightEffect); }
-	uint8_t& LightHue() { return Value<uint8_t>(PropOffsets_Actor.LightHue); }
-	uint8_t& LightPeriod() { return Value<uint8_t>(PropOffsets_Actor.LightPeriod); }
-	uint8_t& LightPhase() { return Value<uint8_t>(PropOffsets_Actor.LightPhase); }
-	uint8_t& LightRadius() { return Value<uint8_t>(PropOffsets_Actor.LightRadius); }
-	uint8_t& LightSaturation() { return Value<uint8_t>(PropOffsets_Actor.LightSaturation); }
-	uint8_t& LightType() { return Value<uint8_t>(PropOffsets_Actor.LightType); }
-	int& LightingTag() { return Value<int>(PropOffsets_Actor.LightingTag); }
-	vec3& Location() { return Value<vec3>(PropOffsets_Actor.Location); }
-	float& Mass() { return Value<float>(PropOffsets_Actor.Mass); }
-	UMesh*& Mesh() { return Value<UMesh*>(PropOffsets_Actor.Mesh); }
-	uint8_t& MiscNumber() { return Value<uint8_t>(PropOffsets_Actor.MiscNumber); }
+	float LifeSpan = 0.0f;
+	uint8_t LightBrightness = 0;
+	uint8_t LightCone = 0;
+	uint8_t LightEffect = 0;
+	uint8_t LightHue = 0;
+	uint8_t LightPeriod = 0;
+	uint8_t LightPhase = 0;
+	uint8_t LightRadius = 0;
+	uint8_t LightSaturation = 0;
+	uint8_t LightType = 0;
+	int LightingTag = 0;
+	vec3 Location = vec3(0.0f);
+	float Mass = 0.0f;
+	UMesh* Mesh = nullptr;
+	uint8_t MiscNumber = 0;
 	FixedArrayView<UTexture*, 8> MultiSkins() { return FixedArray<UTexture*, 8>(PropOffsets_Actor.MultiSkins); }
-	float& NetPriority() { return Value<float>(PropOffsets_Actor.NetPriority); }
-	int& NetTag() { return Value<int>(PropOffsets_Actor.NetTag); }
-	float& NetUpdateFrequency() { return Value<float>(PropOffsets_Actor.NetUpdateFrequency); }
-	float& OddsOfAppearing() { return Value<float>(PropOffsets_Actor.OddsOfAppearing); }
-	float& OldAnimRate() { return Value<float>(PropOffsets_Actor.OldAnimRate); }
-	vec3& OldLocation() { return Value<vec3>(PropOffsets_Actor.OldLocation); }
-	int& OtherTag() { return Value<int>(PropOffsets_Actor.OtherTag); }
-	UActor*& Owner() { return Value<UActor*>(PropOffsets_Actor.Owner); }
-	UActor*& PendingTouch() { return Value<UActor*>(PropOffsets_Actor.PendingTouch); }
-	float& PhysAlpha() { return Value<float>(PropOffsets_Actor.PhysAlpha); }
-	float& PhysRate() { return Value<float>(PropOffsets_Actor.PhysRate); }
-	uint8_t& Physics() { return Value<uint8_t>(PropOffsets_Actor.Physics); }
-	vec3& PrePivot() { return Value<vec3>(PropOffsets_Actor.PrePivot); }
-	PointRegion& Region() { return Value<PointRegion>(PropOffsets_Actor.Region); }
-	uint8_t& RemoteRole() { return Value<uint8_t>(PropOffsets_Actor.RemoteRole); }
-	float& LastRenderTime() { return Value<float>(PropOffsets_Actor.LastRenderTime); }
-	float& DistanceFromPlayer() { return Value<float>(PropOffsets_Actor.DistanceFromPlayer); }
-	//URenderIterator*& RenderInterface() { return Value<URenderIterator*>(PropOffsets_Actor.RenderInterface); }
-	UClass*& RenderIteratorClass() { return Value<UClass*>(PropOffsets_Actor.RenderIteratorClass); }
-	uint8_t& Role() { return Value<uint8_t>(PropOffsets_Actor.Role); }
-	Rotator& Rotation() { return Value<Rotator>(PropOffsets_Actor.Rotation); }
-	Rotator& RotationRate() { return Value<Rotator>(PropOffsets_Actor.RotationRate); }
-	float& ScaleGlow() { return Value<float>(PropOffsets_Actor.ScaleGlow); }
-	//Plane& SimAnim() { return Value<Plane>(PropOffsets_Actor.SimAnim); }
-	UAnimation*& SkelAnim() { return Value<UAnimation*>(PropOffsets_Actor.SkelAnim); }
-	UTexture*& Skin() { return Value<UTexture*>(PropOffsets_Actor.Skin); }
-	uint8_t& SoundPitch() { return Value<uint8_t>(PropOffsets_Actor.SoundPitch); }
-	uint8_t& SoundRadius() { return Value<uint8_t>(PropOffsets_Actor.SoundRadius); }
-	uint8_t& SoundVolume() { return Value<uint8_t>(PropOffsets_Actor.SoundVolume); }
-	int& SpecialTag() { return Value<int>(PropOffsets_Actor.SpecialTag); }
-	UTexture*& Sprite() { return Value<UTexture*>(PropOffsets_Actor.Sprite); }
-	float& SpriteProjForward() { return Value<float>(PropOffsets_Actor.SpriteProjForward); }
-	uint8_t& StandingCount() { return Value<uint8_t>(PropOffsets_Actor.StandingCount); }
-	ERenderStyle Style() { return static_cast<ERenderStyle>(Value<uint8_t>(PropOffsets_Actor.Style)); }
-	NameString& Tag() { return Value<NameString>(PropOffsets_Actor.Tag); }
-	UActor*& Target() { return Value<UActor*>(PropOffsets_Actor.Target); }
-	UTexture*& Texture() { return Value<UTexture*>(PropOffsets_Actor.Texture); }
-	float& TimerCounter() { return Value<float>(PropOffsets_Actor.TimerCounter); }
-	float& TimerRate() { return Value<float>(PropOffsets_Actor.TimerRate); }
+	float NetPriority = 0.0f;
+	int NetTag = 0;
+	float NetUpdateFrequency = 0.0f;
+	float OddsOfAppearing = 0.0f;
+	float OldAnimRate = 0.0f;
+	vec3 OldLocation = vec3(0.0f);
+	int OtherTag = 0;
+	UActor* Owner = nullptr;
+	UActor* PendingTouch = nullptr;
+	float PhysAlpha = 0.0f;
+	float PhysRate = 0.0f;
+	uint8_t Physics = 0;
+	vec3 PrePivot = vec3(0.0f);
+	PointRegion Region = {};
+	uint8_t RemoteRole = 0;
+	float LastRenderTime = 0.0f;
+	float DistanceFromPlayer = 0.0f;
+	//URenderIterator* RenderInterface = nullptr;
+	UClass* RenderIteratorClass = nullptr;
+	uint8_t Role = 0;
+	Rotator Rotation = Rotator(0, 0, 0);
+	Rotator RotationRate = Rotator(0, 0, 0);
+	float ScaleGlow = 0.0f;
+	//Plane SimAnim = {};
+	UAnimation* SkelAnim = nullptr;
+	UTexture* Skin = nullptr;
+	uint8_t SoundPitch = 0;
+	uint8_t SoundRadius = 0;
+	uint8_t SoundVolume = 0;
+	int SpecialTag = 0;
+	UTexture* Sprite = nullptr;
+	float SpriteProjForward = 0.0f;
+	uint8_t StandingCount = 0;
+	ERenderStyle Style = {};
+	NameString Tag;
+	UActor* Target = nullptr;
+	UTexture* Texture = nullptr;
+	float TimerCounter = 0.0f;
+	float TimerRate = 0.0f;
 	FixedArrayView<UActor*, 4> Touching() { return FixedArray<UActor*, 4>(PropOffsets_Actor.Touching); }
 	TypedScriptArray<UActor*> Touching_UT469() { return DynamicArray<UActor*>(PropOffsets_Actor.Touching); }
-	float& TransientSoundRadius() { return Value<float>(PropOffsets_Actor.TransientSoundRadius); }
-	float& TransientSoundVolume() { return Value<float>(PropOffsets_Actor.TransientSoundVolume); }
-	float& TweenRate() { return Value<float>(PropOffsets_Actor.TweenRate); }
-	vec3& Velocity() { return Value<vec3>(PropOffsets_Actor.Velocity); }
-	float& VisibilityHeight() { return Value<float>(PropOffsets_Actor.VisibilityHeight); }
-	float& VisibilityRadius() { return Value<float>(PropOffsets_Actor.VisibilityRadius); }
-	uint8_t& VolumeBrightness() { return Value<uint8_t>(PropOffsets_Actor.VolumeBrightness); }
-	uint8_t& VolumeFog() { return Value<uint8_t>(PropOffsets_Actor.VolumeFog); }
-	uint8_t& VolumeRadius() { return Value<uint8_t>(PropOffsets_Actor.VolumeRadius); }
-	ULevel*& XLevel() { return Value<ULevel*>(PropOffsets_Actor.XLevel); }
+	float TransientSoundRadius = 0.0f;
+	float TransientSoundVolume = 0.0f;
+	float TweenRate = 0.0f;
+	vec3 Velocity = vec3(0.0f);
+	float VisibilityHeight = 0.0f;
+	float VisibilityRadius = 0.0f;
+	uint8_t VolumeBrightness = 0;
+	uint8_t VolumeFog = 0;
+	uint8_t VolumeRadius = 0;
+	ULevel* XLevel = nullptr;
 	BitfieldBool bActorShadows() { return BoolValue(PropOffsets_Actor.bActorShadows); }
 	BitfieldBool bAlwaysRelevant() { return BoolValue(PropOffsets_Actor.bAlwaysRelevant); }
 	BitfieldBool bAlwaysTick() { return BoolValue(PropOffsets_Actor.bAlwaysTick); }
@@ -839,25 +838,25 @@ public:
 	BitfieldBool bUnlit() { return BoolValue(PropOffsets_Actor.bUnlit); }
 
 	// Deus Ex exclusive properties
-	std::string& BindName() { return Value<std::string>(PropOffsets_Actor.BindName); }
-	std::string& BarkBindName() { return Value<std::string>(PropOffsets_Actor.BarkBindName); }
+	std::string BindName;
+	std::string BarkBindName;
 
 	FixedArrayView<float, 4> BlendAnimLast() { return FixedArray<float, 4>(PropOffsets_Actor.BlendAnimLast); }
 	FixedArrayView<float, 4> BlendAnimMinRate() { return FixedArray<float, 4>(PropOffsets_Actor.BlendAnimMinRate); }
 	FixedArrayView<float, 4> OldBlendAnimRate() { return FixedArray<float, 4>(PropOffsets_Actor.OldBlendAnimRate); }
 	FixedArrayView<vec4, 4> SimBlendAnim() { return FixedArray<vec4, 4>(PropOffsets_Actor.SimBlendAnim); }
 
-	std::string& FamiliarName() { return Value<std::string>(PropOffsets_Actor.FamiliarName); }
-	std::string& UnfamiliarName() { return Value<std::string>(PropOffsets_Actor.FamiliarName); }
-	UObject*& ConListItems() { return Value<UObject*>(PropOffsets_Actor.ConListItems); }
-	float& LastConEndTime() { return Value<float>(PropOffsets_Actor.LastConEndTime); }
-	float& ConStartInterval() { return Value<float>(PropOffsets_Actor.ConStartInterval); }
+	std::string FamiliarName;
+	std::string UnfamiliarName;
+	UObject* ConListItems = nullptr;
+	float LastConEndTime = 0.0f;
+	float ConStartInterval = 0.0f;
 
-	float& VisUpdateTime() { return Value<float>(PropOffsets_Actor.VisUpdateTime); }
-	float& CurrentVisibility() { return Value<float>(PropOffsets_Actor.CurrentVisibility); }
-	float& LastVisibility() { return Value<float>(PropOffsets_Actor.LastVisibility); }
+	float VisUpdateTime = 0.0f;
+	float CurrentVisibility = 0.0f;
+	float LastVisibility = 0.0f;
 
-	UClass*& SmellClass() { return Value<UClass*>(PropOffsets_Actor.SmellClass); }
+	UClass* SmellClass = nullptr;
 	// SmellNode*& LastSmellNode() { return Value<SmellNode*>(PropOffsets_Actor.LastSmellNode); } // SmellNode is not a native class
 
 	BitfieldBool bOwned() { return BoolValue(PropOffsets_Actor.bOwned); }
@@ -880,21 +879,21 @@ public:
 	BitfieldBool bUseLitSprite() { return BoolValue(PropOffsets_Actor.bUseLitSprite); }
 	BitfieldBool bAlwaysRender() { return BoolValue(PropOffsets_Actor.bAlwaysRender); }
 
-	float& LastRenderedTime() { return Value<float>(PropOffsets_Actor.LastRenderedTime); }
-	Color& ActorRenderColor() { return Value<Color>(PropOffsets_Actor.ActorRenderColor); }
-	Color& ActorGUnlitColor() { return Value<Color>(PropOffsets_Actor.ActorGUnlitColor); }
-	UPrimitive*& CollisionOverride() { return Value<UPrimitive*>(PropOffsets_Actor.CollisionOverride); }
-	U227SkeletalMeshInstance*& MeshInstance() { return Value<U227SkeletalMeshInstance*>(PropOffsets_Actor.MeshInstance); }
-	vec3*& RelativeLocation() { return Value<vec3*>(PropOffsets_Actor.RelativeLocation); }
-	Rotator*& RelativeRotation() { return Value<Rotator*>(PropOffsets_Actor.RelativeRotation); }
+	float LastRenderedTime = 0.0f;
+	Color ActorRenderColor = { 0, 0, 0, 0 };
+	Color ActorGUnlitColor = { 0, 0, 0, 0 };
+	UPrimitive* CollisionOverride = nullptr;
+	U227SkeletalMeshInstance* MeshInstance = nullptr;
+	vec3 RelativeLocation = vec3(0.0f);
+	Rotator RelativeRotation = Rotator(0, 0, 0);
 	// Pointer type LightDataPtr()
 	// Pointer type MeshDataPtr()
 	TypedScriptArray<U227Projector*> ProjectorList() { return DynamicArray<U227Projector*>(PropOffsets_Actor.ProjectorList); }
 	// Pointer type NetInitialProperties()
 	TypedScriptArray<UActor*> RealTouching() { return DynamicArray<UActor*>(PropOffsets_Actor.RealTouching); }
 
-	UClass*& DefaultAnimationNotify() { return Value<UClass*>(PropOffsets_Actor.DefaultAnimationNotify); }
-	U227AnimationNotify*& AnimationNotify() { return Value<U227AnimationNotify*>(PropOffsets_Actor.AnimationNotify); }
+	UClass* DefaultAnimationNotify = nullptr;
+	U227AnimationNotify* AnimationNotify = nullptr;
 
 	BitfieldBool bSkipActorReplication() { return BoolValue(PropOffsets_Actor.bSkipActorReplication); }
 	BitfieldBool bRepAnimations() { return BoolValue(PropOffsets_Actor.bRepAnimations); }

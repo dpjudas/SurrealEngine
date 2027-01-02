@@ -7,24 +7,24 @@ void UActor::TickRotating(float elapsed)
 {
 	if (bRotateToDesired())
 	{
-		if (Rotation() != DesiredRotation())
+		if (Rotation != DesiredRotation)
 		{
-			Rotator rot = Rotation();
+			Rotator rot = Rotation;
 			if (bFixedRotationDir())
 			{
-				rot.Yaw = Rotator::TurnToFixed(rot.Yaw, DesiredRotation().Yaw, (int)(RotationRate().Yaw * elapsed));
-				rot.Pitch = Rotator::TurnToFixed(rot.Pitch, DesiredRotation().Pitch, (int)(RotationRate().Pitch * elapsed));
-				rot.Roll = Rotator::TurnToFixed(rot.Roll, DesiredRotation().Roll, (int)(RotationRate().Roll * elapsed));
+				rot.Yaw = Rotator::TurnToFixed(rot.Yaw, DesiredRotation.Yaw, (int)(RotationRate.Yaw * elapsed));
+				rot.Pitch = Rotator::TurnToFixed(rot.Pitch, DesiredRotation.Pitch, (int)(RotationRate.Pitch * elapsed));
+				rot.Roll = Rotator::TurnToFixed(rot.Roll, DesiredRotation.Roll, (int)(RotationRate.Roll * elapsed));
 			}
 			else
 			{
-				rot.Yaw = Rotator::TurnToShortest(rot.Yaw, DesiredRotation().Yaw, (int)std::abs(RotationRate().Yaw * elapsed));
-				rot.Pitch = Rotator::TurnToShortest(rot.Pitch, DesiredRotation().Pitch, (int)std::abs(RotationRate().Pitch * elapsed));
-				rot.Roll = Rotator::TurnToShortest(rot.Roll, DesiredRotation().Roll, (int)std::abs(RotationRate().Roll * elapsed));
+				rot.Yaw = Rotator::TurnToShortest(rot.Yaw, DesiredRotation.Yaw, (int)std::abs(RotationRate.Yaw * elapsed));
+				rot.Pitch = Rotator::TurnToShortest(rot.Pitch, DesiredRotation.Pitch, (int)std::abs(RotationRate.Pitch * elapsed));
+				rot.Roll = Rotator::TurnToShortest(rot.Roll, DesiredRotation.Roll, (int)std::abs(RotationRate.Roll * elapsed));
 			}
-			Rotation() = rot;
+			Rotation = rot;
 
-			if (Rotation() == DesiredRotation())
+			if (Rotation == DesiredRotation)
 			{
 				CallEvent(this, EventName::EndedRotation);
 			}
@@ -32,6 +32,6 @@ void UActor::TickRotating(float elapsed)
 	}
 	else if (bFixedRotationDir())
 	{
-		Rotation() += RotationRate() * elapsed;
+		Rotation += RotationRate * elapsed;
 	}
 }

@@ -76,7 +76,7 @@ void LightmapBuilder::AddStaticLights(UModel* model, int lightMap)
 		for (int lightindex = 0; lightlist[lightindex] != nullptr; lightindex++)
 		{
 			UActor* light = lightlist[lightindex];
-			if (light->LightType() != LT_None && light->LightBrightness() > 0)
+			if (light->LightType != LT_None && light->LightBrightness > 0)
 			{
 				Shadow.Load(model, lightMap, lightindex);
 				Effect.Run(light, width, height, WorldLocations(), base, WorldNormal(), Shadow.Pixels(), illuminationmap.data());
@@ -92,7 +92,7 @@ void LightmapBuilder::AddDynamicLights(UModel* model, int lightMap, const Array<
 	Shadow.Clear(model, lightMap);
 	for (UActor* light : lights)
 	{
-		if (light->LightType() != LT_None && light->LightBrightness() > 0)
+		if (light->LightType != LT_None && light->LightBrightness > 0)
 		{
 			Effect.Run(light, width, height, WorldLocations(), base, WorldNormal(), Shadow.Pixels(), illuminationmap.data());
 			AddLightContribution(light);
@@ -170,48 +170,48 @@ vec3 LightmapBuilder::GetLightColor(UActor* light)
 	constexpr float periodSpeed = 40.0f;
 	constexpr float turnsToRadians = 2.0f * 3.14159265359f;
 	constexpr float strobeSpeed = 10.0f;
-	switch (light->LightType())
+	switch (light->LightType)
 	{
 	default:
 	case LT_Steady:
 	case LT_BackdropLight:
-		return hsbtorgb(light->LightHue(), light->LightSaturation(), light->LightBrightness());
+		return hsbtorgb(light->LightHue, light->LightSaturation, light->LightBrightness);
 	case LT_Pulse:
 	{
-		float pulseTurns = light->LightPhase() * phaseScale + light->Level->TimeSeconds() * periodSpeed / std::max(light->LightPeriod(), (uint8_t)1);
+		float pulseTurns = light->LightPhase * phaseScale + light->Level->TimeSeconds() * periodSpeed / std::max(light->LightPeriod, (uint8_t)1);
 		float pulse = std::sin(pulseTurns * turnsToRadians);
-		float brightness = light->LightBrightness() * (0.65f + 0.35f * pulse);
-		return hsbtorgb(light->LightHue(), light->LightSaturation(), (uint8_t)std::clamp(brightness, 0.0f, 255.0f));
+		float brightness = light->LightBrightness * (0.65f + 0.35f * pulse);
+		return hsbtorgb(light->LightHue, light->LightSaturation, (uint8_t)std::clamp(brightness, 0.0f, 255.0f));
 	}
 	case LT_SubtlePulse:
 	{
-		float pulseTurns = light->LightPhase() * phaseScale + light->Level->TimeSeconds() * periodSpeed / std::max(light->LightPeriod(), (uint8_t)1);
+		float pulseTurns = light->LightPhase * phaseScale + light->Level->TimeSeconds() * periodSpeed / std::max(light->LightPeriod, (uint8_t)1);
 		float pulse = std::sin(pulseTurns * turnsToRadians);
-		float brightness = light->LightBrightness() * (0.8f + 0.2f * pulse);
-		return hsbtorgb(light->LightHue(), light->LightSaturation(), (uint8_t)std::clamp(brightness, 0.0f, 255.0f));
+		float brightness = light->LightBrightness * (0.8f + 0.2f * pulse);
+		return hsbtorgb(light->LightHue, light->LightSaturation, (uint8_t)std::clamp(brightness, 0.0f, 255.0f));
 	}
 	case LT_Blink:
-		if (std::fmod(light->LightPhase() * phaseScale + light->Level->TimeSeconds() * periodSpeed / std::max(light->LightPeriod(), (uint8_t)1), 2.0f) < 1.0f)
-			return hsbtorgb(light->LightHue(), light->LightSaturation(), light->LightBrightness());
+		if (std::fmod(light->LightPhase * phaseScale + light->Level->TimeSeconds() * periodSpeed / std::max(light->LightPeriod, (uint8_t)1), 2.0f) < 1.0f)
+			return hsbtorgb(light->LightHue, light->LightSaturation, light->LightBrightness);
 		else
 			return vec3(0.0f);
 	case LT_Strobe:
 		if (std::fmod(light->Level->TimeSeconds() * strobeSpeed, 2.0f) < 1.0f)
-			return hsbtorgb(light->LightHue(), light->LightSaturation(), light->LightBrightness());
+			return hsbtorgb(light->LightHue, light->LightSaturation, light->LightBrightness);
 		else
 			return vec3(0.0f);
 	case LT_Flicker:
 		if (light->Light.FlickerRandom)
-			return hsbtorgb(light->LightHue(), light->LightSaturation(), light->LightBrightness());
+			return hsbtorgb(light->LightHue, light->LightSaturation, light->LightBrightness);
 		else
 			return vec3(0.0f);
 	case LT_TexturePaletteOnce:
 	{
-		if (light->LifeSpan() <= 0.0f || !light->Skin() || !light->Skin()->Palette())
+		if (light->LifeSpan <= 0.0f || !light->Skin || !light->Skin->Palette())
 			return vec3(0.0f);
 
-		float t = light->LifeSpan() / light->Class->GetDefaultObject<UActor>()->LifeSpan();
-		UPalette* palette = light->Skin()->Palette();
+		float t = light->LifeSpan / light->Class->GetDefaultObject<UActor>()->LifeSpan;
+		UPalette* palette = light->Skin->Palette();
 		if (palette->Colors.empty())
 			return vec3(0.0f);
 		uint32_t color = palette->Colors[(int)(t * palette->Colors.size())];
@@ -222,13 +222,13 @@ vec3 LightmapBuilder::GetLightColor(UActor* light)
 	}
 	case LT_TexturePaletteLoop:
 	{
-		if (light->LifeSpan() <= 0.0f || !light->Skin() || !light->Skin()->Palette())
+		if (light->LifeSpan <= 0.0f || !light->Skin || !light->Skin->Palette())
 			return vec3(0.0f);
 
-		float t = light->LightPhase() * phaseScale + light->Level->TimeSeconds() * periodSpeed / std::max(light->LightPeriod(), (uint8_t)1);
+		float t = light->LightPhase * phaseScale + light->Level->TimeSeconds() * periodSpeed / std::max(light->LightPeriod, (uint8_t)1);
 		t -= std::floor(t);
 
-		UPalette* palette = light->Skin()->Palette();
+		UPalette* palette = light->Skin->Palette();
 		if (palette->Colors.empty())
 			return vec3(0.0f);
 		uint32_t color = palette->Colors[(int)(t * palette->Colors.size())];

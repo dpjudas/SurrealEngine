@@ -15,12 +15,12 @@ void UActor::InitBase()
 {
 	if (engine->LaunchInfo.ue1Version > 219)
 	{
-		NameString attachTag = AttachTag();
+		NameString attachTag = AttachTag;
 		if (!attachTag.IsNone())
 		{
-			for (UActor* levelActor : XLevel()->Actors)
+			for (UActor* levelActor : XLevel->Actors)
 			{
-				if (levelActor && levelActor->Tag() == attachTag)
+				if (levelActor && levelActor->Tag == attachTag)
 				{
 					levelActor->SetBase(this, false);
 				}
@@ -31,16 +31,16 @@ void UActor::InitBase()
 
 	// Find base for certain types
 	bool isDecorationInventoryOrPawn = UObject::TryCast<UDecoration>(this) || UObject::TryCast<UInventory>(this) || UObject::TryCast<UPawn>(this);
-	if (isDecorationInventoryOrPawn && !ActorBase() && bCollideWorld() && (Physics() == PHYS_None || Physics() == PHYS_Rotating))
+	if (isDecorationInventoryOrPawn && !ActorBase && bCollideWorld() && (Physics == PHYS_None || Physics == PHYS_Rotating))
 	{
-		CollisionHitList hits = XLevel()->Collision.OverlapTest(this);
+		CollisionHitList hits = XLevel->Collision.OverlapTest(this);
 		if (!hits.empty())
 		{
 			SetBase(hits.front().Actor, true);
 		}
 	}
 
-	if (engine->LaunchInfo.ue1Version < 400 && !ActorBase()) // Unreal expects a base to always exist. What about UT? TournamentPlayer seems to indicate not.
+	if (engine->LaunchInfo.ue1Version < 400 && !ActorBase) // Unreal expects a base to always exist. What about UT? TournamentPlayer seems to indicate not.
 	{
 		SetBase(Level, false);
 	}
@@ -72,26 +72,26 @@ void UActor::RemoveBasedActor(UActor* actor)
 
 void UActor::SetBase(UActor* newBase, bool sendBaseChangeEvent)
 {
-	if (ActorBase() != newBase)
+	if (ActorBase != newBase)
 	{
 		if (this->IsBasedOn(newBase))
 			return; // don't allow any cycles in the tree
 
-		if (ActorBase() && ActorBase() != Level)
+		if (ActorBase && ActorBase != Level)
 		{
-			ActorBase()->RemoveBasedActor(this);
-			ActorBase()->StandingCount() = (uint8_t)std::min<size_t>(ActorBase()->BasedActors.size(), 0xff);
-			CallEvent(ActorBase(), EventName::Detach, { ExpressionValue::ObjectValue(this) });
+			ActorBase->RemoveBasedActor(this);
+			ActorBase->StandingCount = (uint8_t)std::min<size_t>(ActorBase->BasedActors.size(), 0xff);
+			CallEvent(ActorBase, EventName::Detach, { ExpressionValue::ObjectValue(this) });
 		}
 
-		ActorBase() = newBase;
+		ActorBase = newBase;
 
-		if (ActorBase() && ActorBase() != Level)
+		if (ActorBase && ActorBase != Level)
 		{
-			ActorBase()->AddBasedActor(this);
-			ActorBase()->StandingCount() = (uint8_t)std::min<size_t>(ActorBase()->BasedActors.size(), 0xff);
-			// Note: in the unlikely case of an actor having > 255 bases, StandingCount() won't be an accurate number.
-			CallEvent(ActorBase(), EventName::Attach, { ExpressionValue::ObjectValue(this) });
+			ActorBase->AddBasedActor(this);
+			ActorBase->StandingCount = (uint8_t)std::min<size_t>(ActorBase->BasedActors.size(), 0xff);
+			// Note: in the unlikely case of an actor having > 255 bases, StandingCount won't be an accurate number.
+			CallEvent(ActorBase, EventName::Attach, { ExpressionValue::ObjectValue(this) });
 		}
 
 		if (sendBaseChangeEvent)
@@ -101,16 +101,16 @@ void UActor::SetBase(UActor* newBase, bool sendBaseChangeEvent)
 
 void UActor::RelinkBasedActor()
 {
-	if (ActorBase() && ActorBase() != Level)
+	if (ActorBase && ActorBase != Level)
 	{
-		ActorBase()->AddBasedActor(this);
-		ActorBase()->StandingCount() = (uint8_t)std::min<size_t>(ActorBase()->BasedActors.size(), 0xff);
+		ActorBase->AddBasedActor(this);
+		ActorBase->StandingCount = (uint8_t)std::min<size_t>(ActorBase->BasedActors.size(), 0xff);
 	}
 }
 
 bool UActor::IsBasedOn(UActor* other)
 {
-	for (UActor* cur = other; cur; cur = cur->ActorBase())
+	for (UActor* cur = other; cur; cur = cur->ActorBase)
 	{
 		if (cur == this)
 		{

@@ -38,11 +38,11 @@ void FogmapBuilder::AddLight(UActor* light, vec3 view)
 {
 	if (light->FogInfo.brightness < 0.0f)
 	{
-		light->FogInfo.fogcolor = hsbtorgb(light->LightHue(), light->LightSaturation(), 128);
-		light->FogInfo.brightness = light->LightBrightness() * (1.0f / 255.0f) * light->VolumeBrightness() * (1.0f / 64.0f);
-		light->FogInfo.fog = light->VolumeFog() * (1.0f / 255.0f);
+		light->FogInfo.fogcolor = hsbtorgb(light->LightHue, light->LightSaturation, 128);
+		light->FogInfo.brightness = light->LightBrightness * (1.0f / 255.0f) * light->VolumeBrightness * (1.0f / 64.0f);
+		light->FogInfo.fog = light->VolumeFog * (1.0f / 255.0f);
 		light->FogInfo.radius = light->WorldVolumetricRadius();
-		light->FogInfo.location = light->Location();
+		light->FogInfo.location = light->Location;
 	}
 
 	vec3 fogcolor = light->FogInfo.fogcolor;

@@ -78,10 +78,9 @@ void UStruct::Load(ObjectStream* stream)
 
 		if (UProperty* prop = UObject::TryCast<UProperty>(child))
 		{
-			PropertyDataOffset nativeOffset = FindNativePropertyOffset(this, prop);
-			if (nativeOffset.DataOffset != 0x7fff'ffff)
+			if (auto nativeOffset = FindNativePropertyOffset(this, prop))
 			{
-				prop->DataOffset = nativeOffset;
+				prop->DataOffset = nativeOffset.value();
 			}
 			else if (UObject::TryCast<UBoolProperty>(prop))
 			{
@@ -93,15 +92,15 @@ void UStruct::Load(ObjectStream* stream)
 				{
 					size_t alignment = prop->ElementAlignment();
 					size_t size = prop->ElementSize();
-					prop->DataOffset.DataOffset = (offset + alignment - 1) / alignment * alignment;
+					prop->DataOffset.Offset = (offset + alignment - 1) / alignment * alignment;
 					prop->DataOffset.BitfieldMask = 1;
 					bitfieldMask = 2;
-					offset = prop->DataOffset.DataOffset + size;
+					offset = prop->DataOffset.Offset + size;
 					structAlignment = std::max(structAlignment, alignment);
 				}
 				else
 				{
-					prop->DataOffset.DataOffset = offset - prop->ElementSize();
+					prop->DataOffset.Offset = offset - prop->ElementSize();
 					prop->DataOffset.BitfieldMask = (uint32_t)bitfieldMask;
 					bitfieldMask <<= 1;
 				}
@@ -112,8 +111,8 @@ void UStruct::Load(ObjectStream* stream)
 
 				size_t alignment = prop->ArrayAlignment();
 				size_t size = prop->ArraySize();
-				prop->DataOffset.DataOffset = (offset + alignment - 1) / alignment * alignment;
-				offset = prop->DataOffset.DataOffset + size;
+				prop->DataOffset.Offset = (offset + alignment - 1) / alignment * alignment;
+				offset = prop->DataOffset.Offset + size;
 				structAlignment = std::max(structAlignment, alignment);
 			}
 

@@ -17,7 +17,7 @@ void UActor::DeusExConBindEvents()
 	UClass* clsConListItem = engine->packages->FindClass("ConSys.ConListItem");
 	UConListItem* conListItem = nullptr;
 
-	NameString bindName = BindName();
+	NameString bindName = BindName;
 	if (!bindName.IsNone())
 	{
 		for (UConItem* item = mission->conversations(); item; item = item->Next())
@@ -35,7 +35,7 @@ void UActor::DeusExConBindEvents()
 		}
 	}
 
-	NameString barkBindName = BarkBindName();
+	NameString barkBindName = BarkBindName;
 	if (!barkBindName.IsNone())
 	{
 		for (UConItem* item = mission->conversations(); item; item = item->Next())
@@ -53,5 +53,5 @@ void UActor::DeusExConBindEvents()
 		}
 	}
 
-	ConListItems() = conListItem;
+	ConListItems = conListItem;
 }

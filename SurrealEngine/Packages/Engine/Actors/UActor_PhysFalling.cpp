@@ -15,13 +15,13 @@ void UActor::TickFalling(float elapsed)
 	if (HasLeftWorld())
 		return;
 
-	UZoneInfo* zone = Region().Zone;
+	UZoneInfo* zone = Region.Zone;
 	UDecoration* decor = UObject::TryCast<UDecoration>(this);
 	UPawn* pawn = UObject::TryCast<UPawn>(this);
 
 	// UnrealScript property references
-	vec3& acceleration = Acceleration();
-	vec3& velocity = Velocity();
+	vec3& acceleration = Acceleration;
+	vec3& velocity = Velocity;
 	float groundSpeed = 0.0f;
 
 	if (pawn)
@@ -45,7 +45,7 @@ void UActor::TickFalling(float elapsed)
 		fluidFriction = pawn->FootRegion().Zone->ZoneFluidFriction();
 	}
 
-	OldLocation() = Location();
+	OldLocation = Location;
 	bJustTeleported() = false;
 
 	float fluidFactor = 1.0f - fluidFriction * elapsed;

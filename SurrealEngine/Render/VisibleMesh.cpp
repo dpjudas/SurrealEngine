@@ -15,7 +15,7 @@
 
 bool VisibleMesh::DrawMesh(VisibleFrame* frame, UActor* actor, bool wireframe, bool translucentPass)
 {
-	UMesh* mesh = actor->Mesh();
+	UMesh* mesh = actor->Mesh;
 	if (!mesh)
 		return false;
 
@@ -24,13 +24,13 @@ bool VisibleMesh::DrawMesh(VisibleFrame* frame, UActor* actor, bool wireframe, b
 
 	// DrawDebugInfo(frame, actor);
 
-	mat4 objectToWorld = mat4::translate(actor->Location() + actor->PrePivot()) * Coords::Rotation(actor->Rotation()).ToMatrix() * mat4::scale(actor->DrawScale());
+	mat4 objectToWorld = mat4::translate(actor->Location + actor->PrePivot) * Coords::Rotation(actor->Rotation).ToMatrix() * mat4::scale(actor->DrawScale);
 	mat4 meshToWorld = objectToWorld * mesh->meshToObject;
 
 	// Note: using transpose seems to be wrong here
-	mat3 meshNormalToWorld = mat3(Coords::Rotation(actor->Rotation()).ToMatrix() * Coords::Rotation(mesh->RotOrigin).ToMatrix());
+	mat3 meshNormalToWorld = mat3(Coords::Rotation(actor->Rotation).ToMatrix() * Coords::Rotation(mesh->RotOrigin).ToMatrix());
 
-	bool needsTranslucentPass = DrawMeshAtLocation(frame, actor, actor, mesh, meshToWorld, meshNormalToWorld, actor->DrawScale(), translucentPass);
+	bool needsTranslucentPass = DrawMeshAtLocation(frame, actor, actor, mesh, meshToWorld, meshNormalToWorld, actor->DrawScale, translucentPass);
 
 	// Weapon attachment drawing:
 	if (UPawn* pawn = UObject::TryCast<UPawn>(actor))
@@ -77,13 +77,13 @@ bool VisibleMesh::DrawMeshAtLocation(VisibleFrame* frame, UActor* actor, UActor*
 bool VisibleMesh::DrawMesh(VisibleFrame* frame, UActor* actor, UActor* lightLocationActor, UMesh* mesh, const mat4& ObjectToWorld, const mat3& ObjectNormalToWorld, float scale, bool translucentPass)
 {
 	UActor* animSource = actor;
-	if (engine->LaunchInfo.ue1Version > 219 && actor->bAnimByOwner() && actor->Owner())
-		animSource = actor->Owner();
+	if (engine->LaunchInfo.ue1Version > 219 && actor->bAnimByOwner() && actor->Owner)
+		animSource = actor->Owner;
 
-	MeshAnimSeq* seq = mesh->GetSequence(animSource->AnimSequence());
+	MeshAnimSeq* seq = mesh->GetSequence(animSource->AnimSequence);
 	if (!seq)
 		return false;
-	float animFrame = animSource->AnimFrame() * seq->NumFrames;
+	float animFrame = animSource->AnimFrame * seq->NumFrames;
 
 	int vertexOffsets[3];
 	float t0, t1;
@@ -219,7 +219,7 @@ void VisibleMesh::SetupTextures(UActor* actor, UMesh* mesh, bool isLodMesh)
 		{
 			// Skin acts as MultiSkin[0], unless the mesh group has no texture
 			if (!mesh->Textures[i] || i == 0)
-				tex = actor->Skin();
+				tex = actor->Skin;
 
 			// Check mesh skin next
 			if (!tex)
@@ -227,7 +227,7 @@ void VisibleMesh::SetupTextures(UActor* actor, UMesh* mesh, bool isLodMesh)
 
 			// Check texture
 			if (!tex)
-				tex = actor->Texture();
+				tex = actor->Texture;
 
 			// Get the last multiskin
 			if (!tex)
@@ -263,13 +263,13 @@ void VisibleMesh::SetupTextures(UActor* actor, UMesh* mesh, bool isLodMesh)
 		engine->render->Mesh.textures[i] = tex;
 	}
 
-	if (actor->Texture())
+	if (actor->Texture)
 	{
-		engine->render->Mesh.envmap = actor->Texture();
+		engine->render->Mesh.envmap = actor->Texture;
 	}
-	else if (actor->Region().Zone && actor->Region().Zone->EnvironmentMap())
+	else if (actor->Region.Zone && actor->Region.Zone->EnvironmentMap())
 	{
-		engine->render->Mesh.envmap = actor->Region().Zone->EnvironmentMap();
+		engine->render->Mesh.envmap = actor->Region.Zone->EnvironmentMap();
 	}
 	else if (actor->Level->EnvironmentMap())
 	{
@@ -312,10 +312,10 @@ void VisibleMesh::FindAttachmentPoints(ULodMesh* mesh, const mat4& ObjectToWorld
 bool VisibleMesh::DrawMeshFaces(VisibleFrame* frame, UActor* actor, UActor* lightLocationActor, UMesh* mesh, const mat4& ObjectToWorld, const mat3& ObjectNormalToWorld, float scale, const MeshLayerInfo* layers, int numLayers, bool translucentPass)
 {
 	auto lightsys = &engine->Level->Light;
-	float fatness = actor->Fatness() / 16.0f - 8.0f;
+	float fatness = actor->Fatness / 16.0f - 8.0f;
 
 	uint32_t polyFlags = 0;
-	switch (actor->Style())
+	switch (actor->Style)
 	{
 	default: break;
 	case STY_None: break;
@@ -329,9 +329,9 @@ bool VisibleMesh::DrawMeshFaces(VisibleFrame* frame, UActor* actor, UActor* ligh
 	if (actor->bMeshEnviroMap()) polyFlags |= PF_Environment;
 	if (actor->bMeshCurvy()) polyFlags |= PF_Flat;
 	if (actor->bNoSmooth()) polyFlags |= PF_NoSmooth;
-	if (actor->bUnlit() || actor->Region().ZoneNumber == 0) polyFlags |= PF_Unlit;
+	if (actor->bUnlit() || actor->Region.ZoneNumber == 0) polyFlags |= PF_Unlit;
 
-	UZoneInfo* zoneActor = engine->GetZoneActor(actor->Region().ZoneNumber);
+	UZoneInfo* zoneActor = engine->GetZoneActor(actor->Region.ZoneNumber);
 
 	VertexLight vertexLight;
 	lightsys->InitVertexLight(vertexLight, lightLocationActor, zoneActor, vec4((ObjectToWorld * (mesh->BoundingSphere.xyz(), 1.0f)).xyz(), mesh->BoundingSphere.z * scale));
@@ -456,7 +456,7 @@ void VisibleMesh::DrawDebugInfo(VisibleFrame* frame, UActor* actor)
 		}
 		else if (latentState == LatentRunState::MoveToward && pawn->MoveTarget())
 		{
-			end = pawn->MoveTarget()->Location();
+			end = pawn->MoveTarget()->Location;
 		}
 		else if (latentState == LatentRunState::StrafeTo)
 		{
@@ -471,7 +471,7 @@ void VisibleMesh::DrawDebugInfo(VisibleFrame* frame, UActor* actor)
 			return;
 		}
 
-		vec3 start = pawn->Location();
+		vec3 start = pawn->Location;
 		start.z += pawn->BaseEyeHeight();
 		end.z += pawn->BaseEyeHeight();
 
@@ -485,9 +485,9 @@ void VisibleMesh::DrawDebugInfo(VisibleFrame* frame, UActor* actor)
 
 	// Draw desired rotation:
 	{
-		vec3 start = pawn->Location();
+		vec3 start = pawn->Location;
 		start.z += pawn->BaseEyeHeight() * 0.5f;
-		vec3 end = start + (Coords::Rotation(pawn->DesiredRotation()).ToMatrix() * vec4(1.0f, 0.0f, 0.0f, 1.0f)).xyz() * 100.0f;
+		vec3 end = start + (Coords::Rotation(pawn->DesiredRotation).ToMatrix() * vec4(1.0f, 0.0f, 0.0f, 1.0f)).xyz() * 100.0f;
 		engine->render->Device->Draw3DLine(
 			vec4(0.6f, 0.6f, 1.0f, 1.0f),
 			0,
@@ -505,14 +505,14 @@ void VisibleMesh::DrawDebugInfo(VisibleFrame* frame, UActor* actor)
 	// Draw last calculated path for the bot
 	if (engine->LaunchInfo.ue1Version > 219)
 	{
-		vec3 start = pawn->Location();
+		vec3 start = pawn->Location;
 		start.z += pawn->BaseEyeHeight();
 
 		for (UNavigationPoint* p : pawn->RouteCache())
 		{
 			if (!p)
 				break;
-			vec3 end = p->Location();
+			vec3 end = p->Location;
 			end.z += pawn->BaseEyeHeight();
 			engine->render->Device->Draw3DLine(
 				vec4(1.0f, 1.0f, 0.0f, 1.0f),

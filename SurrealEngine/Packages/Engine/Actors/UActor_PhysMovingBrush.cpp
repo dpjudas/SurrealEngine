@@ -12,7 +12,7 @@
 
 void UActor::TickMovingBrush(float elapsed)
 {
-	OldLocation() = Location();
+	OldLocation = Location;
 
 	UMover* mover = UObject::TryCast<UMover>(this);
 	if (mover)
@@ -23,11 +23,11 @@ void UActor::TickMovingBrush(float elapsed)
 			if (!bInterpolating())
 				break;
 
-			if (PhysRate() <= 0.0f)
+			if (PhysRate <= 0.0f)
 				break;
 
-			float physAlpha = PhysAlpha();
-			float physRate = PhysRate();
+			float physAlpha = PhysAlpha;
+			float physRate = PhysRate;
 
 			physAlpha += physRate * timeLeft;
 			if (physAlpha > 1.0f)
@@ -59,10 +59,10 @@ void UActor::TickMovingBrush(float elapsed)
 
 			// LogMessage("Moving brush: " + std::to_string(t) + " key=" + std::to_string(keyIndex) +" keypos=(" + std::to_string(keypos.x) + "," + std::to_string(keypos.y) + "," + std::to_string(keypos.z) + ")");
 
-			if (TryMove(targetPos - Location()).Fraction == 1.0f)
+			if (TryMove(targetPos - Location).Fraction == 1.0f)
 			{
 				SetRotation(targetRotation);
-				PhysAlpha() = physAlpha;
+				PhysAlpha = physAlpha;
 
 				if (physAlpha == 1.0f)
 				{
@@ -74,5 +74,5 @@ void UActor::TickMovingBrush(float elapsed)
 	}
 
 	if (elapsed > 0.0f)
-		Velocity() = (Location() - OldLocation()) / elapsed;
+		Velocity = (Location - OldLocation) / elapsed;
 }

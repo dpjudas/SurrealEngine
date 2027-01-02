@@ -19,7 +19,7 @@ bool CollisionSystem::IsOverlapping(UActor* actor1, UActor* actor2)
 
 CollisionHitList CollisionSystem::OverlapTest(UActor* actor)
 {
-	return OverlapTest(actor->Location(), actor->CollisionHeight(), actor->CollisionRadius(), true, false, false);
+	return OverlapTest(actor->Location, actor->CollisionHeight, actor->CollisionRadius, true, false, false);
 }
 
 CollisionHitList CollisionSystem::OverlapTest(const vec3& location, float height, float radius, bool testActors, bool testWorld, bool visibilityOnly)
@@ -109,17 +109,17 @@ void CollisionSystem::AddToCollision(UActor* actor)
 {
 	if (actor->bCollideActors())
 	{
-		vec3 location = actor->Location();
-		float height = actor->CollisionHeight();
-		float radius = actor->CollisionRadius();
+		vec3 location = actor->Location;
+		float height = actor->CollisionHeight;
+		float radius = actor->CollisionRadius;
 		vec3 extents = { radius, radius, height };
 
 		if (UMover* mover = UObject::TryCast<UMover>(actor))
 		{
-			UModel* brush = mover->Brush();
+			UModel* brush = mover->Brush;
 			if (brush)
 			{
-				mat4 objectToWorld = mat4::translate(actor->Location()) * Coords::Rotation(actor->Rotation()).ToMatrix() * mat4::scale(mover->MainScale().Scale) * mat4::translate(-actor->PrePivot());
+				mat4 objectToWorld = mat4::translate(actor->Location) * Coords::Rotation(actor->Rotation).ToMatrix() * mat4::scale(mover->MainScale().Scale) * mat4::translate(-actor->PrePivot);
 				BBox bbox = brush->BoundingBox.transform(objectToWorld);
 				location = bbox.center();
 				extents = bbox.extents() + 0.1f; // 0.1 for numerical stability

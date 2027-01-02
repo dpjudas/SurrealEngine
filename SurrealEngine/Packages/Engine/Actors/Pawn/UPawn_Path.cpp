@@ -83,10 +83,10 @@ std::pair<Array<UNavigationPoint*>, int32_t> UPawn::FindPathToEndPoint(UNavigati
 	std::set<int> visited;
 	Array<Step> steps;
 	Array<size_t> stepEnds;
-	const Array<LevelReachSpec>& reachSpecs = XLevel()->ReachSpecs;
+	const Array<LevelReachSpec>& reachSpecs = XLevel->ReachSpecs;
 
-	int radius = (int)CollisionRadius();
-	int height = (int)CollisionHeight();
+	int radius = (int)CollisionRadius;
+	int height = (int)CollisionHeight;
 
 	// Search through the nav node links until we find an end point
 
@@ -152,8 +152,8 @@ std::pair<Array<UNavigationPoint*>, int32_t> UPawn::FindPathToEndPoint(UNavigati
 
 		// Skip path parts we already are touching
 		float minDist = (float)radius;
-		vec3 d = step.navpoint->Location() - Location();
-		float heightDiff = step.navpoint->Location().z - Location().z;
+		vec3 d = step.navpoint->Location - Location;
+		float heightDiff = step.navpoint->Location.z - Location.z;
 		if (dot(d, d) < minDist * minDist && std::abs(heightDiff) < (float)height)
 		{
 			path.clear();
@@ -189,7 +189,7 @@ UObject* UPawn::FindRandomDest()
 {
 	// Find initial navpoints reachable from our location
 	int maxActorReachableCalls = 8; // upper bound for how expensive this can get
-	vec3 eyePos = Location();
+	vec3 eyePos = Location;
 	eyePos.z += BaseEyeHeight();
 	std::vector<UNavigationPoint*> reachablePoints;
 	for (UNavigationPoint* navPoint = Level->NavigationPointList(); navPoint && reachablePoints.size() < maxActorReachableCalls; navPoint = navPoint->nextNavigationPoint())
@@ -198,7 +198,7 @@ UObject* UPawn::FindRandomDest()
 			continue; // Skip nav nodes only for the player if we aren't one
 
 		float maxDist = 1000.0;
-		vec3 d = navPoint->Location() - Location();
+		vec3 d = navPoint->Location - Location;
 		if (dot(d, d) > maxDist * maxDist)
 			continue; // Ignore things too far away
 
@@ -213,9 +213,9 @@ UObject* UPawn::FindRandomDest()
 		return nullptr;
 
 	// Add all navpoints reachable via reachspecs from what we can already reached
-	const Array<LevelReachSpec>& reachSpecs = XLevel()->ReachSpecs;
-	int radius = (int)CollisionRadius();
-	int height = (int)CollisionHeight();
+	const Array<LevelReachSpec>& reachSpecs = XLevel->ReachSpecs;
+	int radius = (int)CollisionRadius;
+	int height = (int)CollisionHeight;
 	for (size_t i = 0; i < reachablePoints.size(); i++)
 	{
 		UNavigationPoint* navPoint = reachablePoints[i];
@@ -267,7 +267,7 @@ bool UPawn::MarkReachableNavEndPoints()
 				continue; // Skip nav nodes only for the player if we aren't one
 
 			float maxDist = 1000.0;
-			vec3 d = navPoint->Location() - Location();
+			vec3 d = navPoint->Location - Location;
 			if (dot(d, d) > maxDist * maxDist)
 				continue; // Ignore things too far away
 
@@ -294,7 +294,7 @@ UObject* UPawn::FindPathToward(UObject* anActor, bool singlePath)
 	}
 	else if (auto actor = UObject::TryCast<UActor>(anActor))
 	{
-		return FindPathToward(FindClosestNavPoint(actor->Location()), singlePath);
+		return FindPathToward(FindClosestNavPoint(actor->Location), singlePath);
 	}
 	else
 	{
@@ -312,7 +312,7 @@ UNavigationPoint* UPawn::FindClosestNavPoint(vec3 location)
 			continue; // Skip nav nodes only for the player if we aren't one
 
 		float maxDist = 500;
-		vec3 d = navPoint->Location() - location;
+		vec3 d = navPoint->Location - location;
 		float distsqr = dot(d, d);
 		if (distsqr > maxDist * maxDist)
 			continue; // Ignore things too far away
@@ -328,7 +328,7 @@ UNavigationPoint* UPawn::FindClosestNavPoint(vec3 location)
 	// Find the first reachable nav point
 	for (auto& p : navPoints)
 	{
-		vec3 eyePos = p.first->Location();
+		vec3 eyePos = p.first->Location;
 		eyePos.z += BaseEyeHeight();
 		if (FastTrace(location, eyePos))
 			return p.first;

@@ -814,7 +814,7 @@ void UWindow::PlaySound(UObject* newsound, std::optional<float> Volume, std::opt
 	if (s && player)
 	{
 		int id = engine->audiodev->CreateSoundId(player, SLOT_Misc, false);
-		vec3 location = player->Location();
+		vec3 location = player->Location;
 		if (posX)
 			location.x = *posX;
 		if (posY)

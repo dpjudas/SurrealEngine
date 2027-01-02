@@ -36,6 +36,8 @@ void UObject::LoadNow()
 		}
 		else if (auto s = UObject::TryCast<UStruct>(this))
 		{
+			package = info->package;
+
 			if (s->BaseStruct)
 			{
 				if (s->BaseStruct->Properties.empty())
@@ -46,8 +48,14 @@ void UObject::LoadNow()
 
 			if (auto c = UObject::TryCast<UClass>(this))
 			{
-				c->NativeInstanceSize = sizeof(UObject);
-				PropertyData.Init(c, nullptr);
+				for (UStruct* cur = c; cur; cur = cur->BaseStruct)
+				{
+					c->NativeInstanceSize = info->package->GetPackageManager()->GetNativeInstanceSize(cur->Name);
+					if (c->NativeInstanceSize != 0)
+						break;
+				}
+
+				c->InitDefaultObject();
 				Outer = info->Outer;
 			}
 		}
@@ -117,14 +125,8 @@ void UObject::Load(ObjectStream* stream)
 
 	if (!UObject::TryCast<UClass>(this))
 	{
-		PropertyData.Init(Class, this);
+		PropertyData.Init(Class, this, false);
 		PropertyData.Load(stream);
-		if (Class && !Class->Properties.empty())
-		{
-			SetObject("Class", Class);
-			SetName("Name", Name);
-			SetInt("ObjectFlags", (int)Flags);
-		}
 	}
 }
 
@@ -176,19 +178,9 @@ void UObject::Save(PackageStreamWriter* stream)
 	}
 }
 
-PropertyDataOffset UObject::GetPropertyDataOffset(const NameString& name) const
-{
-	for (UProperty* prop : PropertyData.Class->Properties)
-	{
-		if (prop->Name == name)
-			return prop->DataOffset;
-	}
-	return PropertyDataOffset();
-}
-
 UProperty* UObject::GetMemberProperty(const NameString& propName) const
 {
-	for (UProperty* prop : PropertyData.Class->Properties)
+	for (UProperty* prop : Class->Properties)
 	{
 		if (prop->Name == propName)
 			return prop;
@@ -218,7 +210,7 @@ void* UObject::GetProperty(const NameString& propName)
 
 bool UObject::HasProperty(const NameString& name) const
 {
-	for (UProperty* prop : PropertyData.Class->Properties)
+	for (UProperty* prop : Class->Properties)
 	{
 		if (prop->Name == name)
 			return true;
@@ -431,7 +423,7 @@ Array<UProperty*> UObject::GetAllProperties()
 {
 	Array<UProperty*> result;
 
-	for (UProperty* prop : PropertyData.Class->Properties)
+	for (UProperty* prop : Class->Properties)
 	{
 		result.push_back(prop);
 	}
@@ -443,7 +435,7 @@ Array<UProperty*> UObject::GetAllUserEditableProperties()
 {
 	Array<UProperty*> result;
 
-	for (UProperty* prop : PropertyData.Class->Properties)
+	for (UProperty* prop : Class->Properties)
 	{
 		if (bool(prop->PropFlags & PropertyFlags::Edit))
 			result.push_back(prop);
@@ -457,7 +449,7 @@ Array<UProperty*> UObject::GetAllTravelProperties()
 	// Only DeusEx marks Inventory as a travel property.
 
 	Array<UProperty*> result;
-	for (UProperty* prop : PropertyData.Class->Properties)
+	for (UProperty* prop : Class->Properties)
 	{
 		if (AllFlags(prop->PropFlags, PropertyFlags::Travel) || prop->Name == "Inventory")
 			result.push_back(prop);
@@ -578,13 +570,11 @@ void PropertyDataBlock::Reset()
 		}
 	}*/
 	AlignedFree(Data);
-	AlignedFree(NativeData);
 	Data = nullptr;
-	NativeData = nullptr;
 	Class = nullptr;
 }
 
-void PropertyDataBlock::Init(UClass* cls, UObject* instance)
+void PropertyDataBlock::Init(UClass* cls, UObject* instance, bool isDefaultObject)
 {
 	Reset();
 
@@ -592,38 +582,35 @@ void PropertyDataBlock::Init(UClass* cls, UObject* instance)
 	Size = cls->StructSize;
 	Data = AlignedAlloc(cls->StructAlignment, cls->StructSize);
 
-	if (instance)
-	{
-		// Place the pointer to the c++ instance of the object where ObjectInternal is located
-		*static_cast<UObject**>(Data) = instance;
-	}
-	else
-	{
-		// For a default block we don't have a real C++ class instance. Allocate memory for a fake one so negative DataOffsets still works.
-		NativeData = AlignedAlloc(alignof(UObject), cls->NativeInstanceSize);
-		*static_cast<void**>(Data) = NativeData;
-	}
+	if (!cls->Properties.empty() && cls->Properties.front()->Name != "ObjectInternal")
+		Exception::Throw("Not an object!");
+
+	// Place the pointer to the c++ instance of the object where UE1 placed the vtbl (ObjectInternal)
+	*static_cast<UObject**>(Data) = instance;
 
 	for (UProperty* prop : cls->Properties)
 	{
-		if (prop->DataOffset.DataOffset >= 0 && prop->DataOffset.DataOffset < sizeof(UObject*))
+		if (!prop->DataOffset.Native && prop->DataOffset.Offset < sizeof(UObject*))
 			continue; // Ignore ObjectInternal as we used that for the instance
 
 #ifdef _DEBUG
-		if (prop->DataOffset.DataOffset >= 0 && prop->DataOffset.DataOffset + prop->ArraySize() > cls->StructSize)
+		if ((prop->DataOffset.Native && prop->DataOffset.Offset + prop->ArraySize() > cls->NativeInstanceSize) ||
+			(!prop->DataOffset.Native && prop->DataOffset.Offset + prop->ArraySize() > cls->StructSize))
+		{
 			Exception::Throw("Memory corruption detected!");
+		}
 #endif
 
-		if (instance)
+		if (!isDefaultObject)
 		{
 			// This is an object instance.
 			// Copy all properties over from the class default block, except those we already initialized.
 			if (prop->Name != "Class" && prop->Name != "Name" && prop->Name != "ObjectFlags")
 			{
-				if (prop->DataOffset.DataOffset < 0)
-					prop->CopyArray(Ptr(prop), cls->PropertyData.Ptr(prop));
+				if (prop->DataOffset.Native)
+					prop->CopyArray(Ptr(prop), cls->DefaultObject->PropertyData.Ptr(prop));
 				else
-					prop->CopyConstructArray(Ptr(prop), cls->PropertyData.Ptr(prop));
+					prop->CopyConstructArray(Ptr(prop), cls->DefaultObject->PropertyData.Ptr(prop));
 			}
 		}
 		else
@@ -631,19 +618,24 @@ void PropertyDataBlock::Init(UClass* cls, UObject* instance)
 			// This is a default block.
 			// If the property comes from the base class, copy its value over from its default block.
 			// Otherwise this is a new property for this class, which we default (zero) initialize.
-			if (prop->DataOffset.DataOffset < 0)
+
+			auto parent = static_cast<UClass*>(cls->BaseStruct);
+
+			if (prop->DataOffset.Native)
 			{
-				// Native property. We always construct it here as the native property wasn't initialized by c++
-				if (cls->BaseStruct && (-prop->DataOffset.DataOffset) < (ptrdiff_t)static_cast<UClass*>(cls->BaseStruct)->NativeInstanceSize)
-					prop->CopyConstructArray(Ptr(prop), cls->BaseStruct->PropertyData.Ptr(prop));
-				else
-					prop->ConstructArray(Ptr(prop));
+				// The native properties that are part of UObject have already been initialized
+				if (prop->DataOffset.Offset >= sizeof(UObject))
+				{
+					if (parent && prop->DataOffset.Offset < parent->NativeInstanceSize)
+						prop->CopyConstructArray(Ptr(prop), parent->DefaultObject->PropertyData.Ptr(prop));
+					else
+						prop->ConstructArray(Ptr(prop));
+				}
 			}
 			else
 			{
-				// Unrealscript property
-				if (cls->BaseStruct && prop->DataOffset.DataOffset < (ptrdiff_t)cls->BaseStruct->PropertyData.Size)
-					prop->CopyConstructArray(Ptr(prop), cls->BaseStruct->PropertyData.Ptr(prop));
+				if (parent && prop->DataOffset.Offset < parent->DefaultObject->PropertyData.Size)
+					prop->CopyConstructArray(Ptr(prop), parent->DefaultObject->PropertyData.Ptr(prop));
 				else
 					prop->ConstructArray(Ptr(prop));
 			}

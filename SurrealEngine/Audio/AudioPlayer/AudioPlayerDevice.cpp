@@ -78,9 +78,9 @@ void AudioPlayerDevice::Update()
 	UActor* listener = engine->CameraActor;
 	if (listener)
 	{
-		viewport.location = listener->Location();
-		viewport.velocity = listener->Velocity();
-		Coords::Rotation(listener->Rotation()).GetAxes(viewport.at, viewport.left, viewport.up);
+		viewport.location = listener->Location;
+		viewport.velocity = listener->Velocity;
+		Coords::Rotation(listener->Rotation).GetAxes(viewport.at, viewport.left, viewport.up);
 	}
 
 	for (int channel = 0, count = (int)channels.size(); channel < count; channel++)

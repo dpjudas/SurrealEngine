@@ -11,11 +11,11 @@ void UPawn::InitActorZone()
 {
 	UActor::InitActorZone();
 
-	FootRegion() = FindRegion({ 0.0f, 0.0f, -CollisionHeight() });
+	FootRegion() = FindRegion({ 0.0f, 0.0f, -CollisionHeight });
 	HeadRegion() = FindRegion({ 0.0f, 0.0f, EyeHeight() });
 
 	if (engine->LaunchInfo.ue1Version > 219 && PlayerReplicationInfo())
-		PlayerReplicationInfo()->PlayerZone() = Region().Zone;
+		PlayerReplicationInfo()->PlayerZone() = Region.Zone;
 }
 
 void UPawn::UpdateActorZone()
@@ -23,7 +23,7 @@ void UPawn::UpdateActorZone()
 	UActor::UpdateActorZone();
 
 	PointRegion oldfootregion = FootRegion();
-	PointRegion newfootregion = FindRegion({ 0.0f, 0.0f, -CollisionHeight() });
+	PointRegion newfootregion = FindRegion({ 0.0f, 0.0f, -CollisionHeight });
 	if (oldfootregion.Zone && oldfootregion.Zone != newfootregion.Zone)
 	{
 		CallEvent(this, EventName::FootZoneChange, { ExpressionValue::ObjectValue(newfootregion.Zone) });
@@ -55,5 +55,5 @@ void UPawn::UpdateActorZone()
 	HeadRegion() = newheadregion;
 
 	if (engine->LaunchInfo.ue1Version > 219 && PlayerReplicationInfo())
-		PlayerReplicationInfo()->PlayerZone() = Region().Zone;
+		PlayerReplicationInfo()->PlayerZone() = Region.Zone;
 }

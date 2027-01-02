@@ -50,13 +50,13 @@ void RenderSubsystem::DrawViewport(UViewportWindow* viewport)
 	{
 		originActorWasHidden = originActor->bHidden();
 		originActor->bHidden() = true;
-		location = originActor->Location() + viewport->relLocation();
+		location = originActor->Location + viewport->relLocation();
 		if (viewport->bUseEyeHeight())
 		{
 			if (auto pawn = UObject::TryCast<UPawn>(originActor))
 				location.z += pawn->BaseEyeHeight();
 		}
-		rotation = originActor->Rotation();
+		rotation = originActor->Rotation;
 	}
 	else
 	{
@@ -70,7 +70,7 @@ void RenderSubsystem::DrawViewport(UViewportWindow* viewport)
 	}
 	else if (UActor* watchActor = viewport->watchActor())
 	{
-		vec3 lookAt = watchActor->Location();
+		vec3 lookAt = watchActor->Location;
 		if (viewport->bWatchEyeHeight())
 		{
 			if (auto pawn = UObject::TryCast<UPawn>(watchActor))

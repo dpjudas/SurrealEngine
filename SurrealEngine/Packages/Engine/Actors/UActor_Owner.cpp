@@ -5,18 +5,18 @@
 
 void UActor::SetOwner(UActor* newOwner)
 {
-	if (Owner())
+	if (Owner)
 	{
-		CallEvent(Owner(), EventName::LostChild, { ExpressionValue::ObjectValue(this) });
-		Owner()->RemoveChildActor(this);
+		CallEvent(Owner, EventName::LostChild, { ExpressionValue::ObjectValue(this) });
+		Owner->RemoveChildActor(this);
 	}
 
-	Owner() = newOwner;
+	Owner = newOwner;
 
-	if (Owner())
+	if (Owner)
 	{
-		CallEvent(Owner(), EventName::GainedChild, { ExpressionValue::ObjectValue(this) });
-		Owner()->AddChildActor(this);
+		CallEvent(Owner, EventName::GainedChild, { ExpressionValue::ObjectValue(this) });
+		Owner->AddChildActor(this);
 	}
 }
 
@@ -46,7 +46,7 @@ void UActor::RemoveChildActor(UActor* actor)
 
 bool UActor::IsOwnedBy(UActor* owner)
 {
-	for (UActor* cur = this; cur; cur = cur->Owner())
+	for (UActor* cur = this; cur; cur = cur->Owner)
 	{
 		if (cur == owner)
 		{

@@ -198,20 +198,20 @@ Array<UActor*> OverlapTester::CollidingActors(const vec3& origin, float height, 
 
 Array<UActor*> OverlapTester::EncroachingActors(UActor* actor)
 {
-	UModel* brush = actor->Brush();
+	UModel* brush = actor->Brush;
 	if (!brush)
-		return CollidingActors(actor->Location(), actor->CollisionHeight(), actor->CollisionRadius());
+		return CollidingActors(actor->Location, actor->CollisionHeight, actor->CollisionRadius);
 
 	// To do: is radius and height correct for a mover? Should it use the brush bounding box?
 
-	vec3 origin = actor->Location();
-	float height = actor->CollisionHeight();
-	float radius = actor->CollisionRadius();
+	vec3 origin = actor->Location;
+	float height = actor->CollisionHeight;
+	float radius = actor->CollisionRadius;
 	vec3 extents = { radius, radius, height };
 
-	mat4 rotateObjToWorld = Coords::Rotation(actor->Rotation()).ToMatrix();
+	mat4 rotateObjToWorld = Coords::Rotation(actor->Rotation).ToMatrix();
 	mat4 rotateWorldToObj = mat4::transpose(rotateObjToWorld);
-	vec3 prePivot = actor->PrePivot();
+	vec3 prePivot = actor->PrePivot;
 
 	vec3 mainScale(1.0f);
 	if (UMover* mover = UActor::TryCast<UMover>(actor))
@@ -237,13 +237,13 @@ Array<UActor*> OverlapTester::EncroachingActors(UActor* actor)
 						if (actor->Collision.CheckCounter != checkCounter)
 						{
 							actor->Collision.CheckCounter = checkCounter;
-							if (testActor == actor || testActor->Brush())
+							if (testActor == actor || testActor->Brush)
 								continue;
 
-							vec3 localOrigin = (rotateWorldToObj * vec4(testActor->Location() - origin, 1.0f)).xyz() / mainScale + prePivot;
+							vec3 localOrigin = (rotateWorldToObj * vec4(testActor->Location - origin, 1.0f)).xyz() / mainScale + prePivot;
 
-							float testHeight = testActor->CollisionHeight();
-							float testRadius = testActor->CollisionRadius();
+							float testHeight = testActor->CollisionHeight;
+							float testRadius = testActor->CollisionRadius;
 							vec3 testExtents = { testRadius, testRadius, testHeight };
 							testExtents /= mainScale;
 
@@ -282,7 +282,7 @@ Array<UActor*> OverlapTester::EncroachingActors(UActor* actor)
 
 bool OverlapTester::IsOverlapping(UActor* actor1, UActor* actor2)
 {
-	return CylinderActorOverlap(to_dvec3(actor1->Location()), actor1->CollisionHeight(), actor1->CollisionRadius(), actor2);
+	return CylinderActorOverlap(to_dvec3(actor1->Location), actor1->CollisionHeight, actor1->CollisionRadius, actor2);
 }
 
 bool OverlapTester::CylinderCylinderOverlap(const dvec3& cylinderCenterA, double cylinderHeightA, double cylinderRadiusA, const dvec3& cylinderCenterB, double cylinderHeightB, double cylinderRadiusB)
@@ -331,12 +331,12 @@ bool OverlapTester::SphereCapsuleOverlap(const dvec3& sphereCenter, double spher
 
 bool OverlapTester::SphereActorOverlap(const dvec3& sphereCenter, double sphereRadius, UActor* actor)
 {
-	if (actor->Brush()) // Ignore brushes for now
+	if (actor->Brush) // Ignore brushes for now
 		return false;
 
-	dvec3 center = to_dvec3(actor->Location());
-	double height = actor->CollisionHeight();
-	double radius = actor->CollisionRadius();
+	dvec3 center = to_dvec3(actor->Location);
+	double height = actor->CollisionHeight;
+	double radius = actor->CollisionRadius;
 
 	// Note: this isn't entirely accurate - what does UE1 do?
 	return SphereCapsuleOverlap(sphereCenter, sphereRadius, center, std::max(height - radius, 0.0), radius);
@@ -344,11 +344,11 @@ bool OverlapTester::SphereActorOverlap(const dvec3& sphereCenter, double sphereR
 
 bool OverlapTester::CylinderActorOverlap(const dvec3& origin, double cylinderHeight, double cylinderRadius, UActor* actor)
 {
-	if (actor->Brush()) // Ignore brushes for now
+	if (actor->Brush) // Ignore brushes for now
 		return false;
 
-	dvec3 center = to_dvec3(actor->Location());
-	double height = actor->CollisionHeight();
-	double radius = actor->CollisionRadius();
+	dvec3 center = to_dvec3(actor->Location);
+	double height = actor->CollisionHeight;
+	double radius = actor->CollisionRadius;
 	return CylinderCylinderOverlap(origin, cylinderHeight, cylinderRadius, center, height, radius);
 }

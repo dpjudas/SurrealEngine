@@ -111,7 +111,7 @@ public:
 
 	static void ThrowIfTypeMismatch(const PropertyHeader& header, UnrealPropertyType type);
 
-	inline void* Ptr(void* data);
+	inline void* Ptr(void* data) const;
 	inline const void* Ptr(const void* data) const;
 
 	int ArrayDimension = 1;
@@ -151,62 +151,40 @@ public:
 // Dummy property class so we can keep the virtual functions in UProperty abstract
 typedef UPropertyT<int> UAbstractProperty;
 
-inline void* UProperty::Ptr(void* data)
+inline void* UProperty::Ptr(void* data) const
 {
-	ptrdiff_t offset = DataOffset.DataOffset;
-	if (offset < 0)
+	if (DataOffset.Native)
 	{
-		// Native property
-		return (*static_cast<uint8_t**>(data)) - offset;
+		return (*static_cast<uint8_t**>(data)) + DataOffset.Offset;
 	}
 	else
 	{
-		return static_cast<uint8_t*>(data) + offset;
+		return static_cast<uint8_t*>(data) + DataOffset.Offset;
 	}
 }
 
 inline const void* UProperty::Ptr(const void* data) const
 {
-	ptrdiff_t offset = DataOffset.DataOffset;
-	if (offset < 0)
+	if (DataOffset.Native)
 	{
-		// Native property
-		return (*static_cast<const uint8_t*const*>(data)) - offset;
+		return (*static_cast<const uint8_t*const*>(data)) + DataOffset.Offset;
 	}
 	else
 	{
-		return static_cast<const uint8_t*>(data) + offset;
+		return static_cast<const uint8_t*>(data) + DataOffset.Offset;
 	}
 }
 
 inline void* PropertyDataBlock::Ptr(const UProperty* prop)
 {
-	ptrdiff_t offset = prop->DataOffset.DataOffset;
-	if (offset < 0)
-	{
-		// Native property
-		return (*static_cast<uint8_t**>(Data)) - offset;
-	}
-	else
-	{
-		if (offset < (ptrdiff_t)Size)
-			return static_cast<uint8_t*>(Data) + offset;
-		Exception::Throw("Property offset out of bounds!");
-	}
+	if (prop->DataOffset.Native || prop->DataOffset.Offset < Size)
+		return prop->Ptr(Data);
+	Exception::Throw("Property offset out of bounds!");
 }
 
 inline const void* PropertyDataBlock::Ptr(const UProperty* prop) const
 {
-	ptrdiff_t offset = prop->DataOffset.DataOffset;
-	if (offset < 0)
-	{
-		// Native property
-		return (*static_cast<const uint8_t*const*>(Data)) - offset;
-	}
-	else
-	{
-		if (offset < (ptrdiff_t)Size)
-			return static_cast<const uint8_t*>(Data) + offset;
-		Exception::Throw("Property offset out of bounds!");
-	}
+	if (prop->DataOffset.Native || prop->DataOffset.Offset < Size)
+		return prop->Ptr(Data);
+	Exception::Throw("Property offset out of bounds!");
 }

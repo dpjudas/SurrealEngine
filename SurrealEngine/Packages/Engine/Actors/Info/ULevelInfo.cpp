@@ -8,12 +8,12 @@
 void ULevelInfo::UpdateActorZone()
 {
 	// No zone events are sent by LevelInfo actors
-	Region() = FindRegion();
+	Region = FindRegion();
 }
 
 PointRegion ULevelInfo::GetLocZone(const vec3& pos, std::optional<UActor*> InActor)
 {
 	if (InActor)
 		LogUnimplemented("ULevelInfo.GetLocZone() - U227k optional parameter InActor");
-	return XLevel()->Model->FindRegion(pos, Level);
+	return XLevel->Model->FindRegion(pos, Level);
 }

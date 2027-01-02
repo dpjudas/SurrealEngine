@@ -14,7 +14,7 @@ void NNavigationPoint::RegisterFunctions()
 void NNavigationPoint::describeSpec(UObject* Self, int iSpec, UObject*& Start, UObject*& End, int& ReachFlags, int& Distance)
 {
 	UActor* SelfActor = UObject::Cast<UActor>(Self);
-	ULevel* level = SelfActor->XLevel();
+	ULevel* level = SelfActor->XLevel;
 	if (iSpec >= 0 && (size_t)iSpec < level->ReachSpecs.size())
 	{
 		auto& spec = level->ReachSpecs[iSpec];

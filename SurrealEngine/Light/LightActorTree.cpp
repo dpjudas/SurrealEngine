@@ -40,7 +40,7 @@ void LightActorTree::CreateTLAS()
 	for (int i = 0; i < Lights.size(); i++)
 	{
 		Scratch.leafs.push_back(i);
-		Scratch.centroids.push_back(vec4(Lights[i]->Location(), 1.0f));
+		Scratch.centroids.push_back(vec4(Lights[i]->Location, 1.0f));
 	}
 
 	size_t neededbuffersize = Lights.size() * 2;
@@ -58,11 +58,11 @@ int LightActorTree::Subdivide(int* instances, int numInstances, const vec4* cent
 
 	// Find bounding box and median of the instance centroids
 	vec3 median(0.0f, 0.0f, 0.0f);
-	vec3 min = Lights[instances[0]]->Location() - Lights[instances[0]]->WorldLightRadius();
-	vec3 max = Lights[instances[0]]->Location() + Lights[instances[0]]->WorldLightRadius();
+	vec3 min = Lights[instances[0]]->Location - Lights[instances[0]]->WorldLightRadius();
+	vec3 max = Lights[instances[0]]->Location + Lights[instances[0]]->WorldLightRadius();
 	for (int i = 0; i < numInstances; i++)
 	{
-		vec3 location = Lights[instances[i]]->Location();
+		vec3 location = Lights[instances[i]]->Location;
 		float radius = Lights[instances[i]]->WorldLightRadius();
 
 		min.x = std::min(min.x, location.x - radius);

@@ -228,8 +228,8 @@ void Engine::Run()
 			vecprop->Struct = UObject::Cast<UStructProperty>(funcPlayerCalcView->Properties[1])->Struct;
 			rotprop->Struct = UObject::Cast<UStructProperty>(funcPlayerCalcView->Properties[2])->Struct;
 			CameraActor = viewport->Actor();
-			CameraLocation = viewport->Actor()->Location();
-			CameraRotation = viewport->Actor()->Rotation();
+			CameraLocation = viewport->Actor()->Location;
+			CameraRotation = viewport->Actor()->Rotation;
 			CameraFovAngle = viewport->Actor()->FovAngle();
 			CallEvent(viewport->Actor(), EventName::PlayerCalcView, {
 				ExpressionValue::Variable(&CameraActor, objprop),
@@ -746,10 +746,10 @@ void Engine::LoadMap(const UnrealURL& url, const std::map<std::string, std::stri
 
 	// Spawn GameInfo actor
 	GameInfo = UObject::Cast<UGameInfo>(LevelPackage->NewObject("gameinfo", gameInfoClass, ObjectFlags::NoFlags));
-	GameInfo->XLevel() = Level;
+	GameInfo->XLevel = Level;
 	GameInfo->Level = LevelInfo;
 	Level->Collision.AddToCollision(GameInfo);
-	GameInfo->Tag() = gameInfoClass->Name;
+	GameInfo->Tag = gameInfoClass->Name;
 	GameInfo->bTicked() = false;
 	GameInfo->InitActorZone();
 	GameInfo->Index = (int)Level->Actors.size();
@@ -2153,7 +2153,7 @@ void Engine::LinkActorsToLevel()
 	{
 		if (actor)
 		{
-			actor->XLevel() = Level;
+			actor->XLevel = Level;
 			Level->Collision.AddToCollision(actor);
 		}
 	}

@@ -11,17 +11,17 @@
 
 void VisibleSprite::Draw(VisibleFrame* frame, UActor* actor)
 {
-	UTexture* texture = actor->Texture();
-	const vec3& location = actor->Location();
-	float drawscale = actor->DrawScale();
-	int style = actor->Style();
+	UTexture* texture = actor->Texture;
+	const vec3& location = actor->Location;
+	float drawscale = actor->DrawScale;
+	int style = actor->Style;
 	bool noSmooth = actor->bNoSmooth();
 
 	engine->render->UpdateTexture(texture);
 
-	if (actor->DrawType() == DT_SpriteAnimOnce)
+	if (actor->DrawType == DT_SpriteAnimOnce)
 	{
-		float t = (1.0f - actor->LifeSpan() / actor->Class->GetDefaultObject<UActor>()->LifeSpan());
+		float t = (1.0f - actor->LifeSpan / actor->Class->GetDefaultObject<UActor>()->LifeSpan);
 		int count = texture->GetAnimTextureCount();
 		int index = (int)std::floor(clamp(t, 0.0f, 1.0f) * count);
 		for (int i = 0; i < index; i++)
@@ -72,7 +72,7 @@ void VisibleSprite::Draw(VisibleFrame* frame, UActor* actor)
 	vec3 sideAxis = frame->ViewRotation.YAxis * (texwidth * drawscale);
 	vec3 upAxis = frame->ViewRotation.ZAxis * (texheight * drawscale);
 
-	vec3 color = clamp(actor->ScaleGlow(), 0.0f, 1.0f);
+	vec3 color = clamp(actor->ScaleGlow, 0.0f, 1.0f);
 
 	GouraudVertex vertices[4];
 	vertices[0].Point = location - sideAxis - upAxis;

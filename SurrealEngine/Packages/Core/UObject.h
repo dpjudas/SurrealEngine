@@ -240,19 +240,18 @@ public:
 	PropertyDataBlock() = default;
 	~PropertyDataBlock() { Reset(); }
 
-	void Init(UClass* cls, UObject* instance);
+	void Init(UClass* cls, UObject* instance, bool isDefaultObject);
 	void Load(ObjectStream* stream);
 	void Save(PackageStreamWriter* stream, PropertyDataBlock* defaultBlock);
 
 	inline void* Ptr(const UProperty* prop);
-	inline void* Ptr(ptrdiff_t offset);
+	inline void* Ptr(size_t offset, bool native);
 	inline const void* Ptr(const UProperty* prop) const;
-	inline const void* Ptr(ptrdiff_t offset) const;
+	inline const void* Ptr(size_t offset, bool native) const;
 
 	template<typename T>
-	T& Value(ptrdiff_t offset);
+	T& Value(size_t offset, bool native);
 
-	void* NativeData = nullptr;
 	void* Data = nullptr;
 	size_t Size = 0;
 	UClass* Class = nullptr;
@@ -279,7 +278,6 @@ public:
 	const void* GetProperty(const NameString& name) const;
 	void* GetProperty(UProperty* prop);
 	const void* GetProperty(UProperty* prop) const;
-	PropertyDataOffset GetPropertyDataOffset(const NameString& name) const;
 	UProperty* GetMemberProperty(const NameString& name) const;
 
 	virtual std::string GetPropertyAsString(const NameString& name) const;
@@ -349,7 +347,7 @@ public:
 	std::shared_ptr<Frame> StateFrame;
 
 	template<typename T>
-	T& Value(PropertyDataOffset offset) { return *static_cast<T*>(PropertyData.Ptr(offset.DataOffset)); }
+	T& Value(PropertyDataOffset offset) { return *static_cast<T*>(PropertyData.Ptr(offset.Offset, offset.Native)); }
 
 #ifdef _MSC_VER
 	// MSVC has a non-standard extension that makes this possible
@@ -357,16 +355,16 @@ public:
 	template<> BitfieldBool& Value(PropertyDataOffset offset) = delete; // BitfieldBools must use BoolValue
 #endif
 
-	BitfieldBool BoolValue(PropertyDataOffset offset) { BitfieldBool b; b.Ptr = static_cast<uint32_t*>(PropertyData.Ptr(offset.DataOffset)); b.Mask = offset.BitfieldMask; return b; }
+	BitfieldBool BoolValue(PropertyDataOffset offset) { BitfieldBool b; b.Ptr = static_cast<uint32_t*>(PropertyData.Ptr(offset.Offset, offset.Native)); b.Mask = offset.BitfieldMask; return b; }
 
 	template<typename T, size_t n>
 	FixedArrayView<T, n> FixedArray(PropertyDataOffset offset)
 	{
-		return FixedArrayView<T, n>(static_cast<T*>(PropertyData.Ptr(offset.DataOffset)));
+		return FixedArrayView<T, n>(static_cast<T*>(PropertyData.Ptr(offset.Offset, offset.Native)));
 	}
 
 	template<typename T>
-	TypedScriptArray<T> DynamicArray(PropertyDataOffset offset) { return TypedScriptArray<T>(static_cast<ScriptArray*>(PropertyData.Ptr(offset.DataOffset))); }
+	TypedScriptArray<T> DynamicArray(PropertyDataOffset offset) { return TypedScriptArray<T>(static_cast<ScriptArray*>(PropertyData.Ptr(offset.Offset, offset.Native))); }
 
 	template<typename T>
 	static T* Cast(UObject* obj)
@@ -456,38 +454,39 @@ Array<T*> Package::GetAllObjects()
 	return objects;
 }
 
-inline void* PropertyDataBlock::Ptr(ptrdiff_t offset)
+inline void* PropertyDataBlock::Ptr(size_t offset, bool native)
 {
-	if (offset < 0)
+	if (native)
 	{
-		// Native property
-		return (*static_cast<uint8_t**>(Data)) - offset;
+		return (*static_cast<uint8_t**>(Data)) + offset;
 	}
 	else
 	{
-		if (offset < (ptrdiff_t)Size)
+		if (offset < Size)
 			return static_cast<uint8_t*>(Data) + offset;
 		Exception::Throw("Property offset out of bounds!");
 	}
 }
 
-inline const void* PropertyDataBlock::Ptr(ptrdiff_t offset) const
+inline const void* PropertyDataBlock::Ptr(size_t offset, bool native) const
 {
-	if (offset < 0)
+	if (native)
 	{
-		// Native property
-		return (*static_cast<uint8_t**>(Data)) - offset;
+		return (*static_cast<uint8_t**>(Data)) + offset;
 	}
 	else
 	{
-		if (offset < (ptrdiff_t)Size)
+		if (offset < Size)
 			return static_cast<const uint8_t*>(Data) + offset;
 		Exception::Throw("Property offset out of bounds!");
 	}
 }
 
 template<typename T>
-T& PropertyDataBlock::Value(ptrdiff_t offset)
+T& PropertyDataBlock::Value(size_t offset, bool native)
 {
-	return *reinterpret_cast<T*>(static_cast<uint8_t*>(Data) + offset);
+	if (native)
+		return *reinterpret_cast<T*>((*static_cast<uint8_t**>(Data)) + offset);
+	else
+		return *reinterpret_cast<T*>(static_cast<uint8_t*>(Data) + offset);
 }

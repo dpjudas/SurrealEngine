@@ -5,20 +5,20 @@
 
 void UActor::TickTrailer(float elapsed)
 {
-	if (!Owner())
+	if (!Owner)
 		return;
 
-	vec3 newLocation = Owner()->Location();
+	vec3 newLocation = Owner->Location;
 
 	if (engine->LaunchInfo.ue1Version >= 400 && bTrailerPrePivot())
 	{
-		newLocation += PrePivot();
+		newLocation += PrePivot;
 	}
 
 	SetLocation(newLocation);
 
-	if ((engine->LaunchInfo.ue1Version < 400 || bTrailerSameRotation()) && DrawType() != DT_Sprite)
+	if ((engine->LaunchInfo.ue1Version < 400 || bTrailerSameRotation()) && DrawType != DT_Sprite)
 	{
-		SetRotation(Owner()->Rotation());
+		SetRotation(Owner->Rotation);
 	}
 }

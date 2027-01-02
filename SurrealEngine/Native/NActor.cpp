@@ -237,11 +237,11 @@ void NActor::DemoPlaySound(UObject* Self, UObject* Sound, std::optional<uint8_t>
 		int id = engine->audiodev->CreateSoundId(SelfActor, Slot ? (ESoundSlot)*Slot : SLOT_Misc, bNoOverride && *bNoOverride);
 		if (engine->LaunchInfo.IsKlingonHonorGuard())
 		{
-			engine->audiodev->PlaySound(SelfActor, id, s, SelfActor->Location(), Volume ? *Volume : SelfActor->TransientSoundVolume(), Radius ? (*Radius) : SelfActor->SoundRadius(), Pitch ? *Pitch : 1.0f);
+			engine->audiodev->PlaySound(SelfActor, id, s, SelfActor->Location, Volume ? *Volume : SelfActor->TransientSoundVolume, Radius ? (*Radius) : SelfActor->SoundRadius, Pitch ? *Pitch : 1.0f);
 		}
 		else
 		{
-			engine->audiodev->PlaySound(SelfActor, id, s, SelfActor->Location(), Volume ? *Volume : SelfActor->TransientSoundVolume(), Radius ? (*Radius) : SelfActor->TransientSoundRadius(), Pitch ? *Pitch : 1.0f);
+			engine->audiodev->PlaySound(SelfActor, id, s, SelfActor->Location, Volume ? *Volume : SelfActor->TransientSoundVolume, Radius ? (*Radius) : SelfActor->TransientSoundRadius, Pitch ? *Pitch : 1.0f);
 		}
 	}
 }
@@ -260,7 +260,7 @@ void NActor::Error(UObject* Self, const std::string& S)
 void NActor::FastTrace(UObject* Self, const vec3& TraceEnd, std::optional<vec3> TraceStart, BitfieldBool& ReturnValue)
 {
 	UActor* SelfActor = UObject::Cast<UActor>(Self);
-	vec3 start = TraceStart ? *TraceStart : SelfActor->Location();
+	vec3 start = TraceStart ? *TraceStart : SelfActor->Location;
 	ReturnValue = SelfActor->FastTrace(start, TraceEnd);
 }
 
@@ -291,13 +291,13 @@ void NActor::GetBoundingBox(UObject* Self, vec3& MinVect, vec3& MaxVect, std::op
 	{  
 		actor->UpdateBspInfo(); 
 	}  
-  
-	BBox bbox = actor->BspInfo.BoundingBox;  
-  
-	if (testLocation || testRotation)  
-	{  
-		vec3 loc = testLocation ? *testLocation : actor->Location();  
-		Rotator rot = testRotation ? *testRotation : actor->Rotation();  
+
+	BBox bbox = actor->BspInfo.BoundingBox;
+
+	if (testLocation || testRotation)
+	{
+		vec3 loc = testLocation ? *testLocation : actor->Location;
+		Rotator rot = testRotation ? *testRotation : actor->Rotation;
 		mat4 objectToWorld = mat4::translate(loc) * Coords::Rotation(rot).ToMatrix();  
 		bbox = bbox.transform(objectToWorld);  
 	}  
@@ -542,11 +542,11 @@ void NActor::PlayOwnedSound(UObject* Self, UObject* Sound, std::optional<uint8_t
 		int id = engine->audiodev->CreateSoundId(SelfActor, Slot ? (ESoundSlot)*Slot : SLOT_Misc, bNoOverride && *bNoOverride);
 		if (engine->LaunchInfo.IsKlingonHonorGuard())
 		{
-			engine->audiodev->PlaySound(SelfActor, id, s, SelfActor->Location(), Volume ? *Volume : SelfActor->TransientSoundVolume(), Radius ? (*Radius) : SelfActor->SoundRadius(), Pitch ? *Pitch : 1.0f);
+			engine->audiodev->PlaySound(SelfActor, id, s, SelfActor->Location, Volume ? *Volume : SelfActor->TransientSoundVolume, Radius ? (*Radius) : SelfActor->SoundRadius, Pitch ? *Pitch : 1.0f);
 		}
 		else
 		{
-			engine->audiodev->PlaySound(SelfActor, id, s, SelfActor->Location(), Volume ? *Volume : SelfActor->TransientSoundVolume(), Radius ? (*Radius) : SelfActor->TransientSoundRadius(), Pitch ? *Pitch : 1.0f);
+			engine->audiodev->PlaySound(SelfActor, id, s, SelfActor->Location, Volume ? *Volume : SelfActor->TransientSoundVolume, Radius ? (*Radius) : SelfActor->TransientSoundRadius, Pitch ? *Pitch : 1.0f);
 		}
 	}
 }
@@ -560,11 +560,11 @@ void NActor::PlaySound(UObject* Self, UObject* Sound, std::optional<uint8_t> Slo
 		int id = engine->audiodev->CreateSoundId(SelfActor, Slot ? (ESoundSlot)*Slot : SLOT_Misc, bNoOverride && *bNoOverride);
 		if (engine->LaunchInfo.IsKlingonHonorGuard())
 		{
-			engine->audiodev->PlaySound(SelfActor, id, s, SelfActor->Location(), Volume ? *Volume : SelfActor->TransientSoundVolume(), Radius ? (*Radius) : SelfActor->SoundRadius(), Pitch ? *Pitch : 1.0f);
+			engine->audiodev->PlaySound(SelfActor, id, s, SelfActor->Location, Volume ? *Volume : SelfActor->TransientSoundVolume, Radius ? (*Radius) : SelfActor->SoundRadius, Pitch ? *Pitch : 1.0f);
 		}
 		else
 		{
-			engine->audiodev->PlaySound(SelfActor, id, s, SelfActor->Location(), Volume ? *Volume : SelfActor->TransientSoundVolume(), Radius ? (*Radius) : SelfActor->TransientSoundRadius(), Pitch ? *Pitch : 1.0f);
+			engine->audiodev->PlaySound(SelfActor, id, s, SelfActor->Location, Volume ? *Volume : SelfActor->TransientSoundVolume, Radius ? (*Radius) : SelfActor->TransientSoundRadius, Pitch ? *Pitch : 1.0f);
 		}
 	}
 }
@@ -576,7 +576,7 @@ void NActor::PlaySound_Deus(UObject* Self, UObject* Sound, std::optional<uint8_t
 	if (s)
 	{
 		int id = engine->audiodev->CreateSoundId(SelfActor, Slot ? (ESoundSlot)*Slot : SLOT_Misc, bNoOverride && *bNoOverride);
-		engine->audiodev->PlaySound(SelfActor, id, s, SelfActor->Location(), Volume ? *Volume : SelfActor->TransientSoundVolume(), Radius ? (*Radius) : SelfActor->TransientSoundRadius(), Pitch ? *Pitch : 1.0f);
+		engine->audiodev->PlaySound(SelfActor, id, s, SelfActor->Location, Volume ? *Volume : SelfActor->TransientSoundVolume, Radius ? (*Radius) : SelfActor->TransientSoundRadius, Pitch ? *Pitch : 1.0f);
 		ReturnValue = id;
 	}
 	else
@@ -595,7 +595,7 @@ void NActor::PlayerCanSeeMe(UObject* Self, BitfieldBool& ReturnValue)
 void NActor::RadiusActors(UObject* Self, UObject* BaseClass, UObject*& Actor, float Radius, std::optional<vec3> Loc)
 {
 	UActor* SelfActor = UObject::Cast<UActor>(Self);
-	Frame::CreatedIterator = std::make_unique<RadiusActorsIterator>(SelfActor, BaseClass, &Actor, Radius, Loc ? *Loc : SelfActor->Location());
+	Frame::CreatedIterator = std::make_unique<RadiusActorsIterator>(SelfActor, BaseClass, &Actor, Radius, Loc ? *Loc : SelfActor->Location);
 }
 
 void NActor::SetBase(UObject* Self, UObject* NewBase)
@@ -648,8 +648,8 @@ void NActor::SetRotation(UObject* Self, const Rotator& NewRotation, BitfieldBool
 void NActor::SetTimer(UObject* Self, float NewTimerRate, bool bLoop)
 {
 	UActor* SelfActor = UObject::Cast<UActor>(Self);
-	SelfActor->TimerCounter() = 0.0f;
-	SelfActor->TimerRate() = NewTimerRate > 0.0f ? NewTimerRate : 0.0f;
+	SelfActor->TimerCounter = 0.0f;
+	SelfActor->TimerRate = NewTimerRate > 0.0f ? NewTimerRate : 0.0f;
 	SelfActor->bTimerLoop() = bLoop;
 }
 
@@ -691,7 +691,7 @@ void NActor::Trace(UObject* Self, vec3& HitLocation, vec3& HitNormal, const vec3
 	UActor* SelfActor = UObject::Cast<UActor>(Self);
 	ReturnValue = SelfActor->Trace(
 		HitLocation, HitNormal, TraceEnd,
-		TraceStart ? *TraceStart : SelfActor->Location(),
+		TraceStart ? *TraceStart : SelfActor->Location,
 		bTraceActors ? *bTraceActors : false,
 		Extent ? *Extent : vec3(0, 0, 0));
 }
@@ -701,7 +701,7 @@ void NActor::Trace_U227(UObject* Self, vec3& HitLocation, vec3& HitNormal, const
 	auto SelfActor = UObject::Cast<UActor>(Self);
 	ReturnValue = SelfActor->Trace(
 		HitLocation, HitNormal, TraceEnd,
-		TraceStart ? *TraceStart : SelfActor->Location(),
+		TraceStart ? *TraceStart : SelfActor->Location,
 		bTraceActors ? *bTraceActors : false,
 		Extent ? *Extent : vec3(0, 0, 0),
 		bTraceBSP ? *bTraceBSP : true,
@@ -713,7 +713,7 @@ void NActor::TraceActors(UObject* Self, UObject* BaseClass, UObject*& Actor, vec
 	UActor* SelfActor = UObject::Cast<UActor>(Self);
 	Frame::CreatedIterator = std::make_unique<TraceActorsIterator>(
 		SelfActor, BaseClass, &Actor, &HitLoc, &HitNorm, End,
-		Start ? *Start : SelfActor->Location(),
+		Start ? *Start : SelfActor->Location,
 		Extent ? *Extent : vec3(0, 0, 0)); // CHECK ME: is this correct?
 }
 
@@ -727,8 +727,8 @@ void NActor::VisibleActors(UObject* Self, UObject* BaseClass, UObject*& Actor, s
 	UActor* SelfActor = UObject::Cast<UActor>(Self);
 	Frame::CreatedIterator = std::make_unique<VisibleActorsIterator>(
 		SelfActor, BaseClass, &Actor,
-		Radius ? *Radius : SelfActor->CollisionRadius(),
-		Loc ? *Loc : SelfActor->Location());
+		Radius ? *Radius : SelfActor->CollisionRadius,
+		Loc ? *Loc : SelfActor->Location);
 }
 
 void NActor::VisibleCollidingActors(UObject* Self, UObject* BaseClass, UObject*& Actor, std::optional<float> Radius, std::optional<vec3> Loc, std::optional<bool> bIgnoreHidden)
@@ -736,8 +736,8 @@ void NActor::VisibleCollidingActors(UObject* Self, UObject* BaseClass, UObject*&
 	UActor* SelfActor = UObject::Cast<UActor>(Self);
 	Frame::CreatedIterator = std::make_unique<VisibleCollidingActorsIterator>(
 		BaseClass, &Actor,
-		Radius ? *Radius : SelfActor->CollisionRadius(),
-		Loc ? *Loc : SelfActor->Location(),
+		Radius ? *Radius : SelfActor->CollisionRadius,
+		Loc ? *Loc : SelfActor->Location,
 		bIgnoreHidden ? *bIgnoreHidden : false);
 }
 
@@ -746,15 +746,15 @@ void NActor::VisibleCollidingActors_219(UObject* Self, UObject* BaseClass, UObje
 	UActor* SelfActor = UObject::Cast<UActor>(Self);
 	Frame::CreatedIterator = std::make_unique<VisibleCollidingActorsIterator>(
 		BaseClass, &Actor,
-		Radius ? *Radius : SelfActor->CollisionRadius(),
-		Loc ? *Loc : SelfActor->Location(),
+		Radius ? *Radius : SelfActor->CollisionRadius,
+		Loc ? *Loc : SelfActor->Location,
 		false);
 }
 
 void NActor::GetMeshTexture(UObject* Self, std::optional<int> texnum, UObject*& ReturnValue)  
 {  
 	UActor* actor = UObject::Cast<UActor>(Self);  
-	UMesh* mesh = actor ? actor->Mesh() : nullptr;  
+	UMesh* mesh = actor ? actor->Mesh : nullptr;  
 	int index = texnum ? *texnum : 0;  
 	if (!mesh || index < 0 || index >= (int)mesh->Textures.size())  
 	{  
@@ -766,11 +766,11 @@ void NActor::GetMeshTexture(UObject* Self, std::optional<int> texnum, UObject*& 
 	if (!tex)  
 	{  
 		if (!mesh->Textures[index] || index == 0)  
-			tex = actor->Skin();  
+			tex = actor->Skin;  
 		if (!tex)  
 			tex = mesh->Textures[index];  
 		if (!tex)  
-			tex = actor->Texture();  
+			tex = actor->Texture;  
 	}  
 	ReturnValue = tex ? tex : engine->DefaultTexture;  
 }
@@ -851,7 +851,7 @@ void NActor::TraceTexture(UObject* Self, UObject* BaseClass, UObject*& Actor, Na
 {
 	// Deus Ex
 	auto SelfActor = UObject::Cast<UActor>(Self);
-	vec3 realStart = Start ? *Start : SelfActor->Location();
+	vec3 realStart = Start ? *Start : SelfActor->Location;
 	vec3 realExtent = Extent ? *Extent : vec3(0, 0, 0);
 
 	Frame::CreatedIterator = std::make_unique<TraceTextureIterator>(BaseClass, &Actor, &texName, &texGroup, &flags, HitLoc, HitNorm, End, &realStart, &realExtent);
@@ -861,7 +861,7 @@ void NActor::TraceVisibleActors(UObject* Self, UObject* BaseClass, UObject*& Act
 {
 	// Deus Ex
 	auto SelfActor = UObject::Cast<UActor>(Self);
-	vec3 realStart = Start ? *Start : SelfActor->Location();
+	vec3 realStart = Start ? *Start : SelfActor->Location;
 	vec3 realExtent = Extent ? *Extent : vec3(0, 0, 0);
 
 	Frame::CreatedIterator = std::make_unique<TraceVisibleActorsIterator>(BaseClass, &Actor, HitLoc, HitNorm, End, &realStart, &realExtent);
@@ -902,7 +902,7 @@ void NActor::ParabolicTrace(UObject* Self, vec3& finalLocation, std::optional<ve
 	while(!bHit && timeElapsed < *maxTime)  
 	{  
 		pos += velocity * *granularity;  
-		velocity.z -= SelfActor->Region().Zone->ZoneGravity().z * *granularity;  
+		velocity.z -= SelfActor->Region.Zone->ZoneGravity().z * *granularity;  
 		  
 		if (SelfActor->Trace(hitLocation, hitNormal, pos, *startLocation, *bCheckActors, Cylinder ? *Cylinder : vec3(0, 0, 0)))  
 		{  

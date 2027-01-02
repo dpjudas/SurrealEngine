@@ -20,7 +20,7 @@ bool UPlayerPawn::IsPressing(uint8_t KeyNum)
 
 void UPlayerPawn::PausedInput(float elapsed)
 {
-	if (Role() >= ROLE_SimulatedProxy && Player() && !UObject::TryCast<UCamera>(this))
+	if (Role >= ROLE_SimulatedProxy && Player() && !UObject::TryCast<UCamera>(this))
 	{
 		CallEvent(this, EventName::PlayerInput, { ExpressionValue::FloatValue(elapsed) });
 	}
@@ -30,7 +30,7 @@ void UPlayerPawn::Tick(float elapsed)
 {
 	UPawn::Tick(elapsed);
 
-	if (Role() >= ROLE_SimulatedProxy)
+	if (Role >= ROLE_SimulatedProxy)
 	{
 		if (Player() && !UObject::TryCast<UCamera>(this))
 		{
@@ -50,14 +50,14 @@ void UPlayerPawn::Tick(float elapsed)
 
 void UPlayerPawn::TickRotating(float elapsed)
 {
-	if (Physics() == PHYS_Spider)
+	if (Physics == PHYS_Spider)
 		return;
 
-	Rotator rot = Rotation();
+	Rotator rot = Rotation;
 
 	// To do: apply RotationRate().Roll
 
-	Rotation() = rot;
+	Rotation = rot;
 }
 
 void UPlayerPawn::LoadProperties()

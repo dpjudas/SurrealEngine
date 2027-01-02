@@ -56,22 +56,32 @@ UClass::UClass(NameString name, UClass* base, ObjectFlags flags) : UState(std::m
 		size_t structAlignment = 1;
 		for (UProperty* prop : Properties)
 		{
-			PropertyDataOffset nativeOffset = FindNativePropertyOffset(this, prop);
-			if (nativeOffset.DataOffset != 0x7fff'ffff)
+			if (auto nativeOffset = FindNativePropertyOffset(this, prop))
 			{
-				prop->DataOffset = nativeOffset;
+				prop->DataOffset = nativeOffset.value();
 			}
 			else
 			{
 				size_t alignment = prop->ArrayAlignment();
 				size_t size = prop->ArraySize();
-				prop->DataOffset.DataOffset = (offset + alignment - 1) / alignment * alignment;
-				offset = prop->DataOffset.DataOffset + size;
+				prop->DataOffset.Offset = (offset + alignment - 1) / alignment * alignment;
+				prop->DataOffset.Native = false;
+				offset = prop->DataOffset.Offset + size;
 				structAlignment = std::max(structAlignment, alignment);
 			}
 		}
 		StructAlignment = structAlignment;
 		StructSize = offset;
+	}
+}
+
+UClass::~UClass()
+{
+	if (DefaultObject)
+	{
+		DefaultObject->~UDefaultBlock();
+		AlignedFree(DefaultObject);
+		DefaultObject = nullptr;
 	}
 }
 
@@ -108,23 +118,9 @@ void UClass::Load(ObjectStream* stream)
 		ClassConfigName = stream->ReadName();
 	}
 
-	// Figure out how much C++ memory is used for instances of this class
-	for (UStruct* cur = this; cur; cur = cur->BaseStruct)
-	{
-		NativeInstanceSize = package->GetPackageManager()->GetNativeInstanceSize(cur->Name);
-		if (NativeInstanceSize != 0)
-			break;
-	}
-
-	PropertyData.Init(this, nullptr);
-	PropertyData.Load(stream);
-
-	// Copy native UObject properties into the VM
-	SetObject("Class", this);
-	SetName("Name", Name);
-	SetInt("ObjectFlags", (int)Flags);
-
-	LoadProperties(&PropertyData);
+	InitDefaultObject();
+	DefaultObject->PropertyData.Load(stream);
+	LoadProperties(&DefaultObject->PropertyData);
 
 	for (UField* child = Children; child; child = child->Next)
 	{
@@ -137,6 +133,28 @@ void UClass::Load(ObjectStream* stream)
 			Functions[child->Name] = func;
 		}
 	}
+}
+
+void UClass::InitDefaultObject()
+{
+	// Figure out how much C++ memory is used for instances of this class
+	for (UStruct* cur = this; cur; cur = cur->BaseStruct)
+	{
+		NativeInstanceSize = package->GetPackageManager()->GetNativeInstanceSize(cur->Name);
+		if (NativeInstanceSize != 0)
+			break;
+	}
+
+	if (NativeInstanceSize < sizeof(UDefaultBlock))
+		throw std::runtime_error("NativeInstanceSize is too small!");
+
+	// PropertyData.Init(/* What is the class of a class? */this, this, false);
+
+	DefaultObject = (UDefaultBlock*)AlignedAlloc(alignof(UObject), NativeInstanceSize);
+	std::memset(DefaultObject, 0, NativeInstanceSize);
+	new((char*)DefaultObject) UDefaultBlock(Name, this, ObjectFlags::NoFlags);
+
+	DefaultObject->PropertyData.Init(this, DefaultObject, true);
 }
 
 void UClass::Save(PackageStreamWriter* stream)
@@ -167,7 +185,7 @@ void UClass::Save(PackageStreamWriter* stream)
 		stream->WriteName(ClassConfigName);
 	}
 
-	PropertyData.Save(stream, nullptr);
+	DefaultObject->PropertyData.Save(stream, nullptr);
 }
 
 std::map<NameString, std::string> UClass::ParseStructValue(const std::string& text)
@@ -224,7 +242,7 @@ std::map<NameString, std::string> UClass::ParseStructValue(const std::string& te
 
 UProperty* UClass::GetProperty(const NameString& propName)
 {
-	for (UProperty* prop : PropertyData.Class->Properties)
+	for (UProperty* prop : Properties)
 	{
 		if (prop->Name == propName)
 			return prop;
@@ -235,7 +253,7 @@ UProperty* UClass::GetProperty(const NameString& propName)
 void UClass::SaveConfig()
 {
 	// Saves the default object properties to the ini file
-	SaveProperties(&PropertyData);
+	SaveProperties(&DefaultObject->PropertyData);
 }
 
 void UClass::LoadProperties(PropertyDataBlock* propertyBlock)
@@ -459,10 +477,10 @@ void UClass::SaveProperties(PropertyDataBlock* propertyBlock)
 		}
 	}
 
-	if (propertyBlock != &PropertyData)
+	if (propertyBlock != &DefaultObject->PropertyData)
 	{
 		// If its not our own block getting saved we need to load them into our default block
-		LoadProperties(&PropertyData);
+		LoadProperties(&DefaultObject->PropertyData);
 	}
 
 	// GlobalConfig properties are shared across the whole class hierarchy that
@@ -508,7 +526,17 @@ void UClass::SaveProperties(PropertyDataBlock* propertyBlock)
 			// property offsets match cls's data block. this->Properties can be a
 			// superset of an ancestor/sibling's layout and would overrun its block.
 			if (propagate && cls != this)
-				cls->LoadProperties(&cls->PropertyData);
+				cls->LoadProperties(&cls->DefaultObject->PropertyData);
 		}
 	}
+}
+
+PropertyDataOffset UClass::GetPropertyDataOffset(const NameString& name) const
+{
+	for (UProperty* prop : Properties)
+	{
+		if (prop->Name == name)
+			return prop->DataOffset;
+	}
+	return PropertyDataOffset();
 }

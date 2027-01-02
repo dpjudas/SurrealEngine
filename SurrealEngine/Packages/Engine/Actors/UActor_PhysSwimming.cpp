@@ -19,7 +19,7 @@ void UActor::TickSwimming(float elapsed)
 
 	// Update the actor velocity based on the acceleration and zone
 
-	UZoneInfo* zone = Region().Zone;
+	UZoneInfo* zone = Region.Zone;
 	// UDecoration* decor = UObject::TryCast<UDecoration>(this);
 	UPlayerPawn* player = UObject::TryCast<UPlayerPawn>(this);
 
@@ -29,10 +29,10 @@ void UActor::TickSwimming(float elapsed)
 	//float gravityDirection = zone->ZoneGravity().z > 0.0f ? 1.0f : -1.0f;
 
 	float timeLeft = elapsed;
-	vec3 vel = Velocity() + zone->ZoneVelocity() * elapsed * 25.0f;
+	vec3 vel = Velocity + zone->ZoneVelocity() * elapsed * 25.0f;
 
-	if (Mass() > 0.0f)
-		vel.z += zone->ZoneGravity().z * (1.0f - Buoyancy() / Mass()) * elapsed;
+	if (Mass > 0.0f)
+		vel.z += zone->ZoneGravity().z * (1.0f - Buoyancy / Mass) * elapsed;
 
 	//required for "stepping out of water"
 	float gravityDirection = zone->ZoneGravity().z > 0.0f ? 1.0f : -1.0f;
@@ -60,10 +60,10 @@ void UActor::TickSwimming(float elapsed)
 
 					//same question as with tick walk -> why set teleport flag on decoration?
 					bJustTeleported() = true;
-					if (Mass() > 0.0f)
-						Velocity() = Velocity() * Mass() / (Mass() + hit.Actor->Mass());
+					if (Mass > 0.0f)
+						Velocity = Velocity * Mass / (Mass + hit.Actor->Mass);
 					else
-						Velocity() = vec3(0.0f);
+						Velocity = vec3(0.0f);
 					FireHitWall(hit);
 					timeLeft = 0.0f;
 				}
@@ -73,11 +73,11 @@ void UActor::TickSwimming(float elapsed)
 					FireHitWall(hit);
 
 					TryMove(stepUpDelta);
-					if (!Region().Zone->bWaterZone())
+					if (!Region.Zone->bWaterZone())
 					{
 						TryMove(moveDelta);
 						bJustTeleported() = true;
-						if (Physics() == PHYS_Swimming)
+						if (Physics == PHYS_Swimming)
 							SetPhysics(PHYS_Falling);
 						break;
 					}
@@ -107,9 +107,9 @@ void UActor::TickSwimming(float elapsed)
 
 	RecomputeVelocityFromDisplacement(elapsed);
 
-	if (!Region().Zone->bWaterZone())
+	if (!Region.Zone->bWaterZone())
 	{
-		if (Physics() == PHYS_Swimming)
+		if (Physics == PHYS_Swimming)
 			SetPhysics(PHYS_Falling);
 	}
 }

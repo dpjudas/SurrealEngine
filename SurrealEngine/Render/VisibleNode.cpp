@@ -74,7 +74,7 @@ void VisibleNode::Draw(VisibleFrame* frame)
 	TextureInfo lightmap;
 	if ((PolyFlags & PF_Unlit) == 0)
 		lightmap = engine->Level->Light.GetLevelLightmap(surface, zoneActor, model);
-	TextureInfo fogmap = engine->Level->Light.GetLevelFogmap(surface, engine->CameraActor->Region().Zone, model);
+	TextureInfo fogmap = engine->Level->Light.GetLevelFogmap(surface, engine->CameraActor->Region.Zone, model);
 
 	SurfaceInfo surfaceinfo;
 	surfaceinfo.PolyFlags = PolyFlags;

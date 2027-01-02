@@ -39,7 +39,7 @@ void LightSystem::OnMapLoaded()
 
 	for (UActor* light : lightset)
 	{
-		if (light->VolumeRadius() != 0)
+		if (light->VolumeRadius != 0)
 			engine->Level->Light.FogBalls.push_back(light);
 	}
 }
@@ -54,8 +54,8 @@ void LightSystem::BeginFrame()
 		if (!actor)
 			continue;
 
-		uint8_t lightType = actor->LightType();
-		if (lightType == LT_None || actor->LightBrightness() == 0)
+		uint8_t lightType = actor->LightType;
+		if (lightType == LT_None || actor->LightBrightness == 0)
 			continue;
 
 		bool needsUpdate = false;
@@ -76,7 +76,7 @@ void LightSystem::BeginFrame()
 		}
 
 		// Some light effects animate
-		uint8_t lightEffect = actor->LightEffect();
+		uint8_t lightEffect = actor->LightEffect;
 		switch (lightEffect)
 		{
 		default:
@@ -95,7 +95,7 @@ void LightSystem::BeginFrame()
 
 		case LE_Searchlight:
 			// This one only updates if it has a light period
-			if (actor->LightPeriod() != 0)
+			if (actor->LightPeriod != 0)
 				needsUpdate = true;
 			break;
 
@@ -122,7 +122,7 @@ void LightSystem::BeginFrame()
 
 void LightSystem::UpdateLightList(UActor* actor)
 {
-	vec3 location = actor->Location();
+	vec3 location = actor->Location;
 
 	if (!actor->TouchingLights.NeedsUpdate && actor->TouchingLights.Location == location)
 		return;
@@ -147,11 +147,11 @@ void LightSystem::UpdateLightList(UActor* actor)
 		if (!light->bCorona() && light->bSpecialLit() == actor->bSpecialLit())
 		{
 			float radius = light->WorldLightRadius();
-			vec3 L = light->Location() - location;
+			vec3 L = light->Location - location;
 			if (dot(L, L) < radius * radius && (
-				!engine->Level->Collision.TraceAnyHit(light->Location(), toplocation, actor, false, true, true) ||
-				!engine->Level->Collision.TraceAnyHit(light->Location(), location, actor, false, true, true) ||
-				!engine->Level->Collision.TraceAnyHit(light->Location(), bottomlocation, actor, false, true, true)))
+				!engine->Level->Collision.TraceAnyHit(light->Location, toplocation, actor, false, true, true) ||
+				!engine->Level->Collision.TraceAnyHit(light->Location, location, actor, false, true, true) ||
+				!engine->Level->Collision.TraceAnyHit(light->Location, bottomlocation, actor, false, true, true)))
 			{
 				actor->TouchingLights.List.push_back(light);
 			}

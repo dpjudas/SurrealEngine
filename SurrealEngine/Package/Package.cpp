@@ -92,7 +92,7 @@ UObject* Package::NewObject(const NameString& objname, UClass* objclass, ObjectF
 			obj->package = this;
 			if (initProperties)
 			{
-				obj->PropertyData.Init(objclass, obj);
+				obj->PropertyData.Init(objclass, obj, false);
 			}
 			return obj;
 		}

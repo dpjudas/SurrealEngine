@@ -19,7 +19,7 @@ bool UPawn::ActorReachable(UActor* anActor, bool checkNavpoint)
 	// If actor is not a pawn we assume we can't reach if they are too far away
 	if (!aPawn)
 	{
-		vec3 delta = anActor->Location() - Location();
+		vec3 delta = anActor->Location - Location;
 		float dist2 = dot(delta, delta);
 		if (dist2 > 1000.0f * 1000.0f)
 			return false;
@@ -38,11 +38,11 @@ bool UPawn::ActorReachable(UActor* anActor, bool checkNavpoint)
 		{
 			// Check if the navigation point is theoretically reachable at all according to reachspecs.
 			bool couldBeReachable = false;
-			float radius = CollisionRadius();
-			float height = CollisionHeight();
+			float radius = CollisionRadius;
+			float height = CollisionHeight;
 			for (UNavigationPoint* cur = Level->NavigationPointList(); cur != nullptr; cur = cur->nextNavigationPoint())
 			{
-				const auto& specs = XLevel()->ReachSpecs;
+				const auto& specs = XLevel->ReachSpecs;
 				for (int index : cur->Paths())
 				{
 					if (index < 0 || (size_t)index >= specs.size())
@@ -105,27 +105,27 @@ bool UPawn::ActorReachable(UActor* anActor, bool checkNavpoint)
 	}
 	else
 	{
-		if (anActor->Region().Zone->bPainZone() && anActor->Region().Zone->DamageType() != ReducedDamageType())
+		if (anActor->Region.Zone->bPainZone() && anActor->Region.Zone->DamageType() != ReducedDamageType())
 			return false;
 	}
 
 	// If the actor is in the water and we can't swim we can't go there
-	if (anActor->Region().Zone->bWaterZone() && !bCanSwim())
+	if (anActor->Region.Zone->bWaterZone() && !bCanSwim())
 		return false;
 
-	vec3 eyePos = Location();
+	vec3 eyePos = Location;
 	eyePos.z += BaseEyeHeight();
 
 	// If we can't see the actor we can't go there
-	if (!FastTrace(anActor->Location(), eyePos))
+	if (!FastTrace(anActor->Location, eyePos))
 		return false;
 
 	// If we can't stand at the actor location we can't go there
-	if (!CheckLocation(anActor->Location(), CollisionRadius(), CollisionHeight(), bCollideWorld() || bCollideWhenPlacing()).first)
+	if (!CheckLocation(anActor->Location, CollisionRadius, CollisionHeight, bCollideWorld() || bCollideWhenPlacing()).first)
 		return false;
 
 	// Try simulate movement to see if we can get to the actor
-	switch (Physics())
+	switch (Physics)
 	{
 	case PHYS_Walking:
 		return ReachableWalking(anActor);
@@ -153,17 +153,17 @@ bool UPawn::ActorReachable(UActor* anActor, bool checkNavpoint)
 
 bool UPawn::PointReachable(vec3 aPoint)
 {
-	PointRegion pointRegion = XLevel()->Model->FindRegion(aPoint, Level);
+	PointRegion pointRegion = XLevel->Model->FindRegion(aPoint, Level);
 
-	if (!Region().Zone->bWaterZone() && !bCanSwim() && pointRegion.Zone->bWaterZone())
+	if (!Region.Zone->bWaterZone() && !bCanSwim() && pointRegion.Zone->bWaterZone())
 		return false;
 	if (!FootRegion().Zone->bPainZone() && pointRegion.Zone->bPainZone() && pointRegion.Zone->DamageType() != ReducedDamageType())
 		return false;
 
-	vec3 eyePos = Location();
+	vec3 eyePos = Location;
 	eyePos.z += BaseEyeHeight();
 	if (!FastTrace(aPoint, eyePos))
 		return false;
 
-	return CheckLocation(aPoint, CollisionRadius(), CollisionHeight(), bCollideWorld() || bCollideWhenPlacing()).first;
+	return CheckLocation(aPoint, CollisionRadius, CollisionHeight, bCollideWorld() || bCollideWhenPlacing()).first;
 }

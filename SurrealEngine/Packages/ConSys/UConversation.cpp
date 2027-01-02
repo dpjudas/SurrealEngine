@@ -30,10 +30,10 @@ void UConversation::BindActorEvents(UObject* actorToBind)
 		case EEventType::Speech:
 			if (auto speech = UObject::Cast<UConEventSpeech>(e))
 			{
-				if (speech->speakerName() == actorToBindAct->BindName() || speech->speakerName() == actorToBindAct->BarkBindName())
+				if (speech->speakerName() == actorToBindAct->BindName || speech->speakerName() == actorToBindAct->BarkBindName)
 					speech->speaker() = actorToBindAct;
 				// internal note: maybe order of checks should be inverted
-				if (speech->speakingToName() == actorToBindAct->BindName() || speech->speakingToName() == actorToBindAct->BarkBindName())
+				if (speech->speakingToName() == actorToBindAct->BindName || speech->speakingToName() == actorToBindAct->BarkBindName)
 					speech->speakingTo() = actorToBindAct;
 			}
 			break;
@@ -41,10 +41,10 @@ void UConversation::BindActorEvents(UObject* actorToBind)
 		case EEventType::TransferObject:
 			if (auto transfer = UObject::Cast<UConEventTransferObject>(e))
 			{
-				if ((transfer->fromName() == actorToBindAct->BindName() && bFirstPerson()) || (transfer->fromName() == actorToBindAct->BarkBindName()))
+				if ((transfer->fromName() == actorToBindAct->BindName && bFirstPerson()) || (transfer->fromName() == actorToBindAct->BarkBindName))
 					transfer->fromActor() = actorToBindAct;
 
-				if ((transfer->toName() == actorToBindAct->BindName() && bFirstPerson()) || (transfer->toName() == actorToBindAct->BarkBindName()))
+				if ((transfer->toName() == actorToBindAct->BindName && bFirstPerson()) || (transfer->toName() == actorToBindAct->BarkBindName))
 					transfer->toActor() = actorToBindAct;
 			}
 			break;
@@ -52,7 +52,7 @@ void UConversation::BindActorEvents(UObject* actorToBind)
 		case EEventType::MoveCamera:
 			if (auto moveCamera = UObject::Cast<UConEventMoveCamera>(e))
 			{
-				if (moveCamera->cameraActorName() == actorToBindAct->BindName())
+				if (moveCamera->cameraActorName() == actorToBindAct->BindName)
 					moveCamera->cameraActor() = actorToBindAct;
 			}
 			break;
@@ -60,8 +60,8 @@ void UConversation::BindActorEvents(UObject* actorToBind)
 		case EEventType::Animation:
 			if (auto animation = UObject::Cast<UConEventAnimation>(e))
 			{
-				bool bindActor = animation->eventOwnerName() == actorToBindAct->BindName();
-				bool barkBindActor = animation->eventOwnerName() == actorToBindAct->BarkBindName();
+				bool bindActor = animation->eventOwnerName() == actorToBindAct->BindName;
+				bool barkBindActor = animation->eventOwnerName() == actorToBindAct->BarkBindName;
 				if ((bindActor && bFirstPerson()) || barkBindActor)
 					animation->eventOwner() = actorToBindAct;
 			}
@@ -70,7 +70,7 @@ void UConversation::BindActorEvents(UObject* actorToBind)
 		case EEventType::Trade:
 			if (auto trade = UObject::Cast<UConEventTrade>(e))
 			{
-				if (trade->eventOwnerName() == actorToBindAct->BindName())
+				if (trade->eventOwnerName() == actorToBindAct->BindName)
 					trade->eventOwner() = actorToBindAct;
 			}
 			break;
@@ -92,7 +92,7 @@ void UConversation::BindEvents(UObject** conBoundActors, UObject* invokeActor)
 	{
 		if (actor)
 		{
-			NameString name = actor->BindName();
+			NameString name = actor->BindName;
 			if (!name.IsNone())
 				nameToActor[name] = actor;
 		}
@@ -100,7 +100,7 @@ void UConversation::BindEvents(UObject** conBoundActors, UObject* invokeActor)
 
 	if (auto actor = UObject::Cast<UActor>(invokeActor))
 	{
-		NameString name = actor->BindName();
+		NameString name = actor->BindName;
 		if (!name.IsNone())
 			nameToActor[name] = actor;
 	}

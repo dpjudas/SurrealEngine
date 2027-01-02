@@ -60,7 +60,7 @@ bool AllActorsIterator::Next()
 	while (index < size)
 	{
 		UActor* actor = engine->Level->Actors[index++];
-		if (actor && actor->IsA(BaseClass->Name) && (!matchTag || actor->Tag() == MatchTag) && (!matchEvent || actor->Event() == MatchEvent))
+		if (actor && actor->IsA(BaseClass->Name) && (!matchTag || actor->Tag == MatchTag) && (!matchEvent || actor->Event == MatchEvent))
 		{
 			*ReturnValue = actor;
 			return true;
@@ -235,7 +235,7 @@ RadiusActorsIterator::RadiusActorsIterator(UActor* Caller, UObject* BaseClass, U
 {
 	for (UActor* levelActor : engine->Level->Actors)
 	{
-		if (levelActor && levelActor->IsA(BaseClass->Name) && length(levelActor->Location() - Location) <= Radius)
+		if (levelActor && levelActor->IsA(BaseClass->Name) && length(levelActor->Location - Location) <= Radius)
 			RadiusActors.push_back(levelActor);
 	}
 
@@ -260,7 +260,7 @@ bool RadiusActorsIterator::Next()
 
 TouchingActorsIterator::TouchingActorsIterator(UActor* Caller, UObject* BaseClass, UObject** outActor) : BaseClass(BaseClass), outActor(outActor)
 {
-	CollisionHitList hitList = Caller->XLevel()->Collision.OverlapTest(Caller->Location(), Caller->CollisionHeight(), Caller->CollisionRadius(), true, false, false);
+	CollisionHitList hitList = Caller->XLevel->Collision.OverlapTest(Caller->Location, Caller->CollisionHeight, Caller->CollisionRadius, true, false, false);
 	for (auto& hit : hitList)
 	{
 		// Only allow the Actors of type BaseClass
@@ -299,7 +299,7 @@ TraceActorsIterator::TraceActorsIterator(UActor* SelfActor, UObject* BaseClass, 
 	vec3 traceStart = Start;
 	vec3 traceEnd = End;
 
-	for (auto& hit : SelfActor->XLevel()->Collision.Trace(traceStart, traceEnd, Extent.z, Extent.x, flags.traceActors(), flags.traceWorld(), false))
+	for (auto& hit : SelfActor->XLevel->Collision.Trace(traceStart, traceEnd, Extent.z, Extent.x, flags.traceActors(), flags.traceWorld(), false))
 	{
 		if (hit.Actor != SelfActor->Level && hit.Actor != SelfActor && hit.Actor->IsA(BaseClass->Name))
 		{
@@ -343,8 +343,8 @@ VisibleActorsIterator::VisibleActorsIterator(UActor* Caller, UObject* BaseClass,
 		// * A zero Radius means infinite range (To do: is this actually true? Seems expensive!)
 		if (levelActor && !levelActor->bHidden() && levelActor->IsA(BaseClass->Name))
 		{
-			vec3 d = levelActor->Location() - Location;
-			if ((Radius == 0.0f || dot(d, d) <= sqrRadius) && Caller->FastTrace(levelActor->Location(), Location))
+			vec3 d = levelActor->Location - Location;
+			if ((Radius == 0.0f || dot(d, d) <= sqrRadius) && Caller->FastTrace(levelActor->Location, Location))
 				VisibleActors.push_back(levelActor);
 		}
 	}
@@ -395,7 +395,7 @@ ZoneActorsIterator::ZoneActorsIterator(UZoneInfo* zone, UObject* BaseClass, UObj
 {
 	for (UActor* levelActor : engine->Level->Actors)
 	{
-		if (levelActor && levelActor->Region().Zone == zone && levelActor->IsA(BaseClass->Name))
+		if (levelActor && levelActor->Region.Zone == zone && levelActor->IsA(BaseClass->Name))
 		{
 			ZoneActors.push_back(levelActor);
 		}
@@ -448,7 +448,7 @@ bool TraceTextureIterator::Next()
 		if (node)
 			foundTexture = engine->Level->Model->Surfaces[node->Surf].Material;
 		else if (*OutActor && (*OutActor)->IsA(BaseClass->Name))
-			foundTexture = UObject::Cast<UActor>(*OutActor)->Skin();
+			foundTexture = UObject::Cast<UActor>(*OutActor)->Skin;
 
 		++m_Iterator;
 

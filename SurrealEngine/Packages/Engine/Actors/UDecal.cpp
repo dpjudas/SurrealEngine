@@ -9,15 +9,15 @@
 
 UObject* UDecal::AttachDecal(float traceDistance, vec3 decalDir)
 {
-	if (!Texture())
+	if (!Texture)
 		return nullptr;
 
-	vec3 traceDirection = -Coords::Rotation(Rotation()).XAxis;
+	vec3 traceDirection = -Coords::Rotation(Rotation).XAxis;
 
-	CollisionHitList hits = XLevel()->Collision.TraceDecal(to_dvec3(Location()), 0.0f, to_dvec3(traceDirection), traceDistance, false);
+	CollisionHitList hits = XLevel->Collision.TraceDecal(to_dvec3(Location), 0.0f, to_dvec3(traceDirection), traceDistance, false);
 	if (hits.empty()) return nullptr;
 
-	UModel* model = XLevel()->Model;
+	UModel* model = XLevel->Model;
 
 	// Do not attempt to create a decal if we hit a surface that's invisible or a fake backdrop
 	auto& hit = hits.front();
@@ -25,7 +25,7 @@ UObject* UDecal::AttachDecal(float traceDistance, vec3 decalDir)
 		return nullptr;
 
 	vec3 N = hit.Normal;
-	vec3 pos = Location() + traceDirection * hit.Fraction;
+	vec3 pos = Location + traceDirection * hit.Fraction;
 
 	if (dot(decalDir, decalDir) < 0.01f) // decalDir specifies which direction the decal texture faces. If its zero use a random direction
 	{
@@ -46,10 +46,10 @@ UObject* UDecal::AttachDecal(float traceDistance, vec3 decalDir)
 		ydir = normalize(ydir);
 	vec3 xdir = cross(N, ydir);
 
-	float usize = (float)Texture()->USize();
-	float vsize = (float)Texture()->VSize();
-	xdir *= DrawScale() * usize * 0.5f;
-	ydir *= DrawScale() * vsize * 0.5f;
+	float usize = (float)Texture->USize();
+	float vsize = (float)Texture->VSize();
+	xdir *= DrawScale * usize * 0.5f;
+	ydir *= DrawScale * vsize * 0.5f;
 
 	static Array<vec3> positions;
 	static Array<vec2> uvs;

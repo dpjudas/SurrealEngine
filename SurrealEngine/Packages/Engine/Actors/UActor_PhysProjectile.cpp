@@ -13,34 +13,34 @@
 
 void UActor::TickProjectile(float elapsed)
 {
-	if (Region().ZoneNumber == 0)
+	if (Region.ZoneNumber == 0)
 	{
 		Destroy();
 		return;
 	}
 
-	UZoneInfo* zone = Region().Zone;
+	UZoneInfo* zone = Region.Zone;
 	UProjectile* projectile = UObject::TryCast<UProjectile>(this);
 	UPawn* pawn = UObject::TryCast<UPawn>(this);
 
 	if (zone->bWaterZone())
-		Velocity() = Velocity() * std::max(1.0f - zone->ZoneFluidFriction() * 0.2f * elapsed, 0.0f);
+		Velocity = Velocity * std::max(1.0f - zone->ZoneFluidFriction() * 0.2f * elapsed, 0.0f);
 
-	Velocity() = Velocity() + Acceleration() * elapsed;
+	Velocity = Velocity + Acceleration * elapsed;
 
 	if (projectile)
 	{
 		float maxSpeed = projectile->MaxSpeed();
-		if (dot(Velocity(), Velocity()) > maxSpeed * maxSpeed)
+		if (dot(Velocity, Velocity) > maxSpeed * maxSpeed)
 		{
-			Velocity() = normalize(Velocity()) * maxSpeed;
+			Velocity = normalize(Velocity) * maxSpeed;
 		}
 	}
 
-	OldLocation() = Location();
+	OldLocation = Location;
 	bJustTeleported() = false;
 
-	CollisionHit hit = TryMove(Velocity() * elapsed);
+	CollisionHit hit = TryMove(Velocity * elapsed);
 
 	if (hit.Fraction < 1.0f && hit.Actor == Level && !bDeleteMe() && !bJustTeleported())
 	{
@@ -48,5 +48,5 @@ void UActor::TickProjectile(float elapsed)
 	}
 
 	if (!bBounce() && !bJustTeleported())
-		Velocity() = (Location() - OldLocation()) / elapsed;
+		Velocity = (Location - OldLocation) / elapsed;
 }

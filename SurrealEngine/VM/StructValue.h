@@ -37,10 +37,10 @@ public:
 		{
 			for (UProperty* prop : Struct->Properties)
 			{
-				assert(prop->DataOffset.DataOffset >= 0);
+				assert(!prop->DataOffset.Native);
 				prop->CopyArray(
-					static_cast<uint8_t*>(dest) + prop->DataOffset.DataOffset,
-					static_cast<uint8_t*>(Ptr) + prop->DataOffset.DataOffset);
+					static_cast<uint8_t*>(dest) + prop->DataOffset.Offset,
+					static_cast<uint8_t*>(Ptr) + prop->DataOffset.Offset);
 			}
 		}
 	}
@@ -54,10 +54,10 @@ public:
 			Ptr = AlignedAlloc(Struct->StructAlignment, Struct->StructSize);
 			for (UProperty* prop : Struct->Properties)
 			{
-				assert(prop->DataOffset.DataOffset >= 0);
+				assert(!prop->DataOffset.Native);
 				prop->CopyConstructArray(
-					static_cast<uint8_t*>(Ptr) + prop->DataOffset.DataOffset,
-					static_cast<uint8_t*>(src) + prop->DataOffset.DataOffset);
+					static_cast<uint8_t*>(Ptr) + prop->DataOffset.Offset,
+					static_cast<uint8_t*>(src) + prop->DataOffset.Offset);
 			}
 		}
 	}
@@ -71,8 +71,8 @@ public:
 			Ptr = AlignedAlloc(Struct->StructAlignment, Struct->StructSize);
 			for (UProperty* prop : Struct->Properties)
 			{
-				assert(prop->DataOffset.DataOffset >= 0);
-				prop->ConstructArray(static_cast<uint8_t*>(Ptr) + prop->DataOffset.DataOffset);
+				assert(!prop->DataOffset.Native);
+				prop->ConstructArray(static_cast<uint8_t*>(Ptr) + prop->DataOffset.Offset);
 			}
 		}
 	}
@@ -83,8 +83,8 @@ public:
 		{
 			for (UProperty* prop : Struct->Properties)
 			{
-				assert(prop->DataOffset.DataOffset >= 0);
-				prop->DestructArray(static_cast<uint8_t*>(Ptr) + prop->DataOffset.DataOffset);
+				assert(!prop->DataOffset.Native);
+				prop->DestructArray(static_cast<uint8_t*>(Ptr) + prop->DataOffset.Offset);
 			}
 			AlignedFree(Ptr);
 			Struct = nullptr;

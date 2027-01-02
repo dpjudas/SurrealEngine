@@ -49,12 +49,12 @@ void LightEffect::Run(UActor* light, int width, int height, const vec3* location
 	args.N = N;
 	args.shadowmap = shadowmap;
 	args.result = result;
-	args.LightLocation = light->Location();
+	args.LightLocation = light->Location;
 	args.radius = light->WorldLightRadius();
 	args.invRadius = 1.0f / args.radius;
 	args.invRadiusSquared = args.invRadius * args.invRadius;
 
-	uint8_t effect = light->LightEffect();
+	uint8_t effect = light->LightEffect;
 	if (effect <= LE_Unused)
 		(this->*Effects[effect])(&args);
 	else
@@ -359,9 +359,9 @@ void LightEffect::SpotlightEffect(LightEffectArgs* args)
 	const float* shadowmap = args->shadowmap;
 	float* result = args->result;
 	vec3 tmp0, tmp1, tmp2;
-	Coords::Rotation(args->light->Rotation()).GetAxes(tmp0, tmp1, tmp2);
+	Coords::Rotation(args->light->Rotation).GetAxes(tmp0, tmp1, tmp2);
 	vec3 spotDir = -tmp0;
-	float lightCosOuterAngle = 1.0f - args->light->LightCone() * (1.0f / 255.0f);
+	float lightCosOuterAngle = 1.0f - args->light->LightCone * (1.0f / 255.0f);
 	float lightCosInnerAngle = 1.0f;
 	if (lightCosOuterAngle < 1.0f)
 	{
@@ -418,9 +418,9 @@ void LightEffect::SearchlightEffect(LightEffectArgs* args)
 
 	constexpr float phaseScale = (1.0f / 255.0f);
 	constexpr float periodSpeed = 40.0f;
-	float turns = args->light->LightPhase() * phaseScale;
-	if (args->light->LightPeriod() != 0)
-		turns += args->light->Level->TimeSeconds() * periodSpeed / args->light->LightPeriod();
+	float turns = args->light->LightPhase * phaseScale;
+	if (args->light->LightPeriod != 0)
+		turns += args->light->Level->TimeSeconds() * periodSpeed / args->light->LightPeriod;
 	float spotAngle = turns * (2.0f * 3.14159265359f);
 	float lightCone = 0.5f;
 

@@ -19,14 +19,14 @@ void UActor::TickFlying(float elapsed)
 
 	// Update the actor velocity based on the acceleration and zone
 
-	UZoneInfo* zone = Region().Zone;
+	UZoneInfo* zone = Region.Zone;
 	UPlayerPawn* player = UObject::TryCast<UPlayerPawn>(this);
 
 	float maxSpeed = player ? player->AirSpeed() : pawn->AirSpeed() * pawn->DesiredSpeed();
 	ApplyMovementAcceleration(elapsed, pawn->AccelRate(), zone->ZoneFluidFriction(), maxSpeed);
 
 	float timeLeft = elapsed;
-	vec3 vel = Velocity() + zone->ZoneVelocity() * elapsed * 25.0f;
+	vec3 vel = Velocity + zone->ZoneVelocity() * elapsed * 25.0f;
 	if (length(vel))
 	{
 		for (int iteration = 0; timeLeft > 0.0f && iteration < 5; iteration++)
@@ -64,5 +64,5 @@ void UActor::TickFlying(float elapsed)
 	}
 
 	RecomputeVelocityFromDisplacement(elapsed);
-	Velocity().z = 0.0f;
+	Velocity.z = 0.0f;
 }

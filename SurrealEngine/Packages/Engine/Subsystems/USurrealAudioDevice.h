@@ -9,7 +9,7 @@ class UActor;
 class UMusic;
 class UViewport;
 class AudioDevice;
-enum ESoundSlot;
+enum ESoundSlot : uint8_t;
 
 struct PlayingSound
 {

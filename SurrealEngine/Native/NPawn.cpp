@@ -183,7 +183,7 @@ void NPawn::AIPickRandomDestination(UObject* Self, float minDist, float maxDist,
 	for (UNavigationPoint* nav = selfPawn->Level->NavigationPointList(); nav; nav = nav->nextNavigationPoint())  
 	{  
 		if (!selfPawn->ActorReachable(nav)) continue;  
-		vec3 toPoint = nav->Location() - selfPawn->Location();  
+		vec3 toPoint = nav->Location - selfPawn->Location;
 		float dist = length(toPoint);  
 		if (dist < minDist || dist > maxDist * multiplier) continue;  
   
@@ -200,7 +200,7 @@ void NPawn::AIPickRandomDestination(UObject* Self, float minDist, float maxDist,
   
 	float r = static_cast<float>(static_cast<double>(std::rand()) / RAND_MAX);
 	size_t idx = static_cast<size_t>(r * candidates.size());  
-	dest = candidates[idx]->Location();  
+	dest = candidates[idx]->Location;  
 }
 
 void NPawn::PickTarget(UObject* Self, float& bestAim, float& bestDist, const vec3& FireDir, const vec3& projStart, UObject*& ReturnValue)

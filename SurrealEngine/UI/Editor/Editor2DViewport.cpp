@@ -39,10 +39,10 @@ void Editor2DViewport::DrawLevel(Canvas* canvas)
 		UBrush* brush = UActor::TryCast<UBrush>(actor);
 		if (brush)
 		{
-			UModel* model = brush->Brush();
+			UModel* model = brush->Brush;
 			if (model)
 			{
-				mat4 objectToWorld = mat4::translate(actor->Location()) * Coords::Rotation(actor->Rotation()).ToMatrix() * mat4::translate(-actor->PrePivot()) * mat4::scale(actor->DrawScale());
+				mat4 objectToWorld = mat4::translate(actor->Location) * Coords::Rotation(actor->Rotation).ToMatrix() * mat4::translate(-actor->PrePivot) * mat4::scale(actor->DrawScale);
 
 				for (const Poly& poly : model->Polys->Polys)
 				{
@@ -180,7 +180,7 @@ void Editor2DViewport::MoveCamera(float x, float y)
 
 Colorf Editor2DViewport::GetActorLineColor(UActor* actor) const
 {
-	auto drawType = actor->DrawType();
+	auto drawType = actor->DrawType;
 
 	if (drawType == DT_Brush)
 	{

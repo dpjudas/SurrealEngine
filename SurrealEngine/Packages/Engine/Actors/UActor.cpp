@@ -23,11 +23,11 @@ UActor* UActor::Spawn(UClass* SpawnClass, std::optional<UActor*> SpawnOwner, std
 		return nullptr;
 	}
 
-	vec3 location = SpawnLocation ? *SpawnLocation : Location();
-	Rotator rotation = SpawnRotation ? *SpawnRotation : Rotation();
+	vec3 location = SpawnLocation ? *SpawnLocation : Location;
+	Rotator rotation = SpawnRotation ? *SpawnRotation : Rotation;
 
-	float radius = SpawnClass->GetDefaultObject<UActor>()->CollisionRadius();
-	float height = SpawnClass->GetDefaultObject<UActor>()->CollisionHeight();
+	float radius = SpawnClass->GetDefaultObject<UActor>()->CollisionRadius;
+	float height = SpawnClass->GetDefaultObject<UActor>()->CollisionHeight;
 	bool bCollideWorld = SpawnClass->GetDefaultObject<UActor>()->bCollideWorld();
 	bool bCollideWhenPlacing = SpawnClass->GetDefaultObject<UActor>()->bCollideWhenPlacing();
 	if (bCollideWorld || bCollideWhenPlacing)
@@ -47,20 +47,20 @@ UActor* UActor::Spawn(UClass* SpawnClass, std::optional<UActor*> SpawnOwner, std
 	NameString name = SpawnClass->Name.ToString() + std::to_string(nextIndex[SpawnClass->Name]++);
 	UActor* actor = UObject::Cast<UActor>(engine->LevelPackage->NewObject(name, UObject::Cast<UClass>(SpawnClass), ObjectFlags::Transient, true));
 
-	actor->Outer = XLevel()->Outer;
-	actor->XLevel() = XLevel();
+	actor->Outer = XLevel->Outer;
+	actor->XLevel = XLevel;
 	actor->Level = Level;
-	actor->Tag() = (SpawnTag && !SpawnTag->IsNone()) ? *SpawnTag : SpawnClass->Name;
+	actor->Tag = (SpawnTag && !SpawnTag->IsNone()) ? *SpawnTag : SpawnClass->Name;
 	actor->bTicked() = bTicked(); // To do: should it tick in the same world tick it was spawned in or wait until the next one?
-	actor->Instigator() = Instigator();
-	actor->Brush() = nullptr;
-	actor->Location() = location;
-	actor->OldLocation() = location;
-	actor->Rotation() = rotation;
-	actor->Region().Zone = actor->Level;
-	actor->Index = (int)XLevel()->Actors.size();
-	XLevel()->Actors.push_back(actor);
-	XLevel()->Collision.AddToCollision(actor);
+	actor->Instigator = Instigator;
+	actor->Brush = nullptr;
+	actor->Location = location;
+	actor->OldLocation = location;
+	actor->Rotation = rotation;
+	actor->Region.Zone = actor->Level;
+	actor->Index = (int)XLevel->Actors.size();
+	XLevel->Actors.push_back(actor);
+	XLevel->Collision.AddToCollision(actor);
 
 	actor->SetOwner(SpawnOwner.has_value() && SpawnOwner.value() ? *SpawnOwner : nullptr);
 
@@ -127,7 +127,7 @@ bool UActor::Destroy()
 
 	engine->audiodev->ActorDestroyed(this);
 
-	ULevel* level = XLevel();
+	ULevel* level = XLevel;
 
 	RemoveFromBspNode();
 	level->Collision.RemoveFromCollision(this);
@@ -170,7 +170,7 @@ void UActor::Tick(float elapsed)
 {
 	if (engine->LaunchInfo.IsDeusEx())
 	{
-		DistanceFromPlayer() = length(engine->viewport->Actor()->Location() - Location());
+		DistanceFromPlayer = length(engine->viewport->Actor()->Location - Location);
 		AICheckStartedEvents();
 	}
 
@@ -178,7 +178,7 @@ void UActor::Tick(float elapsed)
 	if (engine->LaunchInfo.IsDeusEx())
 		TickBlendAnimation(elapsed);
 
-	if (Role() >= ROLE_SimulatedProxy && IsEventEnabled(EventName::Tick))
+	if (Role >= ROLE_SimulatedProxy && IsEventEnabled(EventName::Tick))
 	{
 		CallEvent(this, EventName::Tick, { ExpressionValue::FloatValue(elapsed) });
 	}
@@ -198,7 +198,7 @@ void UActor::Tick(float elapsed)
 				StateFrame->SetLatentState(LatentRunState::Continue);
 		}
 
-		if (Role() >= ROLE_SimulatedProxy && StateFrame->GetLatentState() == LatentRunState::Continue)
+		if (Role >= ROLE_SimulatedProxy && StateFrame->GetLatentState() == LatentRunState::Continue)
 		{
 			StateFrame->Tick();
 		}
@@ -206,14 +206,14 @@ void UActor::Tick(float elapsed)
 
 	TickPhysics(elapsed);
 
-	if (TimerRate() > 0.0f) // Role() == ROLE_Authority && RemoteRole() == ROLE_AutonomousProxy
+	if (TimerRate > 0.0f) // Role() == ROLE_Authority && RemoteRole() == ROLE_AutonomousProxy
 	{
-		TimerCounter() += elapsed;
-		while (TimerRate() > 0.0f && TimerCounter() > TimerRate())
+		TimerCounter += elapsed;
+		while (TimerRate > 0.0f && TimerCounter > TimerRate)
 		{
-			TimerCounter() -= TimerRate();
+			TimerCounter -= TimerRate;
 			if (!bTimerLoop())
-				TimerRate() = 0.0f;
+				TimerRate = 0.0f;
 			CallEvent(this, EventName::Timer);
 		}
 	}
@@ -232,14 +232,14 @@ bool UActor::MoveSmooth(const vec3& delta)
 
 void UActor::MakeNoise(float loudness)
 {
-	UPawn* noisePawn = UObject::Cast<UPawn>(Instigator());
+	UPawn* noisePawn = UObject::Cast<UPawn>(Instigator);
 
 	if (!noisePawn || Level->NetMode() == NM_Client)
 		return;
 
 	float currentTime = Level->TimeSeconds();
-	vec3 delta1 = noisePawn->noise1spot() - Location();
-	vec3 delta2 = noisePawn->noise2spot() - Location();
+	vec3 delta1 = noisePawn->noise1spot() - Location;
+	vec3 delta2 = noisePawn->noise2spot() - Location;
 	if ((noisePawn->noise1time() > currentTime - 0.2f && dot(delta1, delta1) < 2500.0f && noisePawn->noise1loudness() >= 0.9f * loudness) ||
 		(noisePawn->noise2time() > currentTime - 0.2f && dot(delta2, delta2) < 2500.0f && noisePawn->noise2loudness() >= 0.9f * loudness))
 	{
@@ -249,25 +249,25 @@ void UActor::MakeNoise(float loudness)
 	if (noisePawn->noise1time() < currentTime - 0.18f)
 	{
 		noisePawn->noise1time() = currentTime;
-		noisePawn->noise1spot() = Location();
+		noisePawn->noise1spot() = Location;
 		noisePawn->noise1loudness() = loudness;
 	}
 	else if (noisePawn->noise2time() < currentTime - 0.18f)
 	{
 		noisePawn->noise2time() = currentTime;
-		noisePawn->noise2spot() = Location();
+		noisePawn->noise2spot() = Location;
 		noisePawn->noise2loudness() = loudness;
 	}
 	else if (dot(delta1, delta1) < 2500.0f)
 	{
 		noisePawn->noise1time() = currentTime;
-		noisePawn->noise1spot() = Location();
+		noisePawn->noise1spot() = Location;
 		noisePawn->noise1loudness() = loudness;
 	}
 	else if (noisePawn->noise2loudness() <= loudness)
 	{
 		noisePawn->noise2time() = currentTime;
-		noisePawn->noise2spot() = Location();
+		noisePawn->noise2spot() = Location;
 		noisePawn->noise2loudness() = loudness;
 	}
 
@@ -287,7 +287,7 @@ bool UActor::PlayerCanSeeMe()
 		if (pawn == this)
 			continue;
 
-		vec3 L = Location() - pawn->Location();
+		vec3 L = Location - pawn->Location;
 		float dist2 = dot(L, L);
 
 		// Too far away
@@ -303,9 +303,9 @@ bool UActor::PlayerCanSeeMe()
 		}
 
 		// Try check for line of sight
-		vec3 eyePos = pawn->Location();
+		vec3 eyePos = pawn->Location;
 		eyePos.z += pawn->BaseEyeHeight();
-		if (pawn->FastTrace(Location(), eyePos))
+		if (pawn->FastTrace(Location, eyePos))
 			return true;
 	}
 	return false;

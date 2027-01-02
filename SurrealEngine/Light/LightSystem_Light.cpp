@@ -23,15 +23,15 @@ TextureInfo LightSystem::GetMoverLightmap(UMover* mover, const Poly& poly, UZone
 	mat4 objectToWorld;
 	if (mover->bDynamicLightMover())
 	{
-		vec3 moverLocation = mover->Location();
-		Rotator moverRotation = mover->Rotation();
-		objectToWorld = mat4::translate(moverLocation) * Coords::Rotation(moverRotation).ToMatrix() * mat4::scale(scale) * mat4::translate(-mover->PrePivot()) * localCoords.ToMatrix();
+		vec3 moverLocation = mover->Location;
+		Rotator moverRotation = mover->Rotation;
+		objectToWorld = mat4::translate(moverLocation) * Coords::Rotation(moverRotation).ToMatrix() * mat4::scale(scale) * mat4::translate(-mover->PrePivot) * localCoords.ToMatrix();
 	}
 	else
 	{
 		vec3 moverLocation = mover->BasePos() + mover->KeyPos()[mover->BrushRaytraceKey()];
 		Rotator moverRotation = mover->BaseRot() + mover->KeyRot()[mover->BrushRaytraceKey()];
-		objectToWorld = mat4::translate(moverLocation) * Coords::Rotation(moverRotation).ToMatrix() * mat4::scale(scale) * mat4::translate(-mover->PrePivot()) * localCoords.ToMatrix();
+		objectToWorld = mat4::translate(moverLocation) * Coords::Rotation(moverRotation).ToMatrix() * mat4::scale(scale) * mat4::translate(-mover->PrePivot) * localCoords.ToMatrix();
 	}
 	Coords worldCoords = Coords::FromMatrix(objectToWorld);
 
@@ -232,13 +232,13 @@ void LightSystem::CheckLight(UActor* light)
 
 	light->Light.LastCheck = FrameCounter;
 
-	vec3 location = light->Location();
+	vec3 location = light->Location;
 	float radius = light->WorldLightRadius();
-	uint8_t type = light->LightType();
-	uint8_t effect = light->LightEffect();
-	uint8_t hue = light->LightHue();
-	uint8_t saturation = light->LightSaturation();
-	uint8_t brightness = light->LightBrightness();
+	uint8_t type = light->LightType;
+	uint8_t effect = light->LightEffect;
+	uint8_t hue = light->LightHue;
+	uint8_t saturation = light->LightSaturation;
+	uint8_t brightness = light->LightBrightness;
 	if (
 		location != light->Light.Location ||
 		radius != light->Light.Radius ||
@@ -299,14 +299,14 @@ static bool IsFogballBetweenCameraAndMesh(vec3 cameraPos, vec3 meshCenter, float
 void LightSystem::InitVertexLight(VertexLight& out, UActor* actor, UZoneInfo* zoneActor, const vec4& boundingSphere)
 {
 	// AmbientGlow value 255 is a special pulsating effect used for powerups
-	float ambientGlow = actor->AmbientGlow() == 255 ? AmbientGlowAmount : actor->AmbientGlow() * (1.0f / 255.0f);
+	float ambientGlow = actor->AmbientGlow == 255 ? AmbientGlowAmount : actor->AmbientGlow * (1.0f / 255.0f);
 	out.AmbientColor = ambientGlow + hsbtorgb(zoneActor->AmbientHue(), zoneActor->AmbientSaturation(), zoneActor->AmbientBrightness());
-	out.ScaleGlow = actor->ScaleGlow() * 1.5f;
+	out.ScaleGlow = actor->ScaleGlow * 1.5f;
 
 	int lightIndex = 0;
 	for (UActor* light : actor->TouchingLights.List)
 	{
-		out.Lights[lightIndex].Location = light->Location();
+		out.Lights[lightIndex].Location = light->Location;
 		out.Lights[lightIndex].Color = LightmapBuilder::GetLightColor(light);
 		float invRadius = 1.0f / light->WorldLightRadius();
 		out.Lights[lightIndex].InvRadiusSquared = invRadius * invRadius;
@@ -323,11 +323,11 @@ void LightSystem::InitVertexLight(VertexLight& out, UActor* actor, UZoneInfo* zo
 	{
 		if (light->FogInfo.brightness < 0.0f)
 		{
-			light->FogInfo.fogcolor = hsbtorgb(light->LightHue(), light->LightSaturation(), 128);
-			light->FogInfo.brightness = light->LightBrightness() * (1.0f / 255.0f) * light->VolumeBrightness() * (1.0f / 64.0f);
-			light->FogInfo.fog = light->VolumeFog() * (1.0f / 255.0f);
+			light->FogInfo.fogcolor = hsbtorgb(light->LightHue, light->LightSaturation, 128);
+			light->FogInfo.brightness = light->LightBrightness * (1.0f / 255.0f) * light->VolumeBrightness * (1.0f / 64.0f);
+			light->FogInfo.fog = light->VolumeFog * (1.0f / 255.0f);
 			light->FogInfo.radius = light->WorldVolumetricRadius();
-			light->FogInfo.location = light->Location();
+			light->FogInfo.location = light->Location;
 		}
 
 		if (light->FogInfo.brightness <= 0.0f || light->FogInfo.radius <= 0.0001f || !IsFogballBetweenCameraAndMesh(out.CameraLocation, boundingSphere.xyz(), boundingSphere.w, light->FogInfo.location, light->FogInfo.radius))

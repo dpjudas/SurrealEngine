@@ -9,12 +9,12 @@
 
 bool UActor::HasAnim(const NameString& sequence)
 {
-	return Mesh() && Mesh()->GetSequence(sequence);
+	return Mesh && Mesh->GetSequence(sequence);
 }
 
 bool UActor::IsAnimating()
 {
-	return AnimRate() != 0.0f;
+	return AnimRate != 0.0f;
 }
 
 bool UActor::IsAnimating_HP(std::optional<NameString> RootBone)
@@ -43,9 +43,9 @@ void UActor::FinishAnim_HP(std::optional<NameString> RootBone)
 
 NameString UActor::GetAnimGroup(const NameString& sequence)
 {
-	if (Mesh())
+	if (Mesh)
 	{
-		MeshAnimSeq* seq = Mesh()->GetSequence(sequence);
+		MeshAnimSeq* seq = Mesh->GetSequence(sequence);
 		if (seq)
 			return seq->Group;
 	}
@@ -70,35 +70,35 @@ NameString UActor::GetAnimGroup(const NameString& sequence)
 
 void UActor::PlayAnim(const NameString& sequence, float rate, float tweenTime)
 {
-	if (Mesh())
+	if (Mesh)
 	{
-		MeshAnimSeq* seq = Mesh()->GetSequence(sequence);
+		MeshAnimSeq* seq = Mesh->GetSequence(sequence);
 		if (seq)
 		{
 			SetTweenFromAnimFrame();
 
-			AnimSequence() = sequence;
+			AnimSequence = sequence;
 
 			if (seq->NumFrames > 1)
 			{
-				AnimFrame() = tweenTime > 0.0f ? -1.0f / seq->NumFrames : 0.0f;
-				AnimLast() = 1.0f - 1.0f / seq->NumFrames;
-				AnimRate() = rate * seq->Rate / seq->NumFrames;
-				TweenRate() = tweenTime > 0.0f ? 1.0f / (tweenTime * seq->NumFrames) : 0.0f;
+				AnimFrame = tweenTime > 0.0f ? -1.0f / seq->NumFrames : 0.0f;
+				AnimLast = 1.0f - 1.0f / seq->NumFrames;
+				AnimRate = rate * seq->Rate / seq->NumFrames;
+				TweenRate = tweenTime > 0.0f ? 1.0f / (tweenTime * seq->NumFrames) : 0.0f;
 				bAnimNotify() = !seq->Notifys.empty();
-				OldAnimRate() = AnimRate();
+				OldAnimRate = AnimRate;
 			}
 			else
 			{
 				// Special case for 1 frame animations. Simply keep drawing the animation for 0.1 second (or tween duration, if tweening).
 
-				AnimFrame() = -1.0f;
-				AnimLast() = 0.0f;
-				AnimRate() = 0.0f;
-				TweenRate() = tweenTime > 0.0f ? 1.0f / tweenTime : 10.0f;
+				AnimFrame = -1.0f;
+				AnimLast = 0.0f;
+				AnimRate = 0.0f;
+				TweenRate = tweenTime > 0.0f ? 1.0f / tweenTime : 10.0f;
 				bAnimNotify() = false;
-				OldAnimRate() = 0.0f;
-				AnimMinRate() = 0.0f;
+				OldAnimRate = 0.0f;
+				AnimMinRate = 0.0f;
 			}
 
 			bAnimLoop() = false;
@@ -115,13 +115,13 @@ void UActor::PlayBlendAnim(const NameString& sequenceName, float rate, float twe
 		LogMessage("Invalid channel for PlayBlendAnim!");
 		return;
 	}
-	if (!Mesh())
+	if (!Mesh)
 	{
 		LogMessage("No mesh for PlayBlendAnim");
 		return;
 	}
 
-	MeshAnimSeq* sequence = Mesh()->GetSequence(sequenceName);
+	MeshAnimSeq* sequence = Mesh->GetSequence(sequenceName);
 	if (!sequence)
 	{
 		LogMessage("Sequence not found for PlayBlendAnim");
@@ -161,7 +161,7 @@ void UActor::PlayBlendAnim(const NameString& sequenceName, float rate, float twe
 				}
 				else
 				{
-					float speed = length(Velocity());
+					float speed = length(Velocity);
 					float computed = speed * (-BlendAnimMinRate()[blendSlot]);
 					float minVal = BlendAnimRate()[blendSlot] * 0.5f;
 
@@ -209,13 +209,13 @@ void UActor::TweenBlendAnim(const NameString& sequenceName, float time, int blen
 		LogMessage("Invalid channel for TweenBlendAnim!");
 		return;
 	}
-	if (!Mesh())
+	if (!Mesh)
 	{
 		LogMessage("No mesh for TweenBlendAnim");
 		return;
 	}
 
-	MeshAnimSeq* sequence = Mesh()->GetSequence(sequenceName);
+	MeshAnimSeq* sequence = Mesh->GetSequence(sequenceName);
 	if (!sequence || sequence->Name != sequenceName)
 	{
 		LogMessage("TweenBlendAnim: Sequence '" + sequenceName.ToString() + "' not found in mesh for slot " + std::to_string(blendSlot));
@@ -245,47 +245,47 @@ void UActor::TweenBlendAnim(const NameString& sequenceName, float time, int blen
 
 void UActor::LoopAnim(const NameString& sequence, float rate, float tweenTime, float minRate)
 {
-	if (Mesh())
+	if (Mesh)
 	{
-		MeshAnimSeq* seq = Mesh()->GetSequence(sequence);
+		MeshAnimSeq* seq = Mesh->GetSequence(sequence);
 		if (seq)
 		{
-			if (AnimSequence() == sequence && IsAnimating() && bAnimLoop())
+			if (AnimSequence == sequence && IsAnimating() && bAnimLoop())
 			{
 				if (seq->NumFrames > 1)
 				{
-					AnimRate() = rate * seq->Rate / seq->NumFrames;
-					AnimMinRate() = minRate * seq->Rate / seq->NumFrames;
-					TweenRate() = tweenTime > 0.0f ? 1.0f / (tweenTime * seq->NumFrames) : 0.0f;
-					OldAnimRate() = AnimRate();
+					AnimRate = rate * seq->Rate / seq->NumFrames;
+					AnimMinRate = minRate * seq->Rate / seq->NumFrames;
+					TweenRate = tweenTime > 0.0f ? 1.0f / (tweenTime * seq->NumFrames) : 0.0f;
+					OldAnimRate = AnimRate;
 				}
 			}
 			else
 			{
 				SetTweenFromAnimFrame();
 
-				AnimSequence() = sequence;
+				AnimSequence = sequence;
 				if (seq->NumFrames > 1)
 				{
-					AnimFrame() = tweenTime > 0.0f ? -1.0f / seq->NumFrames : 0.0f;
-					AnimLast() = 1.0f - 1.0f / seq->NumFrames;
+					AnimFrame = tweenTime > 0.0f ? -1.0f / seq->NumFrames : 0.0f;
+					AnimLast = 1.0f - 1.0f / seq->NumFrames;
 					bAnimNotify() = !seq->Notifys.empty();
-					AnimRate() = rate * seq->Rate / seq->NumFrames;
-					AnimMinRate() = minRate * seq->Rate / seq->NumFrames;
-					TweenRate() = tweenTime > 0.0f ? 1.0f / (tweenTime * seq->NumFrames) : 0.0f;
-					OldAnimRate() = AnimRate();
+					AnimRate = rate * seq->Rate / seq->NumFrames;
+					AnimMinRate = minRate * seq->Rate / seq->NumFrames;
+					TweenRate = tweenTime > 0.0f ? 1.0f / (tweenTime * seq->NumFrames) : 0.0f;
+					OldAnimRate = AnimRate;
 				}
 				else
 				{
 					// Special case for 1 frame animations. Simply keep drawing the animation for 0.1 second (or tween duration, if tweening).
 
-					AnimFrame() = -1.0f;
-					AnimLast() = 0.0f;
-					AnimRate() = 0.0f;
-					TweenRate() = tweenTime > 0.0f ? 1.0f / tweenTime : 10.0f;
+					AnimFrame = -1.0f;
+					AnimLast = 0.0f;
+					AnimRate = 0.0f;
+					TweenRate = tweenTime > 0.0f ? 1.0f / tweenTime : 10.0f;
 					bAnimNotify() = false;
-					OldAnimRate() = 0.0f;
-					AnimMinRate() = 0.0f;
+					OldAnimRate = 0.0f;
+					AnimMinRate = 0.0f;
 				}
 				bAnimFinished() = false;
 				bAnimLoop() = true;
@@ -296,20 +296,20 @@ void UActor::LoopAnim(const NameString& sequence, float rate, float tweenTime, f
 
 void UActor::TweenAnim(const NameString& sequence, float tweenTime)
 {
-	if (Mesh())
+	if (Mesh)
 	{
-		MeshAnimSeq* seq = Mesh()->GetSequence(sequence);
+		MeshAnimSeq* seq = Mesh->GetSequence(sequence);
 		if (seq)
 		{
 			SetTweenFromAnimFrame();
 
-			AnimSequence() = sequence;
-			AnimFrame() = tweenTime > 0.0f ? -1.0f / seq->NumFrames : 0.0f;
-			AnimLast() = 0.0f;
-			AnimRate() = 0.0f;
-			AnimMinRate() = 0.0f;
-			TweenRate() = tweenTime > 0.0f ? 1.0f / (tweenTime * seq->NumFrames) : 0.0f;
-			OldAnimRate() = AnimRate();
+			AnimSequence = sequence;
+			AnimFrame = tweenTime > 0.0f ? -1.0f / seq->NumFrames : 0.0f;
+			AnimLast = 0.0f;
+			AnimRate = 0.0f;
+			AnimMinRate = 0.0f;
+			TweenRate = tweenTime > 0.0f ? 1.0f / (tweenTime * seq->NumFrames) : 0.0f;
+			OldAnimRate = AnimRate;
 			bAnimNotify() = false;
 			bAnimFinished() = false;
 			bAnimLoop() = false;
@@ -331,18 +331,18 @@ void UActor::TickAnimation(float elapsed)
 {
 	if (StateFrame && StateFrame->GetLatentState() == LatentRunState::FinishAnim)
 	{
-		if (!IsAnimating() || AnimFrame() >= AnimLast())
+		if (!IsAnimating() || AnimFrame >= AnimLast)
 			StateFrame->SetLatentState(LatentRunState::Continue);
 	}
 
 	for (int i = 0; elapsed > 0.0f && i < 10; i++)
 	{
 		// If AnimFrame is positive we are doing a normal animation. If it is negative we are doing a tween animation.
-		float fromAnimTime = AnimFrame();
+		float fromAnimTime = AnimFrame;
 		if (fromAnimTime >= 0.0f)
 		{
 			// If AnimRate is positive we are animating at a fixed rate. If it is negative we animate based on velocity (using AnimRate as a speed scale factor)
-			float animRate = (AnimRate() >= 0) ? AnimRate() : std::max(AnimMinRate(), -AnimRate() * length(Velocity()));
+			float animRate = (AnimRate >= 0) ? AnimRate : std::max(AnimMinRate, -AnimRate * length(Velocity));
 			if (animRate == 0.0f)
 				break;
 
@@ -350,9 +350,9 @@ void UActor::TickAnimation(float elapsed)
 			float toAnimTime = fromAnimTime + animRate * elapsed;
 
 			// Stop at the next notify event, if any
-			if (Mesh() && bAnimNotify())
+			if (Mesh && bAnimNotify())
 			{
-				MeshAnimSeq* seq = Mesh()->GetSequence(AnimSequence());
+				MeshAnimSeq* seq = Mesh->GetSequence(AnimSequence);
 				if (seq)
 				{
 					bool foundEvent = false;
@@ -364,7 +364,7 @@ void UActor::TickAnimation(float elapsed)
 							{
 								toAnimTime = n.Time;
 								elapsed -= (toAnimTime - fromAnimTime) / animRate;
-								AnimFrame() = toAnimTime;
+								AnimFrame = toAnimTime;
 								foundEvent = true;
 								CallEvent(this, n.Function);
 								break;
@@ -377,11 +377,11 @@ void UActor::TickAnimation(float elapsed)
 			}
 
 			// Looped animations got their AnimEnd notify event at the AnimLast point, NOT when the loop finishes!
-			if (bAnimLoop() && AnimLast() > fromAnimTime && AnimLast() <= toAnimTime)
+			if (bAnimLoop() && AnimLast > fromAnimTime && AnimLast <= toAnimTime)
 			{
-				toAnimTime = AnimLast();
+				toAnimTime = AnimLast;
 				elapsed -= (toAnimTime - fromAnimTime) / animRate;
-				AnimFrame() = toAnimTime;
+				AnimFrame = toAnimTime;
 
 				if (StateFrame && StateFrame->GetLatentState() == LatentRunState::FinishAnim)
 					StateFrame->SetLatentState(LatentRunState::Continue);
@@ -391,7 +391,7 @@ void UActor::TickAnimation(float elapsed)
 			}
 
 			// Clamp elapsed time to the animation end. This differs for looping animations as they also have to take the last frame into account before looping.
-			float animEndTime = bAnimLoop() ? 1.0f : AnimLast();
+			float animEndTime = bAnimLoop() ? 1.0f : AnimLast;
 			if (toAnimTime < fromAnimTime) // This can happen if FinishAnim is called after a looping animation made it past the AnimLast point
 			{
 				toAnimTime = fromAnimTime;
@@ -408,17 +408,17 @@ void UActor::TickAnimation(float elapsed)
 				elapsed = 0.0f;
 			}
 
-			AnimFrame() = toAnimTime;
+			AnimFrame = toAnimTime;
 
 			if (toAnimTime == animEndTime)
 			{
 				if (bAnimLoop())
 				{
-					AnimFrame() = 0.0f;
+					AnimFrame = 0.0f;
 				}
 				else
 				{
-					AnimRate() = 0.0f;
+					AnimRate = 0.0f;
 					bAnimFinished() = true;
 				}
 			}
@@ -433,7 +433,7 @@ void UActor::TickAnimation(float elapsed)
 		}
 		else
 		{
-			float tweenRate = TweenRate();
+			float tweenRate = TweenRate;
 			if (tweenRate == 0.0f)
 				break;
 
@@ -450,9 +450,9 @@ void UActor::TickAnimation(float elapsed)
 				elapsed = 0.0f;
 			}
 
-			AnimFrame() = toAnimTime;
+			AnimFrame = toAnimTime;
 
-			if (toAnimTime == animEndTime && AnimRate() == 0.0f)
+			if (toAnimTime == animEndTime && AnimRate == 0.0f)
 			{
 				if (StateFrame && StateFrame->GetLatentState() == LatentRunState::FinishAnim)
 					StateFrame->SetLatentState(LatentRunState::Continue);
@@ -492,7 +492,7 @@ void UActor::TickBlendAnimation(float elapsed)
 
 		if (BlendAnimRate()[i] < 0.0f)
 		{
-			float speed = length(Velocity());
+			float speed = length(Velocity);
 
 			float adjustedRate = -speed * BlendAnimRate()[i];
 
@@ -516,7 +516,7 @@ void UActor::TickBlendAnimation(float elapsed)
 
 			elapsed = ((BlendAnimFrame()[i] - endFrame) * elapsed) / (BlendAnimFrame()[i] - oldFrame);
 
-			if (RemoteRole() < ENetRole::ROLE_SimulatedProxy)
+			if (RemoteRole < ENetRole::ROLE_SimulatedProxy)
 			{
 				SimBlendAnim()[i].z = BlendAnimFrame()[i] * 10000.0f;
 
@@ -532,12 +532,12 @@ void UActor::TickBlendAnimation(float elapsed)
 
 void UActor::SetTweenFromAnimFrame()
 {
-	if (Mesh())
+	if (Mesh)
 	{
-		MeshAnimSeq* seq = Mesh()->GetSequence(AnimSequence());
+		MeshAnimSeq* seq = Mesh->GetSequence(AnimSequence);
 		if (seq)
 		{
-			float animFrame = std::max(AnimFrame(), 0.0f) * seq->NumFrames;
+			float animFrame = std::max(AnimFrame, 0.0f) * seq->NumFrames;
 			int frame0 = (int)animFrame;
 			int frame1 = frame0 + 1;
 			frame0 = frame0 % seq->NumFrames;
@@ -560,7 +560,7 @@ void UActor::SetTweenFromBlendAnimFrame(int slot)
 	if (slot < 0 || slot > 3)
 		return;
 
-	if (!Mesh())
+	if (!Mesh)
 		return;
 
 	if (BlendAnimSequence()[slot].IsNone())
@@ -571,7 +571,7 @@ void UActor::SetTweenFromBlendAnimFrame(int slot)
 		return;
 	}
 
-	MeshAnimSeq* seq = Mesh()->GetSequence(BlendAnimSequence()[slot]);
+	MeshAnimSeq* seq = Mesh->GetSequence(BlendAnimSequence()[slot]);
 	if (seq)
 	{
 		float frame = std::max(BlendAnimFrame()[slot], 0.0f) * seq->NumFrames;

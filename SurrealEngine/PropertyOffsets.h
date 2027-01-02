@@ -1,6 +1,7 @@
 #pragma once
 
 #include <cstdint>
+#include <optional>
 
 class PackageManager;
 class UStruct;
@@ -11,11 +12,12 @@ void InitNativeClassProperties(PackageManager* packages);
 
 struct PropertyDataOffset
 {
-	ptrdiff_t DataOffset = 0x7fff'ffff;
+	size_t Offset = (size_t)(int64_t)-1;
 	uint32_t BitfieldMask = 1;
+	bool Native = false;
 };
 
-PropertyDataOffset FindNativePropertyOffset(UStruct* cls, UProperty* prop);
+std::optional<PropertyDataOffset> FindNativePropertyOffset(UStruct* cls, UProperty* prop);
 
 struct PropertyOffsets_Object
 {

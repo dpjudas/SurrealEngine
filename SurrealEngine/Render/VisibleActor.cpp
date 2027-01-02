@@ -17,7 +17,7 @@ void VisibleActor::Process(VisibleFrame* frame, UActor* actor)
 		if (engine->LaunchInfo.IsDeusEx())
 		{
 			// There seems to be more to this check than simply the distance. But this will do for now.
-			vec3 v = actor->Location() - frame->ViewLocation.xyz();
+			vec3 v = actor->Location - frame->ViewLocation.xyz();
 			float d = 2000.0f;
 			if (dot(v, v) < d * d)
 				frame->Coronas.push_back(actor);
@@ -66,20 +66,20 @@ void VisibleActor::Process(VisibleFrame* frame, UActor* actor)
 	if (!frame->Clipper.IsAABBVisible(actor->BspInfo.BoundingBox))
 		return;
 
-	EDrawType dt = (EDrawType)actor->DrawType();
-	if (dt == DT_Mesh && actor->Mesh())
+	EDrawType dt = (EDrawType)actor->DrawType;
+	if (dt == DT_Mesh && actor->Mesh)
 	{
 		Type = dt;
 		Actor = actor;
 		frame->Actors.push_back(*this);
 	}
-	else if ((dt == DT_Sprite || dt == DT_SpriteAnimOnce) && actor->Texture())
+	else if ((dt == DT_Sprite || dt == DT_SpriteAnimOnce) && actor->Texture)
 	{
 		Type = dt;
 		Actor = actor;
 		frame->Actors.push_back(*this);
 	}
-	else if (dt == DT_Brush && actor->Brush() && UActor::TryCast<UMover>(actor))
+	else if (dt == DT_Brush && actor->Brush && UActor::TryCast<UMover>(actor))
 	{
 		Type = dt;
 		Actor = actor;
@@ -94,14 +94,14 @@ void VisibleActor::DrawOpaque(VisibleFrame* frame)
 		VisibleMesh vismesh;
 		if (vismesh.DrawMesh(frame, Actor, false, false))
 		{
-			vec3 v = Actor->Location() - frame->ViewLocation.xyz();
+			vec3 v = Actor->Location - frame->ViewLocation.xyz();
 			frame->Translucents.emplace_back(*this, dot(v, v));
 		}
 	}
 	else if (Type == DT_Sprite || Type == DT_SpriteAnimOnce)
 	{
 		// Assume all sprites are translucent for now
-		vec3 v = Actor->Location() - frame->ViewLocation.xyz();
+		vec3 v = Actor->Location - frame->ViewLocation.xyz();
 		frame->Translucents.emplace_back(*this, dot(v, v));
 	}
 	else if (Type == DT_Brush)
@@ -109,7 +109,7 @@ void VisibleActor::DrawOpaque(VisibleFrame* frame)
 		VisibleBrush visbrush;
 		if (visbrush.Draw(frame, Actor, false))
 		{
-			vec3 v = Actor->Location() - frame->ViewLocation.xyz();
+			vec3 v = Actor->Location - frame->ViewLocation.xyz();
 			frame->Translucents.emplace_back(*this, dot(v, v));
 		}
 	}

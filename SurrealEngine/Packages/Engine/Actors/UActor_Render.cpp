@@ -11,31 +11,31 @@ void UActor::UpdateBspInfo()
 {
 	// Figure out where the actor is visually located in the world
 	BBox bbox;
-	EDrawType dt = (EDrawType)DrawType();
-	if (dt == DT_Mesh && Mesh())
+	EDrawType dt = (EDrawType)DrawType;
+	if (dt == DT_Mesh && Mesh)
 	{
-		UMesh* mesh = Mesh();
-		Coords rotation = Coords::Rotation(Rotation());
-		mat4 objectToWorld = mat4::translate(Location() + PrePivot()) * Coords::Rotation(Rotation()).ToMatrix() * mat4::scale(DrawScale());
+		UMesh* mesh = Mesh;
+		Coords rotation = Coords::Rotation(Rotation);
+		mat4 objectToWorld = mat4::translate(Location + PrePivot) * Coords::Rotation(Rotation).ToMatrix() * mat4::scale(DrawScale);
 		mat4 meshToWorld = objectToWorld * mesh->meshToObject;
 		bbox = mesh->BoundingBox.transform(meshToWorld);
 	}
-	else if ((dt == DT_Sprite || dt == DT_SpriteAnimOnce) && (Texture()))
+	else if ((dt == DT_Sprite || dt == DT_SpriteAnimOnce) && (Texture))
 	{
-		vec3 location = Location();
-		auto texWidth = Texture()->UsedMipmaps[0].Width;
-		auto texHeight = Texture()->UsedMipmaps[0].Height;
+		vec3 location = Location;
+		auto texWidth = Texture->UsedMipmaps[0].Width;
+		auto texHeight = Texture->UsedMipmaps[0].Height;
 		// vec3 extents = vec3(100.0f); // To do: this is wrong. We need the size of a sprite
-		vec3 extents = vec3(std::max(texWidth, texHeight) * 0.5f * DrawScale());
+		vec3 extents = vec3(std::max(texWidth, texHeight) * 0.5f * DrawScale);
 		bbox.min = location - extents;
 		bbox.max = location + extents;
 	}
-	else if (dt == DT_Brush && Brush())
+	else if (dt == DT_Brush && Brush)
 	{
-		UModel* brush = Brush();
+		UModel* brush = Brush;
 		if (UMover* mover = UObject::TryCast<UMover>(this))
 		{
-			mat4 objectToWorld = mat4::translate(Location()) * Coords::Rotation(Rotation()).ToMatrix() * mat4::scale(mover->MainScale().Scale) * mat4::translate(-PrePivot());
+			mat4 objectToWorld = mat4::translate(Location) * Coords::Rotation(Rotation).ToMatrix() * mat4::scale(mover->MainScale().Scale) * mat4::translate(-PrePivot);
 			bbox = brush->BoundingBox.transform(objectToWorld);
 		}
 		else
@@ -60,7 +60,7 @@ void UActor::UpdateBspInfo()
 		vec3 location = bbox.center();
 		vec3 extents = bbox.extents();
 
-		ULevel* level = XLevel();
+		ULevel* level = XLevel;
 		BspNode* node = level ? &level->Model->Nodes[0] : nullptr;
 		while (node)
 		{

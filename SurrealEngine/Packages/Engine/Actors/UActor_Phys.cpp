@@ -14,7 +14,7 @@ void UActor::TickPhysics(float elapsed)
 	for (float timeLeft = elapsed; timeLeft > 0.0f && !bDeleteMe(); timeLeft -= 0.02f)
 	{
 		float physTimeElapsed = std::min(timeLeft, 0.02f);
-		int mode = Physics();
+		int mode = Physics;
 		if (mode != PHYS_None)
 		{
 			switch (mode)
@@ -40,33 +40,33 @@ void UActor::TickPhysics(float elapsed)
 
 void UActor::SetPhysics(uint8_t newPhysics)
 {
-	Physics() = newPhysics;
+	Physics = newPhysics;
 	LadderMode = false;
 }
 
 void UActor::SetCollision(bool newColActors, bool newBlockActors, bool newBlockPlayers)
 {
-	XLevel()->Collision.RemoveFromCollision(this);
+	XLevel->Collision.RemoveFromCollision(this);
 	bCollideActors() = newColActors;
 	bBlockActors() = newBlockActors;
 	bBlockPlayers() = newBlockPlayers;
-	XLevel()->Collision.AddToCollision(this);
+	XLevel->Collision.AddToCollision(this);
 }
 
 bool UActor::SetLocation(const vec3& newLocation)
 {
-	auto result = CheckLocation(newLocation, CollisionRadius(), CollisionHeight(), bCollideWorld() || bCollideWhenPlacing());
+	auto result = CheckLocation(newLocation, CollisionRadius, CollisionHeight, bCollideWorld() || bCollideWhenPlacing());
 	if (!result.first)
 		return false;
 
-	XLevel()->Collision.RemoveFromCollision(this);
-	Location() = result.second;
-	XLevel()->Collision.AddToCollision(this);
+	XLevel->Collision.RemoveFromCollision(this);
+	Location = result.second;
+	XLevel->Collision.AddToCollision(this);
 
 	if (Level->bBegunPlay())
 	{
 		// Send touch notifications for anything at the new location
-		for (UActor* actor : XLevel()->Collision.CollidingActors(Location(), CollisionHeight(), CollisionRadius()))
+		for (UActor* actor : XLevel->Collision.CollidingActors(Location, CollisionHeight, CollisionRadius))
 		{
 			if (actor != this && !actor->IsBasedOn(this) && !IsBasedOn(actor) && bCollideActors() && actor->bCollideActors())
 			{
@@ -100,8 +100,8 @@ bool UActor::SetRotation(const Rotator& newRotation)
 {
 	// To do: return false if there isn't room
 
-	Rotator delta = newRotation - Rotation();
-	Rotation() = newRotation;
+	Rotator delta = newRotation - Rotation;
+	Rotation = newRotation;
 	TurnBasedActors(delta);
 	return true;
 }
@@ -112,15 +112,15 @@ void UActor::TurnBasedActors(const Rotator& deltaRotation)
 	if ((deltaRotation.Yaw & 0xffff) == 0)
 		return;
 	Coords yawRot = Coords::YawRotation(deltaRotation.YawRadians());
-	vec3 baseLoc = Location();
+	vec3 baseLoc = Location;
 	for (size_t i = 0; i < BasedActors.size(); )
 	{
 		UActor* basedActor = BasedActors[i];
 		if (!basedActor) { i++; continue; }
-		vec3 basedLoc = basedActor->Location();
+		vec3 basedLoc = basedActor->Location;
 		vec3 rotatedOffset = yawRot * (basedLoc - baseLoc);
 		basedActor->TryMove((baseLoc + rotatedOffset) - basedLoc, false, false);
-		basedActor->SetRotation(basedActor->Rotation() + deltaRotation);
+		basedActor->SetRotation(basedActor->Rotation + deltaRotation);
 		if (UPawn* pawn = UObject::TryCast<UPawn>(basedActor))
 			pawn->ViewRotation().Yaw += deltaRotation.Yaw;
 		// UnrealScript events triggered in TryMove can call methods such as SetBase or Destroy, so need to guard while iterating.
@@ -133,10 +133,10 @@ bool UActor::SetCollisionSize(float newRadius, float newHeight)
 {
 	// To do: return false if there isn't room
 
-	XLevel()->Collision.RemoveFromCollision(this);
-	CollisionRadius() = newRadius;
-	CollisionHeight() = newHeight;
-	XLevel()->Collision.AddToCollision(this);
+	XLevel->Collision.RemoveFromCollision(this);
+	CollisionRadius = newRadius;
+	CollisionHeight = newHeight;
+	XLevel->Collision.AddToCollision(this);
 	return true;
 }
 
@@ -151,7 +151,7 @@ void UActor::PhysLanded(UActor* hitActor, const vec3& hitNormal)
 	// landed on the floor
 	CallEvent(this, EventName::Landed, { ExpressionValue::VectorValue(hitNormal) });
 
-	if (Physics() == PHYS_Falling) // Landed event might have changed the physics mode
+	if (Physics == PHYS_Falling) // Landed event might have changed the physics mode
 	{
 		if (UObject::TryCast<UPawn>(this))
 		{
@@ -160,14 +160,14 @@ void UActor::PhysLanded(UActor* hitActor, const vec3& hitNormal)
 		else
 		{
 			SetPhysics(PHYS_None);
-			Velocity() = vec3(0.0f);
+			Velocity = vec3(0.0f);
 		}
 	}
 }
 
 bool UActor::HasLeftWorld()
 {
-	if (Region().ZoneNumber != 0)
+	if (Region.ZoneNumber != 0)
 		return false;
 
 	CallEvent(this, EventName::FellOutOfWorld);
@@ -176,37 +176,37 @@ bool UActor::HasLeftWorld()
 
 void UActor::ApplyMovementAcceleration(float elapsed, float accelRate, float friction, float maxSpeed)
 {
-	if (dot(Acceleration(), Acceleration()) > 0.0001f)
+	if (dot(Acceleration, Acceleration) > 0.0001f)
 	{
 		// Acceleration must never exceed the acceleration rate
-		float accelSpeed = length(Acceleration());
-		vec3 accelDir = Acceleration() * (1.0f / accelSpeed);
+		float accelSpeed = length(Acceleration);
+		vec3 accelDir = Acceleration * (1.0f / accelSpeed);
 		if (accelSpeed > accelRate)
-			Acceleration() = accelDir * accelRate;
+			Acceleration = accelDir * accelRate;
 
-		float speed = length(Velocity());
-		Velocity() = Velocity() - (Velocity() - accelDir * speed) * (friction * elapsed);
+		float speed = length(Velocity);
+		Velocity = Velocity - (Velocity - accelDir * speed) * (friction * elapsed);
 	}
 	else
 	{
-		float speed = length(Velocity());
+		float speed = length(Velocity);
 		if (speed > 0.0f)
 		{
 			float newSpeed = std::max(speed - speed * friction * 2.0f * elapsed, 0.0f);
-			Velocity() = Velocity() * (newSpeed / speed);
+			Velocity = Velocity * (newSpeed / speed);
 		}
 	}
 
-	Velocity() = Velocity() + Acceleration() * elapsed;
+	Velocity = Velocity + Acceleration * elapsed;
 
-	float speed = length(Velocity());
+	float speed = length(Velocity);
 	if (speed > 0.0f && speed > maxSpeed)
-		Velocity() = Velocity() * (maxSpeed / speed);
+		Velocity = Velocity * (maxSpeed / speed);
 }
 
 bool UActor::ShouldAbortMovementTick(uint8_t expectedPhysics)
 {
-	return bDeleteMe() || Physics() != expectedPhysics;
+	return bDeleteMe() || Physics != expectedPhysics;
 }
 
 UPawn* UActor::PreparePawnMovementTick()
@@ -218,7 +218,7 @@ UPawn* UActor::PreparePawnMovementTick()
 	if (HasLeftWorld())
 		return nullptr;
 
-	OldLocation() = Location();
+	OldLocation = Location;
 	bJustTeleported() = false;
 
 	return pawn;
@@ -250,7 +250,7 @@ bool UActor::TryStepToGround(vec3 stepDownDelta)
 void UActor::RecomputeVelocityFromDisplacement(float elapsed)
 {
 	if (!bJustTeleported())
-		Velocity() = (Location() - OldLocation()) / elapsed;
+		Velocity = (Location - OldLocation) / elapsed;
 }
 
 std::pair<bool, vec3> UActor::CheckLocation(vec3 location, float radius, float height, bool check)
@@ -271,7 +271,7 @@ std::pair<bool, vec3> UActor::CheckLocation(vec3 location, float radius, float h
 			for (int x = 0; x < 3 && !found; x++)
 			{
 				vec3 testlocation = location + vec3(offset[x] * scale, offset[y] * scale, offset[z] * scale);
-				CollisionHitList hits = XLevel()->Collision.OverlapTest(testlocation, height, radius, false, true, false);
+				CollisionHitList hits = XLevel->Collision.OverlapTest(testlocation, height, radius, false, true, false);
 				if (hits.empty())
 				{
 					location = testlocation;
@@ -285,7 +285,7 @@ std::pair<bool, vec3> UActor::CheckLocation(vec3 location, float radius, float h
 
 bool UActor::IsOverlapping(UActor* other)
 {
-	return XLevel()->Collision.IsOverlapping(this, other);
+	return XLevel->Collision.IsOverlapping(this, other);
 }
 
 BoundingBox UActor::GetWorldCollisionBox(bool bVisual)
@@ -312,7 +312,7 @@ UObject* UActor::Trace(vec3& hitLocation, vec3& hitNormal, const vec3& traceEnd,
 		flags.zoneChanges = true;
 	}
 
-	CollisionHit hit = XLevel()->Collision.TraceFirstHit(traceStart, traceEnd, this, extent, flags);
+	CollisionHit hit = XLevel->Collision.TraceFirstHit(traceStart, traceEnd, this, extent, flags);
 	hitNormal = hit.Normal;
 	hitLocation = traceStart + (traceEnd - traceStart) * hit.Fraction;
 	return hit.Actor;
@@ -337,7 +337,7 @@ UObject* UActor::Trace(vec3& hitLocation, vec3& hitNormal, const vec3& traceEnd,
 		flags.zoneChanges = true;
 	}
 
-	CollisionHit hit = XLevel()->Collision.TraceFirstHit(traceStart, traceEnd, this, extent, flags);
+	CollisionHit hit = XLevel->Collision.TraceFirstHit(traceStart, traceEnd, this, extent, flags);
 	hitNormal = hit.Normal;
 	hitLocation = traceStart + (traceEnd - traceStart) * hit.Fraction;
 	return hit.Actor;
@@ -345,7 +345,7 @@ UObject* UActor::Trace(vec3& hitLocation, vec3& hitNormal, const vec3& traceEnd,
 
 bool UActor::FastTrace(const vec3& traceEnd, const vec3& traceStart)
 {
-	return !XLevel()->Collision.TraceAnyHit(traceStart, traceEnd, this, false, true, false);
+	return !XLevel->Collision.TraceAnyHit(traceStart, traceEnd, this, false, true, false);
 }
 
 bool UActor::TraceSurfHitInfo(vec3& Start, vec3& End, vec3* HitLocation, vec3* HitNormal, UTexture* HitTex, int* HitFlags)
@@ -355,7 +355,7 @@ bool UActor::TraceSurfHitInfo(vec3& Start, vec3& End, vec3* HitLocation, vec3* H
 		.world = true
 	};
 
-	const auto hit = XLevel()->Collision.TraceFirstHit(Start, End, this, vec3(), flags);
+	const auto hit = XLevel->Collision.TraceFirstHit(Start, End, this, vec3(), flags);
 
 	if (!hit.Node)
 		return false;
@@ -367,7 +367,7 @@ bool UActor::TraceSurfHitInfo(vec3& Start, vec3& End, vec3* HitLocation, vec3* H
 		*HitNormal = hit.Normal;
 
 	if (HitTex)
-		HitTex = XLevel()->Model->Surfaces[hit.Node->Surf].Material;
+		HitTex = XLevel->Model->Surfaces[hit.Node->Surf].Material;
 
 	if (HitFlags)
 		*HitFlags = hit.Node->NodeFlags;
@@ -384,7 +384,7 @@ bool UActor::TraceThisActor(vec3& TraceEnd, vec3 TraceStart, vec3* HitLocation, 
 		.world = true
 	};
 
-	const auto hit = XLevel()->Collision.TraceFirstHit(TraceStart, TraceEnd, this, Extent ? *Extent : vec3(0.0f), flags);
+	const auto hit = XLevel->Collision.TraceFirstHit(TraceStart, TraceEnd, this, Extent ? *Extent : vec3(0.0f), flags);
 
 	if (hit.Fraction == 1.0f)
 		return false;
@@ -418,9 +418,9 @@ CollisionHit UActor::TryMove(vec3 delta, bool dryRun, bool isOwnBaseBlocking)
 	bool useBlockPlayers = UObject::TryCast<UPlayerPawn>(this) || UObject::TryCast<UProjectile>(this);
 	CollisionHit blockingHit;
 	CollisionHitList hits;
-	if (!Brush())
+	if (!Brush)
 	{
-		hits = XLevel()->Collision.Trace(Location(), Location() + delta, CollisionHeight(), CollisionRadius(), bCollideActors(), bCollideWorld(), false);
+		hits = XLevel->Collision.Trace(Location, Location + delta, CollisionHeight, CollisionRadius, bCollideActors(), bCollideWorld(), false);
 		if (bCollideWorld() || bBlockActors() || bBlockPlayers())
 		{
 			for (auto& hit : hits)
@@ -453,11 +453,11 @@ CollisionHit UActor::TryMove(vec3 delta, bool dryRun, bool isOwnBaseBlocking)
 		return blockingHit;
 
 	vec3 actuallyMoved = delta * blockingHit.Fraction;
-	vec3 OldLocation = Location();
+	vec3 OldLocation = Location;
 
-	XLevel()->Collision.RemoveFromCollision(this);
-	Location() += actuallyMoved;
-	XLevel()->Collision.AddToCollision(this);
+	XLevel->Collision.RemoveFromCollision(this);
+	Location += actuallyMoved;
+	XLevel->Collision.AddToCollision(this);
 
 	for (size_t i = 0; i < BasedActors.size(); )
 	{
@@ -469,12 +469,12 @@ CollisionHit UActor::TryMove(vec3 delta, bool dryRun, bool isOwnBaseBlocking)
 	}
 
 	// Notify actor of encroachment
-	if (Brush() && (bBlockPlayers() || bBlockActors() || bCollideActors()))
+	if (Brush && (bBlockPlayers() || bBlockActors() || bCollideActors()))
 	{
-		Array<UActor*> encroachingActors = XLevel()->Collision.EncroachingActors(this);
+		Array<UActor*> encroachingActors = XLevel->Collision.EncroachingActors(this);
 		for (UActor* actor : encroachingActors)
 		{
-			if (actor == this || actor->Brush())
+			if (actor == this || actor->Brush)
 				continue;
 
 			bool isBlocking;
@@ -488,9 +488,9 @@ CollisionHit UActor::TryMove(vec3 delta, bool dryRun, bool isOwnBaseBlocking)
 				bool stopMovement = CallEvent(this, EventName::EncroachingOn, { ExpressionValue::ObjectValue(actor) }).ToBool();
 				if (stopMovement)
 				{
-					XLevel()->Collision.RemoveFromCollision(this);
-					Location() = OldLocation;
-					XLevel()->Collision.AddToCollision(this);
+					XLevel->Collision.RemoveFromCollision(this);
+					Location = OldLocation;
+					XLevel->Collision.AddToCollision(this);
 
 					CollisionHit hit;
 					hit.Fraction = 0.0f;

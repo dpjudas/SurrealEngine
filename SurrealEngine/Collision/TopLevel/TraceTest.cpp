@@ -174,9 +174,9 @@ bool TraceTester::TraceAnyHit(vec3 from, vec3 to, UActor* tracingActor, bool tra
 // on a true cap contact the vertical depth is.
 static vec3 CylinderHitNormal(const dvec3& hitpos, UActor* actor, double boxHeight, double boxRadius)
 {
-	dvec3 center = to_dvec3(actor->Location());
-	double halfHeight = actor->CollisionHeight() + boxHeight;
-	double radius = actor->CollisionRadius() + boxRadius;
+	dvec3 center = to_dvec3(actor->Location);
+	double halfHeight = actor->CollisionHeight + boxHeight;
+	double radius = actor->CollisionRadius + boxRadius;
 
 	double dz = hitpos.z - center.z;
 	dvec3 radial(hitpos.x - center.x, hitpos.y - center.y, 0.0);
@@ -201,14 +201,14 @@ void TraceTester::TraceActor(UActor* actor, const dvec3& origin, double tmin, co
 
 		CollisionHitList brushHits;
 
-		mat4 rotateObjToWorld = Coords::Rotation(mover->Rotation()).ToMatrix();
+		mat4 rotateObjToWorld = Coords::Rotation(mover->Rotation).ToMatrix();
 		mat4 rotateWorldToObj = mat4::transpose(rotateObjToWorld);
 
 		vec3 scale = mover->MainScale().Scale;
 
 		dvec3 localOrigin = dvec3((
-			(rotateWorldToObj * vec4(vec3(origin) - mover->Location(), 1.0f)).xyz()
-			/ scale + mover->PrePivot())
+			(rotateWorldToObj * vec4(vec3(origin) - mover->Location, 1.0f)).xyz()
+			/ scale + mover->PrePivot)
 		);
 		/* tmin/tmax are used without scaling (see hit.Fraction math in outer Trace()), so localDirection must be scaled
 		 * to keep local-space t consistent with world-space t.
@@ -222,7 +222,7 @@ void TraceTester::TraceActor(UActor* actor, const dvec3& origin, double tmin, co
 		{
 			// Line/triangle intersect
 			TraceRayModel tracemodel;
-			brushHits = tracemodel.Trace(mover, mover->Brush(), localOrigin, localTMin, localDirection, localTMax, visibilityOnly);
+			brushHits = tracemodel.Trace(mover, mover->Brush, localOrigin, localTMin, localDirection, localTMax, visibilityOnly);
 		}
 		else
 		{
@@ -230,7 +230,7 @@ void TraceTester::TraceActor(UActor* actor, const dvec3& origin, double tmin, co
 			TraceAABBModel tracemodel;
 			dvec3 extents = { (double)radius, (double)radius, (double)height };
 			extents /= dvec3(std::abs(scale.x), std::abs(scale.y), std::abs(scale.z));
-			brushHits = tracemodel.Trace(mover, mover->Brush(), localOrigin, localTMin, localDirection, localTMax, extents, visibilityOnly);
+			brushHits = tracemodel.Trace(mover, mover->Brush, localOrigin, localTMin, localDirection, localTMax, extents, visibilityOnly);
 		}
 
 		for (auto& hit : brushHits)
@@ -262,12 +262,12 @@ void TraceTester::TraceActor(UActor* actor, const dvec3& origin, double tmin, co
 
 double TraceTester::CylinderActorTrace(const dvec3& origin, double tmin, const dvec3& dirNormalized, double tmax, double cylinderHeight, double cylinderRadius, UActor* actor)
 {
-	if (actor->Brush()) // Ignore brushes for now
+	if (actor->Brush) // Ignore brushes for now
 		return tmax;
 
-	dvec3 center = to_dvec3(actor->Location());
-	double height = actor->CollisionHeight();
-	double radius = actor->CollisionRadius();
+	dvec3 center = to_dvec3(actor->Location);
+	double height = actor->CollisionHeight;
+	double radius = actor->CollisionRadius;
 
 	if (cylinderHeight > 0.0f && cylinderRadius > 0.0f)
 	{
@@ -535,12 +535,12 @@ double TraceTester::RayCylinderTrace(const dvec3& rayOrigin, const dvec3& rayDir
 
 double TraceTester::RayActorTrace(const dvec3& origin, double tmin, const dvec3& dirNormalized, double tmax, UActor* actor)
 {
-	if (actor->Brush()) // Ignore brushes for now
+	if (actor->Brush) // Ignore brushes for now
 		return tmax;
 
-	dvec3 center = to_dvec3(actor->Location());
-	double height = actor->CollisionHeight();
-	double radius = actor->CollisionRadius();
+	dvec3 center = to_dvec3(actor->Location);
+	double height = actor->CollisionHeight;
+	double radius = actor->CollisionRadius;
 	return RayCylinderTrace(origin, dirNormalized, tmin, tmax, center, height, radius);
 }
 

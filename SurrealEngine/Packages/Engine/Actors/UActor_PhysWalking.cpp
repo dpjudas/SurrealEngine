@@ -26,9 +26,9 @@ bool UActor::ShouldAbortJumping(UPawn* pawn, vec3 oldPosition, vec3 stepDownDelt
 		//stop imediately and backtrack
 		if (!pawn->bCanJump())
 		{
-			Velocity() = vec3(0.0f);
-			Acceleration() = vec3(0.0f);
-			TryMove(oldPosition - Location());
+			Velocity = vec3(0.0f);
+			Acceleration = vec3(0.0f);
+			TryMove(oldPosition - Location);
 			return true;
 		}
 	}
@@ -46,7 +46,7 @@ void UActor::TickLadder(float elapsed)
 
 	// Update the actor velocity based on the acceleration and zone
 
-	UZoneInfo* zone = Region().Zone;
+	UZoneInfo* zone = Region.Zone;
 	UPlayerPawn* player = UObject::TryCast<UPlayerPawn>(this);
 
 	bool isCrouching = player && player->bIsWalking();
@@ -55,7 +55,7 @@ void UActor::TickLadder(float elapsed)
 	ApplyMovementAcceleration(elapsed, accelRate, zone->ZoneGroundFriction(), maxSpeed);
 
 	float timeLeft = elapsed;
-	vec3 vel = Velocity() + zone->ZoneVelocity() * elapsed * 25.0f;
+	vec3 vel = Velocity + zone->ZoneVelocity() * elapsed * 25.0f;
 
 	vel.z += dot(vel, LadderDirection);
 
@@ -101,12 +101,12 @@ void UActor::TickLadder(float elapsed)
 	bool foundLadder = false;
 	TraceFlags flags;
 	flags.world = true;
-	CollisionHitList hits = XLevel()->Collision.Trace(Location(), Location() + LadderDirection * (CollisionRadius() * 2.0f), CollisionHeight(), CollisionRadius(), bCollideActors(), bCollideWorld(), false);
+	CollisionHitList hits = XLevel->Collision.Trace(Location, Location + LadderDirection * (CollisionRadius * 2.0f), CollisionHeight, CollisionRadius, bCollideActors(), bCollideWorld(), false);
 	for (auto& hit : hits)
 	{
 		if (hit.Actor == Level && hit.Node && hit.Node->Surf >= 0)
 		{
-			const BspSurface& surface = XLevel()->Model->Surfaces[hit.Node->Surf];
+			const BspSurface& surface = XLevel->Model->Surfaces[hit.Node->Surf];
 			if (surface.Material && surface.Material->Outer && surface.Material->Outer->Name == "Ladder")
 			{
 				foundLadder = true;
@@ -133,17 +133,17 @@ void UActor::TickWalking(float elapsed)
 
 	// Update the actor velocity based on the acceleration and zone
 
-	UZoneInfo* zone = Region().Zone;
+	UZoneInfo* zone = Region.Zone;
 	UPlayerPawn* player = UObject::TryCast<UPlayerPawn>(this);
 	bool isCrouching = player && player->bIsWalking();
 
-	Velocity().z = 0.0f;
+	Velocity.z = 0.0f;
 
 	float accelRate = pawn->AccelRate() * (isCrouching ? 0.3f : 1.0f);
 	float maxSpeed = (player ? player->GroundSpeed() : pawn->GroundSpeed() * pawn->DesiredSpeed()) * (isCrouching ? 0.3f : 1.0f);
 	ApplyMovementAcceleration(elapsed, accelRate, zone->ZoneGroundFriction(), maxSpeed);
 
-	Velocity().z = 0.0f;
+	Velocity.z = 0.0f;
 
 	// The classic step up, move and step down algorithm:
 
@@ -153,10 +153,10 @@ void UActor::TickWalking(float elapsed)
 
 	// "Step up and move" as long as we have time left and only hitting surfaces with low enough slope that it could be walked
 	float timeLeft = elapsed;
-	vec3 vel = Velocity() + zone->ZoneVelocity() * elapsed * 25.0f;
+	vec3 vel = Velocity + zone->ZoneVelocity() * elapsed * 25.0f;
 
 	//old position for tracking
-	vec3 oldPosition = Location();
+	vec3 oldPosition = Location;
 
 	//included Z in check - if its not 0 due to Zone properties, no action would have been taken previously
 	//could lead to latend bugs
@@ -198,7 +198,7 @@ void UActor::TickWalking(float elapsed)
 			if (hit.Fraction < 1.0f)
 			{
 				TryMove(stepUpDelta);
-				oldPosition = Location();
+				oldPosition = Location;
 				hit = TryMove(moveDelta);
 				timeLeft -= timeLeft * hit.Fraction;
 
@@ -213,7 +213,7 @@ void UActor::TickWalking(float elapsed)
 				TryMove(-stepUpDelta);
 			}
 
-			oldPosition = Location();
+			oldPosition = Location;
 
 			if (hit.Fraction < 1.0f)
 			{
@@ -225,14 +225,14 @@ void UActor::TickWalking(float elapsed)
 
 						//why does hitting a pushable decoration set the teleport flag?
 						bJustTeleported() = true;
-						if (Mass() > 0.0f)
-							vel = Velocity() = Velocity() * Mass() / (Mass() + hit.Actor->Mass());
+						if (Mass > 0.0f)
+							vel = Velocity * Mass / (Mass + hit.Actor->Mass);
 						else
 							vel = vec3(0.0f);
 						FireHitWall(hit);
 						timeLeft = 0.0f;
 					}
-					else if (hit.Actor->bCollideActors() && hit.Actor->CollisionHeight() > 0.0f && hit.Actor->CollisionRadius() > 0.0f)
+					else if (hit.Actor->bCollideActors() && hit.Actor->CollisionHeight > 0.0f && hit.Actor->CollisionRadius > 0.0f)
 					{
 						// TODO: We hit a non-movable actor
 
@@ -276,5 +276,5 @@ void UActor::TickWalking(float elapsed)
 	}
 
 	RecomputeVelocityFromDisplacement(elapsed);
-	Velocity().z = 0.0f;
+	Velocity.z = 0.0f;
 }

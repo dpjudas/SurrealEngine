@@ -10,11 +10,11 @@ bool UPawn::ReachableFlying(UActor* anActor)
 {
 	// To do: take zone changes into account?
 
-	vec3 oldLocation = Location();
+	vec3 oldLocation = Location;
 	bool reached = false;
 	for (int iteration = 0; iteration < 5; iteration++)
 	{
-		vec3 moveDelta = anActor->Location() - Location();
+		vec3 moveDelta = anActor->Location - Location;
 		float goalDist2 = dot(moveDelta, moveDelta);
 		if (goalDist2 <= 1.0f)
 		{
@@ -24,17 +24,17 @@ bool UPawn::ReachableFlying(UActor* anActor)
 
 		CollisionHit hit = TryMove(moveDelta, true);
 		vec3 actuallyMoved = moveDelta * hit.Fraction;
-		Location() += actuallyMoved;
+		Location += actuallyMoved;
 
 		if (hit.Fraction < 1.0f)
 		{
-			moveDelta = anActor->Location() - Location();
+			moveDelta = anActor->Location - Location;
 			vec3 alignedDelta = (moveDelta - hit.Normal * dot(moveDelta, hit.Normal)) * (1.0f - hit.Fraction);
 			if (dot(moveDelta, alignedDelta) >= 0.0f) // Don't end up going backwards
 			{
 				hit = TryMove(alignedDelta, true);
 				actuallyMoved = moveDelta * hit.Fraction;
-				Location() += actuallyMoved;
+				Location += actuallyMoved;
 			}
 			else
 			{
@@ -47,7 +47,7 @@ bool UPawn::ReachableFlying(UActor* anActor)
 			break;
 	}
 
-	Location() = oldLocation;
+	Location = oldLocation;
 	return reached;
 }
 

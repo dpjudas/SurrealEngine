@@ -14,20 +14,20 @@
 
 void UActor::TickInterpolating(float elapsed)
 {
-	OldLocation() = Location();
+	OldLocation = Location;
 
 	float timeLeft = elapsed;
 	while (timeLeft > 0.0f)
 	{
-		if (PhysRate() == 0.0f || !bInterpolating())
+		if (PhysRate == 0.0f || !bInterpolating())
 			break;
 
-		UInterpolationPoint* target = UObject::Cast<UInterpolationPoint>(Target());
+		UInterpolationPoint* target = UObject::Cast<UInterpolationPoint>(Target);
 		UInterpolationPoint* next = target ? target->Next() : nullptr;
 		if (!target || !next)
 			break;
 
-		float physAlpha = PhysAlpha();
+		float physAlpha = PhysAlpha;
 
 		if (auto pawn = UObject::TryCast<UPlayerPawn>(this))
 		{
@@ -45,7 +45,7 @@ void UActor::TickInterpolating(float elapsed)
 			Level->TimeDilation() = mix(target->GameSpeedModifier(), next->GameSpeedModifier(), physAlpha);
 
 		float rateModifier = mix(target->RateModifier(), next->RateModifier(), physAlpha);
-		float physRate = PhysRate() * rateModifier;
+		float physRate = PhysRate * rateModifier;
 		if (physRate == 0.0f)
 			break;
 
@@ -74,22 +74,22 @@ void UActor::TickInterpolating(float elapsed)
 		Rotator rotation;
 		if (prev && nextnext)
 		{
-			location = spline(prev->Location(), target->Location(), next->Location(), nextnext->Location(), physAlpha);
-			rotation = spline(prev->Rotation(), target->Rotation(), next->Rotation(), nextnext->Rotation(), physAlpha);
+			location = spline(prev->Location, target->Location, next->Location, nextnext->Location, physAlpha);
+			rotation = spline(prev->Rotation, target->Rotation, next->Rotation, nextnext->Rotation, physAlpha);
 		}
 		else
 		{
-			location = mix(target->Location(), next->Location(), physAlpha);
-			rotation = mix(target->Rotation(), next->Rotation(), physAlpha);
+			location = mix(target->Location, next->Location, physAlpha);
+			rotation = mix(target->Rotation, next->Rotation, physAlpha);
 		}
 
-		PhysAlpha() = physAlpha;
-		TryMove(location - Location());
+		PhysAlpha = physAlpha;
+		TryMove(location - Location);
 		SetRotation(rotation);
 
 		if (auto pawn = UObject::TryCast<UPawn>(this))
 		{
-			pawn->ViewRotation() = Rotation();
+			pawn->ViewRotation() = Rotation;
 		}
 
 		if (interpolateStart)
@@ -104,8 +104,8 @@ void UActor::TickInterpolating(float elapsed)
 					target = target->Prev();
 			}
 
-			Target() = target;
-			PhysAlpha() = 1.0f;
+			Target = target;
+			PhysAlpha = 1.0f;
 		}
 		else if (interpolateEnd)
 		{
@@ -119,11 +119,11 @@ void UActor::TickInterpolating(float elapsed)
 					target = target->Next();
 			}
 
-			Target() = target;
-			PhysAlpha() = 0.0f;
+			Target = target;
+			PhysAlpha = 0.0f;
 		}
 	}
 
 	if (elapsed > 0.0f)
-		Velocity() = (Location() - OldLocation()) / elapsed;
+		Velocity = (Location - OldLocation) / elapsed;
 }

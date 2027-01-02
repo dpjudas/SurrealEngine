@@ -19,13 +19,13 @@ bool VisibleBrush::Draw(VisibleFrame* frame, UActor* actor, bool translucentPass
 
 	engine->render->Stats.Actors++;
 
-	UModel* brush = mover->Brush();
-	const vec3& location = mover->Location();
+	UModel* brush = mover->Brush;
+	const vec3& location = mover->Location;
 	SceneNode brushframe = frame->Frame;
 
 	engine->Level->Light.UpdateLightList(mover);
 
-	brushframe.ObjectToWorld = mat4::translate(location) * Coords::Rotation(mover->Rotation()).ToMatrix() * mat4::scale(mover->MainScale().Scale) * mat4::translate(-mover->PrePivot());
+	brushframe.ObjectToWorld = mat4::translate(location) * Coords::Rotation(mover->Rotation).ToMatrix() * mat4::scale(mover->MainScale().Scale) * mat4::translate(-mover->PrePivot);
 
 	frame->Device->SetSceneNode(&brushframe);
 	bool needTranslucentPass = false;
@@ -61,7 +61,7 @@ bool VisibleBrush::DrawBrushPoly(VisibleFrame* frame, UModel* model, const Poly&
 
 	//UpdateTexture(poly.Texture);
 
-	auto zoneActor = mover->Region().Zone;
+	auto zoneActor = mover->Region.Zone;
 	if (!zoneActor)
 		zoneActor = engine->LevelInfo;
 	float ZoneUPanSpeed = zoneActor->TexUPanSpeed();
@@ -113,7 +113,7 @@ bool VisibleBrush::DrawBrushPoly(VisibleFrame* frame, UModel* model, const Poly&
 	TextureInfo lightmap;
 	if ((PolyFlags & PF_Unlit) == 0)
 		lightmap = engine->Level->Light.GetMoverLightmap(mover, poly, zoneActor, model);
-	TextureInfo fogmap = engine->Level->Light.GetMoverFogmap(mover, poly, engine->CameraActor->Region().Zone, model);
+	TextureInfo fogmap = engine->Level->Light.GetMoverFogmap(mover, poly, engine->CameraActor->Region.Zone, model);
 
 	surfaceinfo.PolyFlags = PolyFlags;
 	surfaceinfo.LightMap = lightmap.NumMips != 0 ? &lightmap : nullptr;

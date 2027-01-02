@@ -773,8 +773,8 @@ ExpressionEvalResult Frame::RunExpr(Expression* statementExpr, UObject* self, UO
 				break;
 
 			case ExpressionType::DefaultVariable:
-				if (UObject::TryCast<UClass>(context))
-					PushValue(ExpressionValue::Variable(context->PropertyData.Data, static_cast<DefaultVariableExpression*>(expr)->Variable));
+				if (auto cls = UObject::TryCast<UClass>(context))
+					PushValue(ExpressionValue::Variable(cls->GetDefaultObject<UObject>()->PropertyData.Data, static_cast<DefaultVariableExpression*>(expr)->Variable));
 				else
 					PushValue(ExpressionValue::Variable(context->Class->GetDefaultObject<UObject>()->PropertyData.Data, static_cast<DefaultVariableExpression*>(expr)->Variable));
 				PopExpr();

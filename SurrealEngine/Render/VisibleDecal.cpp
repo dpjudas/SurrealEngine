@@ -13,11 +13,11 @@ void VisibleDecal::DrawDecals(VisibleFrame* frame, BspNode* node)
 {
 	for (auto& leveldecal : node->Decals)
 	{
-		if (leveldecal.Decal->Texture())
+		if (leveldecal.Decal->Texture)
 		{
-			engine->render->UpdateTexture(leveldecal.Decal->Texture());
+			engine->render->UpdateTexture(leveldecal.Decal->Texture);
 
-			UTexture* texture = leveldecal.Decal->Texture()->GetAnimTexture();
+			UTexture* texture = leveldecal.Decal->Texture->GetAnimTexture();
 			engine->render->UpdateTexture(texture);
 
 			TextureInfo texinfo;
