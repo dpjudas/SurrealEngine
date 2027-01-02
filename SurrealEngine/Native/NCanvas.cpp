@@ -82,19 +82,19 @@ void NCanvas::DrawPortal(UObject* Self, int X, int Y, int Width, int Height, UOb
 void NCanvas::DrawText(UObject* Self, const std::string& Text, std::optional<bool> CR)
 {
 	UCanvas* SelfCanvas = UObject::Cast<UCanvas>(Self);
-	float& orgX = SelfCanvas->OrgX();
-	float& orgY = SelfCanvas->OrgY();
-	float& curX = SelfCanvas->CurX();
-	float& curY = SelfCanvas->CurY();
-	float& clipX = SelfCanvas->ClipX();
-	float& clipY = SelfCanvas->ClipY();
-	UFont*& font = SelfCanvas->Font();
-	Color& color = SelfCanvas->DrawColor();
-	float& curYL = SelfCanvas->CurYL();
-	uint8_t& style = SelfCanvas->Style();
+	float& orgX = SelfCanvas->OrgX;
+	float& orgY = SelfCanvas->OrgY;
+	float& curX = SelfCanvas->CurX;
+	float& curY = SelfCanvas->CurY;
+	float& clipX = SelfCanvas->ClipX;
+	float& clipY = SelfCanvas->ClipY;
+	UFont*& font = SelfCanvas->Font;
+	Color& color = SelfCanvas->DrawColor;
+	float& curYL = SelfCanvas->CurYL;
+	uint8_t& style = SelfCanvas->Style;
 	bool center = SelfCanvas->bCenter();
-	float& spaceX = SelfCanvas->SpaceX();
-	float& spaceY = SelfCanvas->SpaceY();
+	float& spaceX = SelfCanvas->SpaceX;
+	float& spaceY = SelfCanvas->SpaceY;
 
 	bool newline = CR ? *CR : true;
 
@@ -123,15 +123,15 @@ void NCanvas::DrawText(UObject* Self, const std::string& Text, std::optional<boo
 void NCanvas::DrawTextClipped(UObject* Self, const std::string& Text, std::optional<bool> bCheckHotKey)
 {
 	UCanvas* SelfCanvas = UObject::Cast<UCanvas>(Self);
-	float& orgX = SelfCanvas->OrgX();
-	float& orgY = SelfCanvas->OrgY();
-	float& curX = SelfCanvas->CurX();
-	float& curY = SelfCanvas->CurY();
-	float& clipX = SelfCanvas->ClipX();
-	float& clipY = SelfCanvas->ClipY();
-	UFont*& font = SelfCanvas->Font();
-	Color& color = SelfCanvas->DrawColor();
-	uint8_t& style = SelfCanvas->Style();
+	float& orgX = SelfCanvas->OrgX;
+	float& orgY = SelfCanvas->OrgY;
+	float& curX = SelfCanvas->CurX;
+	float& curY = SelfCanvas->CurY;
+	float& clipX = SelfCanvas->ClipX;
+	float& clipY = SelfCanvas->ClipY;
+	UFont*& font = SelfCanvas->Font;
+	Color& color = SelfCanvas->DrawColor;
+	uint8_t& style = SelfCanvas->Style;
 	bool center = SelfCanvas->bCenter();
 
 	bool checkHotKey = bCheckHotKey && *bCheckHotKey;
@@ -151,16 +151,16 @@ void NCanvas::DrawTextClipped(UObject* Self, const std::string& Text, std::optio
 void NCanvas::DrawTile(UObject* Self, UObject* Tex, float XL, float YL, float U, float V, float UL, float VL)
 {
 	UCanvas* SelfCanvas = UObject::Cast<UCanvas>(Self);
-	float& orgX = SelfCanvas->OrgX();
-	float& orgY = SelfCanvas->OrgY();
-	float& curX = SelfCanvas->CurX();
-	float& curY = SelfCanvas->CurY();
-	float& z = SelfCanvas->Z();
-	uint8_t& style = SelfCanvas->Style();
-	Color& color = SelfCanvas->DrawColor();
-	float& spaceX = SelfCanvas->SpaceX();
-	float& spaceY = SelfCanvas->SpaceY();
-	float& curYL = SelfCanvas->CurYL();
+	float& orgX = SelfCanvas->OrgX;
+	float& orgY = SelfCanvas->OrgY;
+	float& curX = SelfCanvas->CurX;
+	float& curY = SelfCanvas->CurY;
+	float& z = SelfCanvas->Z;
+	uint8_t& style = SelfCanvas->Style;
+	Color& color = SelfCanvas->DrawColor;
+	float& spaceX = SelfCanvas->SpaceX;
+	float& spaceY = SelfCanvas->SpaceY;
+	float& curYL = SelfCanvas->CurYL;
 	bool noSmooth = SelfCanvas->bNoSmooth();
 
 	if (XL <= 0.0f || YL <= 0.0f)
@@ -188,19 +188,19 @@ void NCanvas::DrawTile(UObject* Self, UObject* Tex, float XL, float YL, float U,
 void NCanvas::DrawTileClipped(UObject* Self, UObject* Tex, float XL, float YL, float U, float V, float UL, float VL)
 {
 	UCanvas* SelfCanvas = UObject::Cast<UCanvas>(Self);
-	float& orgX = SelfCanvas->OrgX();
-	float& orgY = SelfCanvas->OrgY();
-	float& curX = SelfCanvas->CurX();
-	float& curY = SelfCanvas->CurY();
-	float& z = SelfCanvas->Z();
-	uint8_t& style = SelfCanvas->Style();
-	Color& color = SelfCanvas->DrawColor();
-	float& spaceX = SelfCanvas->SpaceX();
-	float& spaceY = SelfCanvas->SpaceY();
-	float& curYL = SelfCanvas->CurYL();
+	float& orgX = SelfCanvas->OrgX;
+	float& orgY = SelfCanvas->OrgY;
+	float& curX = SelfCanvas->CurX;
+	float& curY = SelfCanvas->CurY;
+	float& z = SelfCanvas->Z;
+	uint8_t& style = SelfCanvas->Style;
+	Color& color = SelfCanvas->DrawColor;
+	float& spaceX = SelfCanvas->SpaceX;
+	float& spaceY = SelfCanvas->SpaceY;
+	float& curYL = SelfCanvas->CurYL;
 	bool noSmooth = SelfCanvas->bNoSmooth();
-	float& clipX = SelfCanvas->ClipX();
-	float& clipY = SelfCanvas->ClipY();
+	float& clipX = SelfCanvas->ClipX;
+	float& clipY = SelfCanvas->ClipY;
 
 	if (XL <= 0.0f || YL <= 0.0f)
 		return;
@@ -233,15 +233,15 @@ void NCanvas::DrawTileClipped(UObject* Self, UObject* Tex, float XL, float YL, f
 void NCanvas::StrLen(UObject* Self, const std::string& String, float& XL, float& YL)
 {
 	UCanvas* SelfCanvas = UObject::Cast<UCanvas>(Self);
-	float& orgX = SelfCanvas->OrgX();
-	float& orgY = SelfCanvas->OrgY();
-	float& clipX = SelfCanvas->ClipX();
-	float& clipY = SelfCanvas->ClipY();
-	UFont*& font = SelfCanvas->Font();
+	float& orgX = SelfCanvas->OrgX;
+	float& orgY = SelfCanvas->OrgY;
+	float& clipX = SelfCanvas->ClipX;
+	float& clipY = SelfCanvas->ClipY;
+	UFont*& font = SelfCanvas->Font;
 	bool center = SelfCanvas->bCenter();
-	float& spaceX = SelfCanvas->SpaceX();
-	float& spaceY = SelfCanvas->SpaceY();
-	uint8_t& style = SelfCanvas->Style();
+	float& spaceX = SelfCanvas->SpaceX;
+	float& spaceY = SelfCanvas->SpaceY;
+	uint8_t& style = SelfCanvas->Style;
 
 	if (style != 0)
 	{
@@ -272,7 +272,7 @@ void NCanvas::StrLen_219(UObject* Self, const std::string& Text, int NumChars, i
 void NCanvas::TextSize(UObject* Self, const std::string& String, float& XL, float& YL)
 {
 	UCanvas* SelfCanvas = UObject::Cast<UCanvas>(Self);
-	UFont*& font = SelfCanvas->Font();
+	UFont*& font = SelfCanvas->Font;
 
 	vec2 size = engine->render->GetTextSize(font, String);
 	XL = size.x;

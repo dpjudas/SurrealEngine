@@ -93,29 +93,29 @@ void UTexture::Update(float elapsed)
 	if (!Primed)
 	{
 		// Fire textures needs to run for a bit before showing them for the first time
-		for (int i = 0, count = PrimeCount(); i < count; i++)
+		for (int i = 0, count = PrimeCount; i < count; i++)
 		{
 			TextureModified = false;
 			UpdateFrame();
 		}
-		PrimeCurrent() = PrimeCount();
+		PrimeCurrent = PrimeCount;
 		Primed = true;
 	}
 
-	float maxFrameRate = MaxFrameRate();
+	float maxFrameRate = MaxFrameRate;
 	if (maxFrameRate <= 0.0f)
 		maxFrameRate = 25.0f; // Original game wasn't designed for 240 hz monitors!
 
-	Accumulator() += elapsed;
+	Accumulator += elapsed;
 
 	float animationSpeed = 1.0f / maxFrameRate;
-	for (int iteration = 0; Accumulator() > animationSpeed; iteration++)
+	for (int iteration = 0; Accumulator > animationSpeed; iteration++)
 	{
 		UpdateFrame();
-		Accumulator() -= animationSpeed;
+		Accumulator -= animationSpeed;
 		if (iteration == 10)
 		{
-			Accumulator() = 0.0f;
+			Accumulator = 0.0f;
 			break;
 		}
 	}
@@ -124,9 +124,9 @@ void UTexture::Update(float elapsed)
 void UTexture::UpdateFrame()
 {
 	// Loop textures
-	UTexture* cur = AnimCurrent();
+	UTexture* cur = AnimCurrent;
 	if (!cur) cur = this;
-	cur = cur->AnimNext();
+	cur = cur->AnimNext;
 	if (!cur) cur = this;
-	AnimCurrent() = cur;
+	AnimCurrent = cur;
 }

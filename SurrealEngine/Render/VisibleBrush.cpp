@@ -83,17 +83,17 @@ bool VisibleBrush::DrawBrushPoly(VisibleFrame* frame, UModel* model, const Poly&
 		engine->render->UpdateTextureInfo(texture, poly, tex, ZoneUPanSpeed, ZoneVPanSpeed);
 		surfaceinfo.Texture = &texture;
 
-		if (polyTex->DetailTexture())
+		if (polyTex->DetailTexture)
 		{
-			UTexture* tex = polyTex->DetailTexture()->GetAnimTexture();
+			UTexture* tex = polyTex->DetailTexture->GetAnimTexture();
 			engine->render->UpdateTexture(tex);
 			engine->render->UpdateTextureInfo(detailtex, poly, tex, ZoneUPanSpeed, ZoneVPanSpeed);
 			surfaceinfo.DetailTexture = &detailtex;
 		}
 
-		if (polyTex->MacroTexture())
+		if (polyTex->MacroTexture)
 		{
-			UTexture* tex = poly.Texture->MacroTexture()->GetAnimTexture();
+			UTexture* tex = poly.Texture->MacroTexture->GetAnimTexture();
 			engine->render->UpdateTexture(tex);
 			engine->render->UpdateTextureInfo(macrotex, poly, tex, ZoneUPanSpeed, ZoneVPanSpeed);
 			surfaceinfo.MacroTexture = &macrotex;

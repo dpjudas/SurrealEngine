@@ -10,15 +10,15 @@ public:
 	void Load(ObjectStream* stream) override;
 	void Save(PackageStreamWriter* stream) override;
 
-	UTexture* GetAnimTexture() { return AnimCurrent() ? AnimCurrent() : this; }
+	UTexture* GetAnimTexture() { return AnimCurrent ? AnimCurrent : this; }
 
 	int GetAnimTextureCount()
 	{
 		int count = 1;
-		UTexture* cur = AnimNext();
+		UTexture* cur = AnimNext;
 		while (cur && cur != this)
 		{
-			cur = cur->AnimNext();
+			cur = cur->AnimNext;
 			count++;
 		}
 		return count;
@@ -43,28 +43,28 @@ public:
 		return *flagsBool.Ptr;
 	}
 
-	float& Accumulator() { return Value<float>(PropOffsets_Texture.Accumulator); }
-	float& Alpha() { return Value<float>(PropOffsets_Texture.Alpha); }
-	UTexture*& AnimCurrent() { return Value<UTexture*>(PropOffsets_Texture.AnimCurrent); }
-	UTexture*& AnimNext() { return Value<UTexture*>(PropOffsets_Texture.AnimNext); }
-	UTexture*& BumpMap() { return Value<UTexture*>(PropOffsets_Texture.BumpMap); }
-	uint8_t& CompFormat() { return Value<uint8_t>(PropOffsets_Texture.CompFormat); }
+	float Accumulator = 0.0f;
+	float Alpha = 0.0f;
+	UTexture* AnimCurrent = nullptr;
+	UTexture* AnimNext = nullptr;
+	UTexture* BumpMap = nullptr;
+	uint8_t CompFormat = 0;
 	TypedScriptArray<void*> CompMips() { return DynamicArray<void*>(PropOffsets_Texture.CompMips); } // native
-	UTexture*& DetailTexture() { return Value<UTexture*>(PropOffsets_Texture.DetailTexture); }
-	float& Diffuse() { return Value<float>(PropOffsets_Texture.Diffuse); }
-	float& DrawScale() { return Value<float>(PropOffsets_Texture.DrawScale); }
-	USound*& FootstepSound() { return Value<USound*>(PropOffsets_Texture.FootstepSound); }
-	float& Friction() { return Value<float>(PropOffsets_Texture.Friction); }
-	USound*& HitSound() { return Value<USound*>(PropOffsets_Texture.HitSound); }
-	uint8_t& LODSet() { return Value<uint8_t>(PropOffsets_Texture.LODSet); }
-	UTexture*& MacroTexture() { return Value<UTexture*>(PropOffsets_Texture.MacroTexture); }
-	float& MaxFrameRate() { return Value<float>(PropOffsets_Texture.MaxFrameRate); }
-	float& MinFrameRate() { return Value<float>(PropOffsets_Texture.MinFrameRate); }
-	float& MipMult() { return Value<float>(PropOffsets_Texture.MipMult); }
+	UTexture* DetailTexture = nullptr;
+	float Diffuse = 0.0f;
+	float DrawScale = 0.0f;
+	USound* FootstepSound = nullptr;
+	float Friction = 0.0f;
+	USound* HitSound = nullptr;
+	uint8_t LODSet = 0;
+	UTexture* MacroTexture = nullptr;
+	float MaxFrameRate = 0.0f;
+	float MinFrameRate = 0.0f;
+	float MipMult = 0.0f;
 	TypedScriptArray<void*> Mips() { return DynamicArray<void*>(PropOffsets_Texture.Mips); } // native
-	uint8_t& PrimeCount() { return Value<uint8_t>(PropOffsets_Texture.PrimeCount); }
-	uint8_t& PrimeCurrent() { return Value<uint8_t>(PropOffsets_Texture.PrimeCurrent); }
-	float& Specular() { return Value<float>(PropOffsets_Texture.Specular); }
+	uint8_t PrimeCount = 0;
+	uint8_t PrimeCurrent = 0;
+	float Specular = 0.0f;
 	BitfieldBool bAutoUPan() { return BoolValue(PropOffsets_Texture.bAutoUPan); }
 	BitfieldBool bAutoVPan() { return BoolValue(PropOffsets_Texture.bAutoVPan); }
 	BitfieldBool bBigWavy() { return BoolValue(PropOffsets_Texture.bBigWavy); }

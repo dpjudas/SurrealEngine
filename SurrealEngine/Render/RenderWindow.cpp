@@ -39,7 +39,7 @@ void RenderSubsystem::PostRenderWindows(UCanvas* canvas)
 	if (engine->getDXWindowDebugMode())
 	{
 		float curY = 100.0f;
-		DrawWindowInfo(engine->canvas->SmallFont(), engine->dxRootWindow, 0, curY);
+		DrawWindowInfo(engine->canvas->SmallFont, engine->dxRootWindow, 0, curY);
 	}
 }
 

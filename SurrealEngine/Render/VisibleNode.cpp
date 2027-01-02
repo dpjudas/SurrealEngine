@@ -37,17 +37,17 @@ void VisibleNode::Draw(VisibleFrame* frame)
 	engine->render->UpdateTextureInfo(texture, surface, tex, ZoneUPanSpeed, ZoneVPanSpeed);
 
 	TextureInfo detailtex;
-	if (surface.Material && surface.Material->DetailTexture())
+	if (surface.Material && surface.Material->DetailTexture)
 	{
-		tex = surface.Material->DetailTexture()->GetAnimTexture();
+		tex = surface.Material->DetailTexture->GetAnimTexture();
 		engine->render->UpdateTexture(tex);
 		engine->render->UpdateTextureInfo(detailtex, surface, tex, ZoneUPanSpeed, ZoneVPanSpeed);
 	}
 
 	TextureInfo macrotex;
-	if (surface.Material && surface.Material->MacroTexture())
+	if (surface.Material && surface.Material->MacroTexture)
 	{
-		tex = surface.Material->MacroTexture()->GetAnimTexture();
+		tex = surface.Material->MacroTexture->GetAnimTexture();
 		engine->render->UpdateTexture(tex);
 		engine->render->UpdateTextureInfo(macrotex, surface, tex, ZoneUPanSpeed, ZoneVPanSpeed);
 	}
@@ -79,8 +79,8 @@ void VisibleNode::Draw(VisibleFrame* frame)
 	SurfaceInfo surfaceinfo;
 	surfaceinfo.PolyFlags = PolyFlags;
 	surfaceinfo.Texture = &texture;
-	surfaceinfo.MacroTexture = surface.Material && surface.Material->MacroTexture() ? &macrotex : nullptr;
-	surfaceinfo.DetailTexture = surface.Material && surface.Material->DetailTexture() ? &detailtex : nullptr;
+	surfaceinfo.MacroTexture = surface.Material && surface.Material->MacroTexture ? &macrotex : nullptr;
+	surfaceinfo.DetailTexture = surface.Material && surface.Material->DetailTexture ? &detailtex : nullptr;
 	surfaceinfo.LightMap = lightmap.NumMips != 0 ? &lightmap : nullptr;
 	surfaceinfo.FogMap = fogmap.NumMips != 0 ? &fogmap : nullptr;
 

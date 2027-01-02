@@ -132,8 +132,8 @@ void RenderSubsystem::UpdateTextureInfo(TextureInfo& info, UTexture* texture)
 	if (!info.Texture)
 		return;
 
-	info.UScale = texture->DrawScale();
-	info.VScale = texture->DrawScale();
+	info.UScale = texture->DrawScale;
+	info.VScale = texture->DrawScale;
 	info.Format = texture->UsedFormat;
 	info.Mips = texture->UsedMipmaps.data();
 	info.NumMips = (int)texture->UsedMipmaps.size();

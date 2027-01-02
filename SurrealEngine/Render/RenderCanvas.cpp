@@ -53,22 +53,22 @@ void RenderSubsystem::ResetCanvas()
 
 	int sizeX = (int)(engine->viewport->ViewportWidth() / (float)Canvas.uiscale);
 	int sizeY = (int)(engine->viewport->ViewportHeight() / (float)Canvas.uiscale);
-	engine->canvas->CurX() = 0.0f;
-	engine->canvas->CurY() = 0.0f;
+	engine->canvas->CurX = 0.0f;
+	engine->canvas->CurY = 0.0f;
 	if (engine->LaunchInfo.ue1Version > 219)
 	{
 		engine->console->FrameX() = (float)sizeX;
 		engine->console->FrameY() = (float)sizeY;
 	}
-	engine->canvas->ClipX() = (float)sizeX;
-	engine->canvas->ClipY() = (float)sizeY;
-	engine->canvas->SizeX() = sizeX;
-	engine->canvas->SizeY() = sizeY;
+	engine->canvas->ClipX = (float)sizeX;
+	engine->canvas->ClipY = (float)sizeY;
+	engine->canvas->SizeX = sizeX;
+	engine->canvas->SizeY = sizeY;
 
 	if (engine->LaunchInfo.IsHarryPotter1())
 	{
-		engine->canvas->ClipX() = (float)sizeY * (4.0f / 3.0f);
-		engine->canvas->SizeX() = (int)std::round(sizeY * (4.0f / 3.0f));
+		engine->canvas->ClipX = (float)sizeY * (4.0f / 3.0f);
+		engine->canvas->SizeX = (int)std::round(sizeY * (4.0f / 3.0f));
 	}
 
 	//engine->viewport->bShowWindowsMouse() = true; // bShowWindowsMouse is set to true by WindowConsole if mouse cursor should be visible
@@ -627,7 +627,7 @@ void RenderSubsystem::DrawTimedemoStats()
 		if (ShowAudioStats)
 			engine->audiodev->AddStats(leftlines);
 
-		UFont* font = engine->canvas->SmallFont();
+		UFont* font = engine->canvas->SmallFont;
 		if (font)
 		{
 			float curY = 180;
@@ -702,7 +702,7 @@ void RenderSubsystem::DrawCollisionDebug()
 		);
 	}
 
-	UFont* font = engine->canvas->MedFont();
+	UFont* font = engine->canvas->MedFont;
 	if (font)
 	{
 		float curY = 180;

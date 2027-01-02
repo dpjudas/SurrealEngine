@@ -4,6 +4,7 @@
 #include "Package/PackageManager.h"
 #include "Packages/Core/UClass.h"
 #include "Packages/Core/Properties/UProperty.h"
+#include "Packages/Engine/UCanvas.h"
 #include "Packages/Engine/Actors/UActor.h"
 #include "Packages/Engine/Actors/Pawn/UPawn.h"
 #include "Packages/Engine/Actors/Pawn/UPlayerPawn.h"
@@ -11,8 +12,11 @@
 #include "Packages/Engine/Actors/Info/UGameInfo.h"
 #include "Packages/Engine/Actors/Info/UZoneInfo.h"
 #include "Packages/Engine/Actors/Info/UPlayerReplicationInfo.h"
+#include "Packages/Engine/Actors/Info/USavedMove.h"
+#include "Packages/Engine/Actors/Info/UStatLog.h"
 #include "Packages/Engine/Actors/Inventory/UInventory.h"
 #include "Packages/Engine/Actors/Inventory/UWeapon.h"
+#include "Packages/Engine/Resources/Textures/UTexture.h"
 #include <optional>
 
 PropertyOffsets_Object PropOffsets_Object;
@@ -6836,38 +6840,38 @@ static NativeClassProperty NativeProps_ZoneInfo[] =
 
 static NativeClassProperty NativeProps_Canvas[] =
 {
-	NATIVE_CLS_PROP_NOVAR(Canvas, BigFont),
-	NATIVE_CLS_PROP_NOVAR(Canvas, ClipX),
-	NATIVE_CLS_PROP_NOVAR(Canvas, ClipY),
-	NATIVE_CLS_PROP_NOVAR(Canvas, CurX),
-	NATIVE_CLS_PROP_NOVAR(Canvas, CurY),
-	NATIVE_CLS_PROP_NOVAR(Canvas, CurYL),
-	NATIVE_CLS_PROP_NOVAR(Canvas, DrawColor),
-	NATIVE_CLS_PROP_NOVAR(Canvas, Font),
-	NATIVE_CLS_PROP_NOVAR(Canvas, FramePtr),
-	NATIVE_CLS_PROP_NOVAR(Canvas, LargeFont),
-	NATIVE_CLS_PROP_NOVAR(Canvas, MedFont),
-	NATIVE_CLS_PROP_NOVAR(Canvas, OrgX),
-	NATIVE_CLS_PROP_NOVAR(Canvas, OrgY),
+	NATIVE_CLS_PROP(Canvas, BigFont),
+	NATIVE_CLS_PROP(Canvas, ClipX),
+	NATIVE_CLS_PROP(Canvas, ClipY),
+	NATIVE_CLS_PROP(Canvas, CurX),
+	NATIVE_CLS_PROP(Canvas, CurY),
+	NATIVE_CLS_PROP(Canvas, CurYL),
+	NATIVE_CLS_PROP(Canvas, DrawColor),
+	NATIVE_CLS_PROP(Canvas, Font),
+	NATIVE_CLS_PROP(Canvas, LargeFont),
+	NATIVE_CLS_PROP(Canvas, MedFont),
+	NATIVE_CLS_PROP(Canvas, OrgX),
+	NATIVE_CLS_PROP(Canvas, OrgY),
+	NATIVE_CLS_PROP(Canvas, SizeX),
+	NATIVE_CLS_PROP(Canvas, SizeY),
+	NATIVE_CLS_PROP(Canvas, SmallFont),
+	NATIVE_CLS_PROP(Canvas, SpaceX),
+	NATIVE_CLS_PROP(Canvas, SpaceY),
+	NATIVE_CLS_PROP(Canvas, Style),
+	NATIVE_CLS_PROP(Canvas, Viewport),
+	NATIVE_CLS_PROP(Canvas, Z),
 	NATIVE_CLS_PROP_NOVAR(Canvas, RenderPtr),
-	NATIVE_CLS_PROP_NOVAR(Canvas, SizeX),
-	NATIVE_CLS_PROP_NOVAR(Canvas, SizeY),
-	NATIVE_CLS_PROP_NOVAR(Canvas, SmallFont),
-	NATIVE_CLS_PROP_NOVAR(Canvas, SpaceX),
-	NATIVE_CLS_PROP_NOVAR(Canvas, SpaceY),
-	NATIVE_CLS_PROP_NOVAR(Canvas, Style),
-	NATIVE_CLS_PROP_NOVAR(Canvas, Viewport),
-	NATIVE_CLS_PROP_NOVAR(Canvas, Z),
+	NATIVE_CLS_PROP_NOVAR(Canvas, FramePtr),
 	NATIVE_CLS_PROP_NOVAR(Canvas, bCenter),
 	NATIVE_CLS_PROP_NOVAR(Canvas, bNoSmooth),
 };
 
 static NativeClassProperty NativeProps_SavedMove[] =
 {
-	NATIVE_CLS_PROP_NOVAR(SavedMove, Delta),
-	NATIVE_CLS_PROP_NOVAR(SavedMove, DodgeMove),
-	NATIVE_CLS_PROP_NOVAR(SavedMove, NextMove),
-	NATIVE_CLS_PROP_NOVAR(SavedMove, TimeStamp),
+	NATIVE_CLS_PROP(SavedMove, Delta),
+	NATIVE_CLS_PROP(SavedMove, DodgeMove),
+	NATIVE_CLS_PROP(SavedMove, NextMove),
+	NATIVE_CLS_PROP(SavedMove, TimeStamp),
 	NATIVE_CLS_PROP_NOVAR(SavedMove, bAltFire),
 	NATIVE_CLS_PROP_NOVAR(SavedMove, bDuck),
 	NATIVE_CLS_PROP_NOVAR(SavedMove, bFire),
@@ -6880,51 +6884,51 @@ static NativeClassProperty NativeProps_SavedMove[] =
 static NativeClassProperty NativeProps_StatLog[] =
 {
 	NATIVE_CLS_PROP_NOVAR(StatLog, Context),
-	NATIVE_CLS_PROP_NOVAR(StatLog, DecoderRingURL),
-	NATIVE_CLS_PROP_NOVAR(StatLog, GameCreator),
-	NATIVE_CLS_PROP_NOVAR(StatLog, GameCreatorURL),
-	NATIVE_CLS_PROP_NOVAR(StatLog, GameName),
-	NATIVE_CLS_PROP_NOVAR(StatLog, LocalBatcherParams),
-	NATIVE_CLS_PROP_NOVAR(StatLog, LocalBatcherURL),
-	NATIVE_CLS_PROP_NOVAR(StatLog, LocalLogDir),
-	NATIVE_CLS_PROP_NOVAR(StatLog, LocalStandard),
-	NATIVE_CLS_PROP_NOVAR(StatLog, LocalStatsURL),
-	NATIVE_CLS_PROP_NOVAR(StatLog, LogInfoURL),
-	NATIVE_CLS_PROP_NOVAR(StatLog, LogVersion),
-	NATIVE_CLS_PROP_NOVAR(StatLog, TimeStamp),
-	NATIVE_CLS_PROP_NOVAR(StatLog, WorldBatcherParams),
-	NATIVE_CLS_PROP_NOVAR(StatLog, WorldBatcherURL),
-	NATIVE_CLS_PROP_NOVAR(StatLog, WorldLogDir),
-	NATIVE_CLS_PROP_NOVAR(StatLog, WorldStandard),
-	NATIVE_CLS_PROP_NOVAR(StatLog, WorldStatsURL),
+	NATIVE_CLS_PROP(StatLog, DecoderRingURL),
+	NATIVE_CLS_PROP(StatLog, GameCreator),
+	NATIVE_CLS_PROP(StatLog, GameCreatorURL),
+	NATIVE_CLS_PROP(StatLog, GameName),
+	NATIVE_CLS_PROP(StatLog, LocalBatcherParams),
+	NATIVE_CLS_PROP(StatLog, LocalBatcherURL),
+	NATIVE_CLS_PROP(StatLog, LocalLogDir),
+	NATIVE_CLS_PROP(StatLog, LocalStandard),
+	NATIVE_CLS_PROP(StatLog, LocalStatsURL),
+	NATIVE_CLS_PROP(StatLog, LogInfoURL),
+	NATIVE_CLS_PROP(StatLog, LogVersion),
+	NATIVE_CLS_PROP(StatLog, TimeStamp),
+	NATIVE_CLS_PROP(StatLog, WorldBatcherParams),
+	NATIVE_CLS_PROP(StatLog, WorldBatcherURL),
+	NATIVE_CLS_PROP(StatLog, WorldLogDir),
+	NATIVE_CLS_PROP(StatLog, WorldStandard),
+	NATIVE_CLS_PROP(StatLog, WorldStatsURL),
 	NATIVE_CLS_PROP_NOVAR(StatLog, bWorld),
 	NATIVE_CLS_PROP_NOVAR(StatLog, bWorldBatcherError),
 };
 
 static NativeClassProperty NativeProps_Texture[] =
 {
-	NATIVE_CLS_PROP_NOVAR(Texture, Accumulator),
-	NATIVE_CLS_PROP_NOVAR(Texture, Alpha),
-	NATIVE_CLS_PROP_NOVAR(Texture, AnimCurrent),
-	NATIVE_CLS_PROP_NOVAR(Texture, AnimNext),
-	NATIVE_CLS_PROP_NOVAR(Texture, BumpMap),
-	NATIVE_CLS_PROP_NOVAR(Texture, CompFormat),
+	NATIVE_CLS_PROP(Texture, Accumulator),
+	NATIVE_CLS_PROP(Texture, Alpha),
+	NATIVE_CLS_PROP(Texture, AnimCurrent),
+	NATIVE_CLS_PROP(Texture, AnimNext),
+	NATIVE_CLS_PROP(Texture, BumpMap),
+	NATIVE_CLS_PROP(Texture, CompFormat),
 	NATIVE_CLS_PROP_NOVAR(Texture, CompMips),
-	NATIVE_CLS_PROP_NOVAR(Texture, DetailTexture),
-	NATIVE_CLS_PROP_NOVAR(Texture, Diffuse),
-	NATIVE_CLS_PROP_NOVAR(Texture, DrawScale),
-	NATIVE_CLS_PROP_NOVAR(Texture, FootstepSound),
-	NATIVE_CLS_PROP_NOVAR(Texture, Friction),
-	NATIVE_CLS_PROP_NOVAR(Texture, HitSound),
-	NATIVE_CLS_PROP_NOVAR(Texture, LODSet),
-	NATIVE_CLS_PROP_NOVAR(Texture, MacroTexture),
-	NATIVE_CLS_PROP_NOVAR(Texture, MaxFrameRate),
-	NATIVE_CLS_PROP_NOVAR(Texture, MinFrameRate),
-	NATIVE_CLS_PROP_NOVAR(Texture, MipMult),
+	NATIVE_CLS_PROP(Texture, DetailTexture),
+	NATIVE_CLS_PROP(Texture, Diffuse),
+	NATIVE_CLS_PROP(Texture, DrawScale),
+	NATIVE_CLS_PROP(Texture, FootstepSound),
+	NATIVE_CLS_PROP(Texture, Friction),
+	NATIVE_CLS_PROP(Texture, HitSound),
+	NATIVE_CLS_PROP(Texture, LODSet),
+	NATIVE_CLS_PROP(Texture, MacroTexture),
+	NATIVE_CLS_PROP(Texture, MaxFrameRate),
+	NATIVE_CLS_PROP(Texture, MinFrameRate),
+	NATIVE_CLS_PROP(Texture, MipMult),
 	NATIVE_CLS_PROP_NOVAR(Texture, Mips),
-	NATIVE_CLS_PROP_NOVAR(Texture, PrimeCount),
-	NATIVE_CLS_PROP_NOVAR(Texture, PrimeCurrent),
-	NATIVE_CLS_PROP_NOVAR(Texture, Specular),
+	NATIVE_CLS_PROP(Texture, PrimeCount),
+	NATIVE_CLS_PROP(Texture, PrimeCurrent),
+	NATIVE_CLS_PROP(Texture, Specular),
 	NATIVE_CLS_PROP_NOVAR(Texture, bAutoUPan),
 	NATIVE_CLS_PROP_NOVAR(Texture, bAutoVPan),
 	NATIVE_CLS_PROP_NOVAR(Texture, bBigWavy),

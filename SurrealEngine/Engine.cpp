@@ -106,7 +106,7 @@ Engine::Engine(GameLaunchInfo launchinfo) : LaunchInfo(launchinfo)
 
 	console->TopLine() = 64;
 	console->Viewport() = viewport;
-	canvas->Viewport() = viewport;
+	canvas->Viewport = viewport;
 	viewport->Console() = console;
 }
 

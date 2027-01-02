@@ -131,7 +131,7 @@ void UTextWindow::SetWordWrap(bool bNewWordWrap)
 
 void UTextWindow::InitWindow()
 {
-	SetFont(engine->canvas->SmallFont());
+	SetFont(engine->canvas->SmallFont);
 	UWindow::InitWindow();
 }
 

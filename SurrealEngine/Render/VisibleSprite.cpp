@@ -25,7 +25,7 @@ void VisibleSprite::Draw(VisibleFrame* frame, UActor* actor)
 		int count = texture->GetAnimTextureCount();
 		int index = (int)std::floor(clamp(t, 0.0f, 1.0f) * count);
 		for (int i = 0; i < index; i++)
-			texture = texture->AnimNext();
+			texture = texture->AnimNext;
 	}
 	else
 	{

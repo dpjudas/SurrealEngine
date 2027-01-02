@@ -7,10 +7,10 @@ class USavedMove : public UInfo
 public:
 	using UInfo::UInfo;
 
-	float& Delta() { return Value<float>(PropOffsets_SavedMove.Delta); }
-	uint8_t& DodgeMove() { return Value<uint8_t>(PropOffsets_SavedMove.DodgeMove); }
-	USavedMove*& NextMove() { return Value<USavedMove*>(PropOffsets_SavedMove.NextMove); }
-	float& TimeStamp() { return Value<float>(PropOffsets_SavedMove.TimeStamp); }
+	float Delta = 0.0f;
+	uint8_t DodgeMove = 0;
+	USavedMove* NextMove = nullptr;
+	float TimeStamp = 0.0f;
 	BitfieldBool bAltFire() { return BoolValue(PropOffsets_SavedMove.bAltFire); }
 	BitfieldBool bDuck() { return BoolValue(PropOffsets_SavedMove.bDuck); }
 	BitfieldBool bFire() { return BoolValue(PropOffsets_SavedMove.bFire); }
